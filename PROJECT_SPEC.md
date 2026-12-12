@@ -6,7 +6,7 @@ CE408 Cloud Computing semester project for a final-year Computer Engineering stu
 
 The complete platform runs locally on this Windows laptop using free software. No AWS, Azure or GCP accounts, resources, paid APIs or charges. Do not modify unrelated infrastructure. Inspect hardware/software first. Never fabricate metrics, successful executions, histories or performance claims. Do not prepare an academic report, presentation or video yet.
 
-This document consolidates the original request, the optional Floci enhancement and the subsequent unified workflow. The verbatim initial request is in docs/original-request.md. Floci adds services and never replaces the core. The current implementation gate remains phases 1–2, followed by a concise verified progress report before phase 3.
+This document consolidates the original request, the optional Floci enhancement and the subsequent unified workflow. The verbatim initial request is in docs/original-request.md. Floci adds services and never replaces the core. The original phases 1–2 gate was verified and reported. The user subsequently authorized Phase 3 monitoring with a stopping gate before Phase 4.
 
 ## Core architecture
 
@@ -69,5 +69,7 @@ Windows 11 Pro build 26300; Intel i5-1235U, 10 cores/12 threads; 7.68 GiB usable
 Main risks: low available host/VM RAM; image download/storage pressure; existing unrelated Docker workload must be preserved; kubectl/server version skew must remain within one minor; Docker CPU enumeration does not imply dedicated CPU resources. Pin a kind node/client combination and verify it. Later React tooling must support installed Node or use a repository-scoped supported runtime. Floci is optional due resource and compatibility gates. No live cluster, Floci contract or benchmark success can be inferred from this inventory.
 
 ## Delivery workflow
+
+Phase 3 refinement: preserve the existing cluster and application. Deploy only Prometheus and Metrics Server using lightweight caps, dynamic per-pod scraping, real kubelet resource metrics and Kubernetes API state. Supply reusable Python collectors for later controllers/backends. Verify node/pod health, CPU/memory, restarts, desired/current replicas, RPS, successful/failed requests, mean/p95 latency, active requests and per-pod distribution. Exercise bounded traffic and explicit missing/stale states, save evidence, update status and push verified changes. Do not bypass TLS verification. Keep Floci deferred and stop before Phase 4. Implementation and limitations are documented in docs/monitoring.md.
 
 See docs/roadmap.md for ordered implementation and concrete gates. Review requirements/status before every phase; execute relevant tests, verify actual runtime behavior, save sanitized evidence, report limitations, update status and make a meaningful commit after each phase. Authentication failure does not stop local development. Create and push the private repository when authentication is restored; never expose tokens in logs. Finalization is a completeness/security review, not the first repository maintenance step.

@@ -1,0 +1,4 @@
+# The existing tested lock constrains all transitive dependencies.
+-c requirements-dev.lock.txt
+httpx==0.29.0
+PyYAML==6.0.4

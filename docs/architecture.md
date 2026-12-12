@@ -1,6 +1,6 @@
 # Consolidated architecture
 
-This is the target architecture. Phase 2 kind infrastructure and sample workload are now running and verified: one control plane, two Ready workers, and one ready sample replica per worker. See ../evidence/phase2-verification.json for actual checks. Components labeled phases 3–11 and the optional Floci layer are still planned; the diagram does not imply they are deployed.
+This is the target architecture. Phases 2–3 are running and verified: one control plane, two Ready workers, one ready sample replica per worker, Prometheus, Metrics Server and reusable Python monitoring modules. Actual checks are in ../evidence/phase2-verification.json and ../evidence/phase3-verification.json. Components labeled phases 4–11 and the optional Floci layer remain planned; the diagram does not imply they are deployed.
 
 ```mermaid
 flowchart TD
@@ -9,7 +9,7 @@ flowchart TD
   Locust[Local bounded Locust - phase 10] --> Proxy[Custom pod router - phase 4]
   subgraph Laptop[Windows laptop - Docker Desktop Linux WSL2]
     subgraph Kind[Dedicated kind cloudops cluster - phase 2]
-      CP[Control plane - Kubernetes API]
+      CP[Control plane - Kubernetes API and kubelet]
       subgraph W1[Worker 1]
         P1[Sample pod A]
       end
@@ -19,13 +19,15 @@ flowchart TD
       EP[EndpointSlice watch - phase 4] --> Proxy
       Proxy -->|Direct pod IP| P1
       Proxy -->|Direct pod IP| P2
-      Prom[Prometheus - phase 3] -->|Scrape| P1
+      Prom[Prometheus - phase 3 verified] -->|Per-pod scrape| P1
       Prom -->|Scrape| P2
-      MS[Metrics Server - phase 3] -->|Kubelet metrics| W1
+      Prom -->|Verified HTTPS resource metrics| W1
+      Prom -->|Verified HTTPS resource metrics| W2
+      Prom -->|Verified HTTPS resource metrics| CP
+      MS[Metrics Server - phase 3 verified] -->|Verified kubelet HTTPS| W1
       MS -->|Kubelet metrics| W2
+      MS -->|Kubelet metrics| CP
       API --> Engine[Monitor Analyze Decide Execute Verify Record - phases 5 to 7]
-      Engine -->|Read real measurements| Prom
-      Engine -->|Read health and metrics| CP
       Engine -->|Scoped scale and remediation| CP
       HPA[CPU HPA mode - phase 5] -->|Exclusive scaling ownership| CP
       MS --> HPA
@@ -33,6 +35,9 @@ flowchart TD
       API --> Proxy
       CP --> EP
     end
+    Collectors[Python monitoring modules - phase 3 verified] -->|Queries and freshness checks| Prom
+    Collectors -->|Verified API and Metrics API reads| CP
+    Engine --> Collectors
     DB --> Outbox[Transactional outbox and idempotent worker - optional later]
     subgraph Optional[Optional local Floci - only after core verification]
       S3[S3 exports and backups]
@@ -49,5 +54,7 @@ flowchart TD
 ```
 
 The diagram represents two initial application replicas; scaling adds/removes replicas dynamically. Control-plane scheduling is excluded for sample pods. All three nodes share one host and VM. Only loopback port forwards expose services. Future engine/router service accounts use scoped RBAC; the sample has none. Fixed, HPA and custom modes are mutually exclusive. Native kubelet/Deployment recovery remains active in every mode and is recorded separately from custom actions. Prometheus is the core telemetry source; Floci Logs adds logging and does not replace it.
+
+The Python modules currently execute through a host CLI and support future in-cluster use with a read-only service account; they are not another deployed exporter. Prometheus has six healthy targets: two application pods, three verified kubelet resource endpoints and itself. Kubernetes API snapshots provide health, restarts and replica state without kube-state-metrics. See monitoring.md for trust enrollment, resource caps, definitions and limitations.
 
 Floci placement will be a single dedicated in-cluster namespace/Service with persistent storage and resource caps after core stability, subject to actual free memory. A host-side loopback container may be used only for isolated compatibility tests, explicitly documented. No public cloud endpoint or account exists in the architecture.

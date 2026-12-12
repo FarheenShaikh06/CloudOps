@@ -1,0 +1,23 @@
+{
+  "kubeletTrust": [
+    {
+      "node": "cloudops-control-plane",
+      "nodeUid": "06de8457-abd1-4019-af91-76c68d2884e5",
+      "hostname": "cloudops-control-plane",
+      "caSha256": "b013685419c2961c3669f238ea8549a2ffdf6c85f1957797544178f085dd04f0"
+    },
+    {
+      "node": "cloudops-worker",
+      "nodeUid": "aa4b9d1d-af9a-4286-a721-3586c6e1d66a",
+      "hostname": "cloudops-worker",
+      "caSha256": "b9dcd8c20b487eccb415f3e4579737eea5f68cbf077ac55911acdae88fa43956"
+    },
+    {
+      "node": "cloudops-worker2",
+      "nodeUid": "076dceaf-8a28-43bf-b9e5-b33c48df1abd",
+      "hostname": "cloudops-worker2",
+      "caSha256": "80a87c0475d994ab0bcb3a5b32dab6af345561d7f2a68b2eab433aaead57365c"
+    }
+  ],
+  "verification": "CA chain plus exact DNS hostname; no kubelet changes or TLS bypass"
+}

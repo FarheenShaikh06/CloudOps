@@ -1,0 +1,52 @@
+{
+  "kind": "PodMetricsList",
+  "apiVersion": "metrics.k8s.io/v1beta1",
+  "metadata": {},
+  "items": [
+    {
+      "metadata": {
+        "name": "metrics-server-74b4466974-wl24s",
+        "namespace": "cloudops-monitoring",
+        "creationTimestamp": "2026-12-12T23:35:25Z",
+        "labels": {
+          "app": "cloudops-metrics-server",
+          "pod-template-hash": "74b4466974"
+        }
+      },
+      "timestamp": "2026-12-12T23:35:21Z",
+      "window": "12.652s",
+      "containers": [
+        {
+          "name": "metrics-server",
+          "usage": {
+            "cpu": "4975576n",
+            "memory": "23060Ki"
+          }
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "name": "prometheus-557f5945cc-h4s8b",
+        "namespace": "cloudops-monitoring",
+        "creationTimestamp": "2026-12-12T23:35:25Z",
+        "labels": {
+          "app": "cloudops-prometheus",
+          "pod-template-hash": "557f5945cc"
+        }
+      },
+      "timestamp": "2026-12-12T23:35:14Z",
+      "window": "19.138s",
+      "containers": [
+        {
+          "name": "prometheus",
+          "usage": {
+            "cpu": "6122217n",
+            "memory": "120180Ki"
+          }
+        }
+      ]
+    }
+  ],
+  "observedAt": "2026-12-12T23:35:25.267818+00:00"
+}

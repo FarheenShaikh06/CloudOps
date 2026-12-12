@@ -2,13 +2,14 @@
 
 Local cloud-native infrastructure management for CE408. Kubernetes and the custom management engine are the core; Floci is an optional AWS-compatible service layer after the core is stable. No real cloud resources or accounts are used.
 
-**Development status:** Phase 2 verified: three Ready kind nodes and two ready sample replicas spanning both workers, with 21 live checks and 14 local tests passing. See [PROJECT_STATUS.md](PROJECT_STATUS.md). The management engine/dashboard and benchmark evaluation are later phases; no benchmark results exist yet. Floci remains deferred.
+**Development status:** Phases 2–3 verified: three Ready nodes, two sample replicas across both workers, Prometheus and Metrics Server collecting actual metrics. Phase 3 passed 40 live functional checks, 7 TLS/RBAC checks and 40 local tests. See [PROJECT_STATUS.md](PROJECT_STATUS.md). Custom algorithms, backend/dashboard and benchmarks remain later phases. Floci remains deferred.
 
 - [Unified requirements](PROJECT_SPEC.md)
 - [Architecture diagram](docs/architecture.md)
 - [Implementation roadmap and acceptance gates](docs/roadmap.md)
 - [Floci assessment and verification contracts](docs/floci-assessment.md)
 - [Persistent development rules](AGENTS.md)
+- [Monitoring setup, Python collectors and limitations](docs/monitoring.md)
 
 ## Phase 2 setup and verification
 
@@ -38,6 +39,17 @@ To remove only the project cluster:
 ```
 
 Cleanup retains local images and unrelated containers/volumes. It never prunes Docker or deletes external directories.
+
+## Phase 3 monitoring
+
+The current cluster already has monitoring installed. To reproduce/verify monitoring without recreating the cluster or sample deployment:
+
+```powershell
+./scripts/Deploy-Monitoring.ps1
+.venv/Scripts/python.exe scripts/monitoring_snapshot.py
+```
+
+Prometheus is available through the running local tunnel at <http://127.0.0.1:18090/targets>. It scrapes each sample pod separately and collects node/pod resource data over verified kubelet HTTPS. Metrics Server supplies the Kubernetes resource API. Read-only Python modules combine these with authoritative Kubernetes health, restart and replica state. Missing/stale/undefined values are reported explicitly. See [monitoring documentation](docs/monitoring.md) for tunnel restart instructions, query definitions and security details.
 
 ## Private GitHub repository
 

@@ -12,4 +12,4 @@
 - Exactly one scaling mode owns the deployment at a time: fixed, HPA or CloudOps. Serialize transitions, disable the prior owner and verify before enabling the next.
 - Use least-privilege RBAC, bounded workload/failure operations, authenticated management mutations, cooldowns, incident deduplication, retry budgets and verification. Distinguish Kubernetes-native recovery from custom actions.
 - Never commit secrets, kubeconfigs, tokens, databases, virtual environments or private logs. Keep test credentials ephemeral. Review staged changes before meaningful commits; maintain private GitHub `CloudOps` when authentication is available.
-- Current requested stopping gate: verified phases 1 and 2, then report before phase 3. Do not create the academic report, slides or recording.
+- Current requested stopping gate: verify Phase 3 monitoring and metrics, then report before Phase 4. Preserve the running Phase 2 nodes and sample pods. Never bypass kubelet/API TLS verification; use explicit trusted CAs and matching hostnames. Keep Floci deferred. Do not create the academic report, slides or recording.
