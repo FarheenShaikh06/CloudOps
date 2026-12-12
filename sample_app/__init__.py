@@ -1,0 +1,1 @@
+"""CloudOps managed sample workload."""
