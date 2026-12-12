@@ -41,6 +41,8 @@ Cleanup retains local images and unrelated containers/volumes. It never prunes D
 
 ## Private GitHub repository
 
+Repository: [FarheenShaikh06/CloudOps](https://github.com/FarheenShaikh06/CloudOps) (private). Initial creation and push are complete.
+
 ```powershell
 gh auth login --hostname github.com
 python scripts/manage.py publish

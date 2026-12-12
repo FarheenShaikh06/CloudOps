@@ -16,7 +16,7 @@ Phase 2: **partially implemented, blocked on Docker image downloads; not complet
 
 ## Blockers and limitations
 
-1. GitHub CLI initially reported an invalid token for the configured account; the later publication attempt timed out during authentication. Private GitHub creation/push did not occur. Required user action: restore GitHub connectivity and run `gh auth login --hostname github.com`, then rerun repository publication. Do not paste tokens into chat. Local development continued. GitHub plugin catalog checked; its listed capabilities do not include repository creation, so no plugin installation is needed for this step.
+1. **Resolved — GitHub:** initial invalid-token/timeout issues were resolved after the user reauthenticated. Created and verified the authenticated account's **private** repository [FarheenShaikh06/CloudOps](https://github.com/FarheenShaikh06/CloudOps), configured HTTPS origin and pushed main through `4ee52da`. Final status update is maintained on the same branch. A Windows cp1252 Unicode console issue encountered during publication was fixed and actual publication then succeeded. No token/credential was committed. Plugin catalog was checked earlier; no installation was needed.
 2. Low free RAM and small Docker VM may prevent a stable three-node cluster; test before claiming feasibility. No reduction of required topology authorized.
 3. GitHub unauthenticated release API is rate limited from this connection; use official release pages/assets rather than inventing release metadata.
 4. Docker Hub network reliability: first kind create failed before node creation with registry TLS handshake timeout; direct node pull then failed with `expected 254163349 bytes but got 12230147: unexpected EOF`; a third node image attempt failed with TLS handshake timeout. Application image build failed resolving the Python base image; a direct Python base-image pull also failed with a TLS handshake timeout. A host-side registry HEAD request returned the expected anonymous 401, so host reachability alone does not establish Docker image-download reliability. No Kubernetes node or application pod success claimed.
@@ -36,7 +36,7 @@ Evidence: `evidence/environment.json`, `evidence/kind-tool.json`, `evidence/unit
 1. Restore reliable Docker Hub registry/CDN downloads in Docker Desktop and free memory by closing unneeded applications. No proxy, firewall, BIOS or global WSL settings were changed by this project.
 2. From this repository run `./scripts/Setup.ps1`, `./scripts/Test.ps1`, then `./scripts/Deploy.ps1`. The existing failed-create ownership marker allows retry of this project's cluster. Scripts refuse adoption of another repository's cluster.
 3. Require all live acceptance checks to pass: three Ready nodes, two ready replicas across both workers, per-pod identity, Service DNS/HTTP, loopback access, workload/metrics controls, RBAC and native pod replacement. If they fail, diagnose within phase 2. Then update this status and commit the verified milestone before phase 3.
-4. After GitHub reauthentication, commit reviewed changes and run `python scripts/manage.py publish` to create the private `CloudOps` repository and push. No GitHub remote is currently configured.
+4. GitHub is now configured and private. Continue committing reviewed milestones and run `python scripts/manage.py publish` to push updates. Initial creation and push are complete; do not create a second repository.
 
 ## Pending requirements
 
