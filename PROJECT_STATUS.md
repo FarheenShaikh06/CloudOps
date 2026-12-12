@@ -5,7 +5,7 @@ Updated 2026-12-13 PKT. No runtime claim is implied by the existence of code.
 ## Current phase
 
 Phase 1: verified environment inventory and planning complete; local milestone commit `8fcf9eb`.
-Phase 2: sample workload, manifests and repository-scoped lifecycle scripts implemented. Local dependencies installed and **6 tests passed** (including a real subprocess HTTP/crash test). kind v0.33.0 installed with official checksum verification. Cluster deployment is **not verified**: Docker Hub image downloads failed with TLS timeout and truncated-layer EOF. Retries in progress.
+Phase 2: **partially implemented, blocked on Docker image downloads; not complete.** Sample workload, manifests and repository-scoped lifecycle scripts implemented. Local dependencies installed and **10 tests passed** (including a real subprocess HTTP/crash test and lifecycle safety guards). kind v0.33.0 installed with official checksum verification. Cluster deployment is **not verified**: Docker Hub image downloads failed with TLS timeout and truncated-layer EOF across repeated attempts. No phase 3 work has begun.
 
 ## Observed environment
 
@@ -16,16 +16,27 @@ Phase 2: sample workload, manifests and repository-scoped lifecycle scripts impl
 
 ## Blockers and limitations
 
-1. GitHub CLI authentication is invalid for the configured account. Private GitHub creation/push cannot be verified. Required user action: `gh auth login --hostname github.com`, then rerun repository publication. Do not paste tokens into chat. Local development continues. GitHub plugin catalog checked; its listed capabilities do not include repository creation, so no plugin installation is needed for this step.
+1. GitHub CLI initially reported an invalid token for the configured account; the later publication attempt timed out during authentication. Private GitHub creation/push did not occur. Required user action: restore GitHub connectivity and run `gh auth login --hostname github.com`, then rerun repository publication. Do not paste tokens into chat. Local development continued. GitHub plugin catalog checked; its listed capabilities do not include repository creation, so no plugin installation is needed for this step.
 2. Low free RAM and small Docker VM may prevent a stable three-node cluster; test before claiming feasibility. No reduction of required topology authorized.
 3. GitHub unauthenticated release API is rate limited from this connection; use official release pages/assets rather than inventing release metadata.
-4. Docker Hub network reliability: first kind create failed before node creation with registry TLS handshake timeout; direct node pull then failed with `expected 254163349 bytes but got 12230147: unexpected EOF`. First application image build also failed resolving the Python base image due TLS handshake timeout. No Kubernetes node or application pod success claimed.
+4. Docker Hub network reliability: first kind create failed before node creation with registry TLS handshake timeout; direct node pull then failed with `expected 254163349 bytes but got 12230147: unexpected EOF`; a third node image attempt failed with TLS handshake timeout. Application image build failed resolving the Python base image; a direct Python base-image pull also failed with a TLS handshake timeout. A host-side registry HEAD request returned the expected anonymous 401, so host reachability alone does not establish Docker image-download reliability. No Kubernetes node or application pod success claimed.
 
 ## Verification record
 
 Actual commands executed: CIM hardware/OS inventory, filesystem free space, command discovery/version checks, `docker version/info`, `docker context ls`, `kubectl config get-contexts`, WSL status/list, `gh auth status`, Git identity checks. Results summarized above. Official kind and Floci documentation reviewed; Floci operations remain **not runtime verified**.
 
-Phase 2 local checks: `python -m compileall`, PowerShell parser check, `git diff --check`, venv `pip check` passed. `python -m pytest -q --junitxml=evidence/unit-tests.xml`: **6 passed in 3.72s**, one Starlette warning about future httpx test-client deprecation. Tests cover real recorded counters/work delays/CPU, bounds, disabled/authorized faults and expiry, concurrent work rejection, isolated HTTP crash exit code 23, and manifest security/topology invariants. These are application/config tests, not proof of a running cluster. Initial pip download timed out; retry with a 90-second read timeout succeeded.
+Phase 2 local checks: `python -m compileall`, PowerShell parser check, `git diff --check`, venv `pip check` passed. Initial application/config run: 6 passed in 3.72s. Final `python -m pytest -q --junitxml=evidence/unit-tests.xml`: **10 passed in 3.40s**, one Starlette warning about future httpx test-client deprecation. Tests cover real recorded counters/work delays/CPU, bounds, disabled/authorized faults and expiry, concurrent work rejection, isolated HTTP crash exit code 23, manifest security/topology invariants, repository ownership refusal, explicit Kubernetes context and auth-failure publication safety. These are application/config/lifecycle tests, not proof of a running cluster. Initial pip download timed out; retry with a 90-second read timeout succeeded. Runtime and development transitive dependency version locks were generated from the installed environment; Linux container compatibility still awaits an actual build.
+
+Live verification command was executed and **failed**, recorded in `evidence/phase2-verification.json`: the project kubeconfig does not exist because cluster creation never reached node provisioning. Final `kind get clusters` returned an empty list and `docker ps` returned no running containers. Free host memory at the final check: 594680 KiB (~0.57 GiB), C: free ~26.1 GiB. Do not interpret the generated failed verification record as a successful gate.
+
+Evidence: `evidence/environment.json`, `evidence/kind-tool.json`, `evidence/unit-tests.xml`, `evidence/lifecycle-attempts.jsonl`, `evidence/phase2-verification.json`. Initial external download failures preceding lifecycle logging are described above. Local milestones: `8fcf9eb` (planning/audit), `5075add` (tested sample and pending deployment). Subsequent commit records final guards and blocked verification.
+
+## Resume phase 2
+
+1. Restore reliable Docker Hub registry/CDN downloads in Docker Desktop and free memory by closing unneeded applications. No proxy, firewall, BIOS or global WSL settings were changed by this project.
+2. From this repository run `./scripts/Setup.ps1`, `./scripts/Test.ps1`, then `./scripts/Deploy.ps1`. The existing failed-create ownership marker allows retry of this project's cluster. Scripts refuse adoption of another repository's cluster.
+3. Require all live acceptance checks to pass: three Ready nodes, two ready replicas across both workers, per-pod identity, Service DNS/HTTP, loopback access, workload/metrics controls, RBAC and native pod replacement. If they fail, diagnose within phase 2. Then update this status and commit the verified milestone before phase 3.
+4. After GitHub reauthentication, commit reviewed changes and run `python scripts/manage.py publish` to create the private `CloudOps` repository and push. No GitHub remote is currently configured.
 
 ## Pending requirements
 

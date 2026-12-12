@@ -48,6 +48,8 @@ python scripts/manage.py publish
 
 The publication command requires reviewed committed changes and checks that the destination is the authenticated user's private repository named `CloudOps` before pushing. If the name already exists without a configured origin, inspect it before explicitly setting the remote. Never paste or commit a token. GitHub authentication failures are tracked in status and do not block local development.
 
+Current deployment blocker: Docker Hub node/base-image downloads failed repeatedly with TLS handshake timeouts or truncated data. No cluster is running. Restore reliable image downloads, then rerun the commands above; `PROJECT_STATUS.md` records the failed live verification separately from the passing local tests. The scripts have not changed proxy/firewall/WSL settings.
+
 ## Later phases
 
 Prometheus/Metrics Server, custom routing/scaling/healing, the management API/SQLite, React dashboard, automated rollback and Locust comparisons retain all requirements in PROJECT_SPEC.md. Floci is disabled and no Boto3 integration is installed in phase 2. Its documented support requires live contract tests before use. Empty benchmark folders or invented result files are not provided.

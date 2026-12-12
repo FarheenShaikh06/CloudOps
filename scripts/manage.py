@@ -144,9 +144,10 @@ def verify():
         code = "import urllib.request; print(urllib.request.urlopen('http://cloudops-sample.cloudops.svc.cluster.local:8000/health/ready',timeout=5).status)"
         check("in-cluster Service DNS and HTTP", kube("exec", "-n", "cloudops", pods[0]["metadata"]["name"], "--", "python", "-c", code, quiet=True).strip() == "200")
         sa = "system:serviceaccount:cloudops:cloudops-observer"
-        for verb, resource, expected in [("list", "pods", "yes"), ("list", "endpointslices.discovery.k8s.io", "yes"),
-                                          ("delete", "pods", "no"), ("get", "secrets", "no"), ("patch", "deployments/scale", "no")]:
-            result = subprocess.run([*KUBE, "auth", "can-i", verb, resource, "-n", "cloudops", "--as", sa],
+        for verb, resource, expected, extra in [("list", "pods", "yes", []), ("list", "endpointslices.discovery.k8s.io", "yes", []),
+                                          ("delete", "pods", "no", []), ("get", "secrets", "no", []),
+                                          ("patch", "deployments", "no", ["--subresource=scale"])]:
+            result = subprocess.run([*KUBE, "auth", "can-i", verb, resource, *extra, "-n", "cloudops", "--as", sa],
                                     capture_output=True, text=True, timeout=45)
             check(f"RBAC {verb} {resource} = {expected}", result.stdout.strip() == expected)
         import httpx
@@ -187,6 +188,9 @@ def verify():
         report["nativeRecoveryObservationSeconds"] = round(time.monotonic() - started, 3)
         report["nativeRecoveryNote"] = "Single functional replacement check, not a controlled performance benchmark"
         report["passed"] = True
+    except Exception as exc:
+        report["error"] = str(exc)
+        raise
     finally:
         (ROOT / "evidence/phase2-verification.json").write_text(json.dumps(report, indent=2) + "\n")
         print(json.dumps(report, indent=2))
@@ -208,6 +212,7 @@ def cleanup():
 
 
 def publish():
+    # A failed auth check must not mutate origin or attempt a push.
     run(["gh", "auth", "status"], timeout=30)
     if run(["git", "status", "--porcelain"], quiet=True).strip():
         raise RuntimeError("Commit and review pending changes before publishing")

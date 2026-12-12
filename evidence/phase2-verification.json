@@ -1,0 +1,6 @@
+{
+  "observedAt": "2026-12-12T22:43:51.505160+00:00",
+  "checks": [],
+  "passed": false,
+  "error": "Command failed (1): kubectl\nerror: CreateFile C:\\Users\\hp\\Documents\\Codex\\2026-12-13\\https-github-com-goharbor-harbor-https\\outputs\\CloudOps\\work\\cloudops.kubeconfig: The system cannot find the file specified.\n"
+}
