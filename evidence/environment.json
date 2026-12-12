@@ -1,0 +1,63 @@
+{
+  "observedAt": "2026-12-12T22:09:01.4556359Z",
+  "os": "Microsoft Windows 11 Pro",
+  "osVersion": "10.0.26300",
+  "cpu": "12th Gen Intel(R) Core(TM) i5-1235U",
+  "cores": 10,
+  "logicalProcessors": 12,
+  "hypervisorPresent": true,
+  "firmwareVirtualizationReported": false,
+  "usableMemoryKiB": 8052092,
+  "freeMemoryKiB": 687548,
+  "disks": [
+    {
+      "Name": "C",
+      "Used": 218217385984,
+      "Free": 28950818816
+    },
+    {
+      "Name": "D",
+      "Used": 166283866112,
+      "Free": 96914997248
+    },
+    {
+      "Name": "Temp",
+      "Used": 218217385984,
+      "Free": 28950818816
+    }
+  ],
+  "tools": [
+    {
+      "Name": "docker.exe",
+      "Source": "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe"
+    },
+    {
+      "Name": "kubectl.exe",
+      "Source": "C:\\Program Files\\Docker\\Docker\\resources\\bin\\kubectl.exe"
+    },
+    {
+      "Name": "git.exe",
+      "Source": "C:\\Program Files\\Git\\cmd\\git.exe"
+    },
+    {
+      "Name": "gh.exe",
+      "Source": "C:\\Program Files\\GitHub CLI\\gh.exe"
+    },
+    {
+      "Name": "python.exe",
+      "Source": "C:\\Users\\hp\\AppData\\Local\\Programs\\Python\\Python312\\python.exe"
+    },
+    {
+      "Name": "node.exe",
+      "Source": "C:\\Program Files\\nodejs\\node.exe"
+    },
+    {
+      "Name": "npm.ps1",
+      "Source": "C:\\Program Files\\nodejs\\npm.ps1"
+    },
+    {
+      "Name": "wsl.exe",
+      "Source": "C:\\WINDOWS\\system32\\wsl.exe"
+    }
+  ]
+}
