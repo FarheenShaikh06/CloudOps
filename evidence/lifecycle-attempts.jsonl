@@ -3,3 +3,7 @@
 {"command": "verify", "startedAt": "2026-12-12T22:43:51.505160+00:00", "passed": false, "error": "Command failed (1): kubectl\nerror: CreateFile C:\\Users\\hp\\Documents\\Codex\\2026-12-13\\https-github-com-goharbor-harbor-https\\outputs\\CloudOps\\work\\cloudops.kubeconfig: The system cannot find the file specified.\n", "finishedAt": "2026-12-12T22:43:51.635295+00:00"}
 {"command": "publish", "startedAt": "2026-12-12T22:43:47.236678+00:00", "passed": false, "error": "Command failed (1): gh\ngithub.com\n  X Timeout trying to log in to github.com account FarheenShaikh06 (default)\n  - Active account: true\n", "finishedAt": "2026-12-12T22:44:03.188601+00:00"}
 {"command": "publish", "startedAt": "2026-12-12T22:53:42.970441+00:00", "passed": false, "error": "'charmap' codec can't encode character '\\u2713' in position 14: character maps to <undefined>", "finishedAt": "2026-12-12T22:53:43.886696+00:00"}
+{"command": "create", "startedAt": "2026-12-12T23:03:30.214495+00:00", "passed": true, "finishedAt": "2026-12-12T23:04:14.171118+00:00"}
+{"command": "build", "startedAt": "2026-12-12T23:04:27.382132+00:00", "passed": true, "finishedAt": "2026-12-12T23:04:46.504629+00:00"}
+{"command": "deploy", "startedAt": "2026-12-12T23:05:08.777197+00:00", "passed": true, "finishedAt": "2026-12-12T23:05:35.109599+00:00"}
+{"command": "verify", "startedAt": "2026-12-12T23:05:35.927828+00:00", "passed": true, "finishedAt": "2026-12-12T23:05:50.241032+00:00"}

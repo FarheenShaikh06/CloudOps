@@ -12,13 +12,17 @@ import time
 import urllib.request
 from datetime import datetime, timezone
 
+if __package__:
+    from .image_downloads import ensure_image, NODE_IMAGE, PYTHON_IMAGE
+else:
+    from image_downloads import ensure_image, NODE_IMAGE, PYTHON_IMAGE
+
 ROOT = Path(__file__).resolve().parents[1]
 WORK = ROOT / "work"
 TOOLS = ROOT / ".tools"
 KUBECONFIG = WORK / "cloudops.kubeconfig"
 OWNER = WORK / "cluster-owner.json"
 KIND_VERSION = "v0.33.0"
-NODE_IMAGE = "kindest/node:v1.34.11@sha256:44e222ee2132dab25ff87301682f89eb82c7880ea3a1bf543bfe9708fd08d67d"
 KIND = TOOLS / ("kind.exe" if os.name == "nt" else "kind")
 PYTHON = ROOT / ".venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
 KUBE = ["kubectl", "--kubeconfig", str(KUBECONFIG), "--context", "kind-cloudops", "--request-timeout=30s"]
@@ -90,6 +94,9 @@ def create():
         require_owner()
         run([KIND, "export", "kubeconfig", "--name", "cloudops", "--kubeconfig", KUBECONFIG], env=env)
     else:
+        # Fail on transport errors before provisioning any nodes; keep the two
+        # large project pulls sequential and retain successful content in cache.
+        ensure_image(NODE_IMAGE)
         OWNER.write_text(json.dumps({"repository": str(ROOT), "name": "cloudops",
                                      "createdAt": datetime.now(timezone.utc).isoformat()}, indent=2))
         run([KIND, "create", "cluster", "--name", "cloudops", "--config", ROOT / "infra/kind/cluster.yaml",
@@ -99,6 +106,7 @@ def create():
 
 
 def build():
+    ensure_image(PYTHON_IMAGE)
     run(["docker", "build", "--tag", "cloudops-sample:0.1.0", "."], timeout=900)
 
 
@@ -123,14 +131,22 @@ def verify():
         check("exactly three ready nodes", len(nodes) == 3 and all(
             any(c["type"] == "Ready" and c["status"] == "True" for c in n["status"]["conditions"]) for n in nodes),
             [n["metadata"]["name"] for n in nodes])
+        control_planes = [n["metadata"]["name"] for n in nodes
+                          if "node-role.kubernetes.io/control-plane" in n["metadata"]["labels"]]
+        check("exactly one control plane", len(control_planes) == 1, control_planes)
         workers = [n["metadata"]["name"] for n in nodes
                    if n["metadata"]["labels"].get("cloudops.io/role") == "workload"]
         check("two labeled workers", len(workers) == 2, workers)
+        report["nodes"] = [{"name": n["metadata"]["name"],
+                            "kubeletVersion": n["status"]["nodeInfo"]["kubeletVersion"],
+                            "conditions": {c["type"]: c["status"] for c in n["status"]["conditions"]}}
+                           for n in nodes]
         deployment = json.loads(kube("get", "deployment", "cloudops-sample", "-n", "cloudops", "-o", "json", quiet=True))
         check("two ready available replicas", deployment["status"].get("readyReplicas") == 2
               and deployment["status"].get("availableReplicas") == 2)
         pods = json.loads(kube("get", "pods", "-n", "cloudops", "-l", "app=cloudops-sample", "-o", "json", quiet=True))["items"]
         check("replicas placed on both workers", {p["spec"]["nodeName"] for p in pods} == set(workers))
+        check("no sample on control plane", all(p["spec"]["nodeName"] not in control_planes for p in pods))
         identities = []
         for pod in pods:
             pod_name = pod["metadata"]["name"]
@@ -185,6 +201,10 @@ def verify():
         replaced = json.loads(kube("get", "pods", "-n", "cloudops", "-l", "app=cloudops-sample", "-o", "json", quiet=True))["items"]
         check("native Deployment replacement", len(replaced) == 2 and all(p["metadata"]["name"] != victim for p in replaced)
               and all(any(c["type"] == "Ready" and c["status"] == "True" for c in p["status"]["conditions"]) for p in replaced))
+        check("worker placement preserved after replacement", {p["spec"]["nodeName"] for p in replaced} == set(workers))
+        report["finalPods"] = [{"name": p["metadata"]["name"], "node": p["spec"]["nodeName"],
+                               "restartCount": sum(c["restartCount"] for c in p["status"].get("containerStatuses", []))}
+                              for p in replaced]
         report["nativeRecoveryObservationSeconds"] = round(time.monotonic() - started, 3)
         report["nativeRecoveryNote"] = "Single functional replacement check, not a controlled performance benchmark"
         report["passed"] = True

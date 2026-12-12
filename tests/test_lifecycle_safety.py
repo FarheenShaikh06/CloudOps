@@ -1,14 +1,10 @@
 """Validate isolation guards without mutating Docker, Kubernetes or GitHub."""
 
-import importlib.util
 import json
-from pathlib import Path
 
 import pytest
 
-spec = importlib.util.spec_from_file_location("cloudops_manage", Path(__file__).resolve().parents[1] / "scripts/manage.py")
-manage = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(manage)
+from scripts import manage
 
 
 def test_cleanup_refuses_unknown_cluster_without_executing(monkeypatch, tmp_path):

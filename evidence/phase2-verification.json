@@ -1,6 +1,178 @@
 {
-  "observedAt": "2026-12-12T22:43:51.505160+00:00",
-  "checks": [],
-  "passed": false,
-  "error": "Command failed (1): kubectl\nerror: CreateFile C:\\Users\\hp\\Documents\\Codex\\2026-12-13\\https-github-com-goharbor-harbor-https\\outputs\\CloudOps\\work\\cloudops.kubeconfig: The system cannot find the file specified.\n"
+  "observedAt": "2026-12-12T23:05:35.928831+00:00",
+  "checks": [
+    {
+      "name": "exactly three ready nodes",
+      "passed": true,
+      "detail": [
+        "cloudops-control-plane",
+        "cloudops-worker",
+        "cloudops-worker2"
+      ]
+    },
+    {
+      "name": "exactly one control plane",
+      "passed": true,
+      "detail": [
+        "cloudops-control-plane"
+      ]
+    },
+    {
+      "name": "two labeled workers",
+      "passed": true,
+      "detail": [
+        "cloudops-worker",
+        "cloudops-worker2"
+      ]
+    },
+    {
+      "name": "two ready available replicas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "replicas placed on both workers",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no sample on control plane",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "identity matches cloudops-sample-548f5c777-2l5jr",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "identity matches cloudops-sample-548f5c777-hbzrp",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "in-cluster Service DNS and HTTP",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "RBAC list pods = yes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "RBAC list endpointslices.discovery.k8s.io = yes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "RBAC delete pods = no",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "RBAC get secrets = no",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "RBAC patch deployments = no",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "host loopback HTTP access",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "actual bounded CPU and delay",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "workload limits validated",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fault control disabled",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "real Prometheus endpoint",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "native Deployment replacement",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "worker placement preserved after replacement",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "passed": true,
+  "nodes": [
+    {
+      "name": "cloudops-control-plane",
+      "kubeletVersion": "v1.34.11",
+      "conditions": {
+        "MemoryPressure": "False",
+        "DiskPressure": "False",
+        "PIDPressure": "False",
+        "Ready": "True"
+      }
+    },
+    {
+      "name": "cloudops-worker",
+      "kubeletVersion": "v1.34.11",
+      "conditions": {
+        "MemoryPressure": "False",
+        "DiskPressure": "False",
+        "PIDPressure": "False",
+        "Ready": "True"
+      }
+    },
+    {
+      "name": "cloudops-worker2",
+      "kubeletVersion": "v1.34.11",
+      "conditions": {
+        "MemoryPressure": "False",
+        "DiskPressure": "False",
+        "PIDPressure": "False",
+        "Ready": "True"
+      }
+    }
+  ],
+  "identities": [
+    {
+      "service": "cloudops-sample",
+      "instance": "cloudops-sample-548f5c777-2l5jr",
+      "node": "cloudops-worker"
+    },
+    {
+      "service": "cloudops-sample",
+      "instance": "cloudops-sample-548f5c777-hbzrp",
+      "node": "cloudops-worker2"
+    }
+  ],
+  "finalPods": [
+    {
+      "name": "cloudops-sample-548f5c777-hbzrp",
+      "node": "cloudops-worker2",
+      "restartCount": 0
+    },
+    {
+      "name": "cloudops-sample-548f5c777-xxxbz",
+      "node": "cloudops-worker",
+      "restartCount": 0
+    }
+  ],
+  "nativeRecoveryObservationSeconds": 6.656,
+  "nativeRecoveryNote": "Single functional replacement check, not a controlled performance benchmark"
 }

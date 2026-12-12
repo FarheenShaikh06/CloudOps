@@ -1,0 +1,59 @@
+{
+  "observedAt": "2026-12-12T23:07:19.817853+00:00",
+  "containers": [
+    {
+      "uid": 10001,
+      "readOnlyRootFilesystem": true,
+      "python": "3.12.10",
+      "pod": "cloudops-sample-548f5c777-hbzrp",
+      "node": "cloudops-worker2",
+      "dependencyCheck": "No broken requirements found.",
+      "passed": true
+    },
+    {
+      "uid": 10001,
+      "readOnlyRootFilesystem": true,
+      "python": "3.12.10",
+      "pod": "cloudops-sample-548f5c777-xxxbz",
+      "node": "cloudops-worker",
+      "dependencyCheck": "No broken requirements found.",
+      "passed": true
+    }
+  ],
+  "nodeContainerStats": [
+    {
+      "BlockIO": "247MB / 955MB",
+      "CPUPerc": "23.07%",
+      "Container": "5e1fe53e5634bc9738e9ee5d1a86df17ded97d7d9c96df22acf2e77a2994b054",
+      "ID": "5e1fe53e5634",
+      "MemPerc": "22.79%",
+      "MemUsage": "854.9MiB / 3.663GiB",
+      "Name": "cloudops-control-plane",
+      "NetIO": "556kB / 4.78MB",
+      "PIDs": "292"
+    },
+    {
+      "BlockIO": "111MB / 397MB",
+      "CPUPerc": "5.42%",
+      "Container": "05fc9dd150135353673221fe8306856cedc1fb7e4bf7d1f9e10d250a51de29ea",
+      "ID": "05fc9dd15013",
+      "MemPerc": "7.35%",
+      "MemUsage": "275.9MiB / 3.663GiB",
+      "Name": "cloudops-worker2",
+      "NetIO": "694kB / 152kB",
+      "PIDs": "105"
+    },
+    {
+      "BlockIO": "112MB / 397MB",
+      "CPUPerc": "2.66%",
+      "Container": "a5da02f896e1491a39a584a41e8b31779460dbc36d9206d1ceaebef9800390a0",
+      "ID": "a5da02f896e1",
+      "MemPerc": "7.58%",
+      "MemUsage": "284.3MiB / 3.663GiB",
+      "Name": "cloudops-worker",
+      "NetIO": "863kB / 187kB",
+      "PIDs": "107"
+    }
+  ],
+  "passed": true
+}

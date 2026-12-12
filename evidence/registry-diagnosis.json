@@ -1,0 +1,47 @@
+{
+  "observedAt": "2026-12-12T23:01:40.473050+00:00",
+  "probes": [
+    {
+      "repository": "library/python",
+      "reference": "3.12.10-slim-bookworm",
+      "indexDigest": "sha256:fd95fa221297a88e1cf49c55ec1828edd7c5a428187e67b5d1805692d11588db",
+      "passed": true,
+      "manifestAndConfigVerified": true,
+      "compressedLayerBytes": 45397209,
+      "seconds": 10.5
+    },
+    {
+      "repository": "kindest/node",
+      "reference": "sha256:44e222ee2132dab25ff87301682f89eb82c7880ea3a1bf543bfe9708fd08d67d",
+      "indexDigest": "sha256:44e222ee2132dab25ff87301682f89eb82c7880ea3a1bf543bfe9708fd08d67d",
+      "passed": true,
+      "manifestAndConfigVerified": true,
+      "compressedLayerBytes": 377321982,
+      "seconds": 10.532
+    }
+  ],
+  "registryAddresses": [
+    "3.208.251.245",
+    "32.202.70.18",
+    "34.192.177.240",
+    "34.197.103.43",
+    "35.174.58.52",
+    "52.203.5.176",
+    "54.84.91.205",
+    "98.85.72.122"
+  ],
+  "sanitizedRegistryErrors": [
+    "{\"component\":\"dockerd\",\"error\":\"failed to do request: Head \\\"[registry URL redacted]\\\": net/http: TLS handshake timeout\",\"host\":\"registry-1.docker.io\",\"level\":\"info\",\"msg\":\"fetch failed\",\"time\":\"2026-12-12T22:23:04.956792316Z\"}",
+    "{\"component\":\"dockerd\",\"level\":\"error\",\"msg\":\"Handler for POST /v1.52/images/create returned error: failed to resolve reference \\\"docker.io/kindest/node@sha256:44e222ee2132dab25ff87301682f89eb82c7880ea3a1bf543bfe9708fd08d67d\\\": failed to do request: Head \\\"[registry URL redacted]\\\": net/http: TLS handshake timeout\",\"time\":\"2026-12-12T22:23:30.595180870Z\"}",
+    "{\"component\":\"dockerd\",\"error\":\"failed to do request: Head \\\"[registry URL redacted]\\\": net/http: TLS handshake timeout\",\"host\":\"registry-1.docker.io\",\"level\":\"info\",\"msg\":\"fetch failed\",\"time\":\"2026-12-12T22:24:02.837737657Z\"}",
+    "{\"component\":\"dockerd\",\"error\":\"failed to authorize: failed to fetch anonymous token: Get \\\"[registry URL redacted]\\\": net/http: TLS handshake timeout\",\"host\":\"registry-1.docker.io\",\"level\":\"info\",\"msg\":\"fetch failed\",\"time\":\"2026-12-12T22:24:34.530650498Z\"}",
+    "{\"component\":\"dockerd\",\"level\":\"error\",\"msg\":\"Handler for POST /v1.52/images/create returned error: failed to resolve reference \\\"docker.io/kindest/node@sha256:44e222ee2132dab25ff87301682f89eb82c7880ea3a1bf543bfe9708fd08d67d\\\": failed to do request: Head \\\"[registry URL redacted]\\\": net/http: TLS handshake timeout\",\"time\":\"2026-12-12T22:24:34.551035721Z\"}",
+    "{\"component\":\"dockerd\",\"error\":\"failed to do request: Head \\\"[registry URL redacted]\\\": net/http: TLS handshake timeout\",\"host\":\"registry-1.docker.io\",\"level\":\"info\",\"msg\":\"fetch failed\",\"time\":\"2026-12-12T22:25:33.248800645Z\"}",
+    "{\"component\":\"dockerd\",\"error\":\"failed to do request: Head \\\"[registry URL redacted]\\\": net/http: TLS handshake timeout\",\"host\":\"registry-1.docker.io\",\"level\":\"info\",\"msg\":\"fetch failed\",\"time\":\"2026-12-12T22:25:51.252285912Z\"}",
+    "{\"component\":\"dockerd\",\"level\":\"error\",\"msg\":\"Handler for POST /v1.52/images/create returned error: failed to resolve reference \\\"docker.io/kindest/node@sha256:44e222ee2132dab25ff87301682f89eb82c7880ea3a1bf543bfe9708fd08d67d\\\": failed to do request: Head \\\"[registry URL redacted]\\\": net/http: TLS handshake timeout\",\"time\":\"2026-12-12T22:25:51.264908653Z\"}",
+    "{\"component\":\"dockerd\",\"error\":\"failed to do request: Head \\\"[registry URL redacted]\\\": net/http: TLS handshake timeout\",\"level\":\"info\",\"msg\":\"fetch failed\",\"span\":\"resolving docker.io/library/python:3.12.10-slim-bookworm\",\"spanID\":\"416ae5dea4d463ba\",\"time\":\"2026-12-12T22:34:00.125339251Z\",\"traceID\":\"ccd184a4043a4faa471c971527dce147\"}",
+    "{\"component\":\"dockerd\",\"error\":\"rpc error: code = Unknown desc = python:3.12.10-slim-bookworm: failed to resolve source metadata for docker.io/library/python:3.12.10-slim-bookworm: failed to do request: Head \\\"[registry URL redacted]\\\": net/http: TLS handshake timeout\",\"level\":\"error\",\"msg\":\"/moby.buildkit.v1.frontend.LLBBridge/Solve\",\"spanID\":\"f2668d5b9f7244f3\",\"time\":\"2026-12-12T22:34:00.142271294Z\",\"traceID\":\"ccd184a4043a4faa471c971527dce147\"}",
+    "{\"component\":\"dockerd\",\"error\":\"rpc error: code = Unknown desc = python:3.12.10-slim-bookworm: failed to resolve source metadata for docker.io/library/python:3.12.10-slim-bookworm: failed to do request: Head \\\"[registry URL redacted]\\\": net/http: TLS handshake timeout\",\"level\":\"error\",\"msg\":\"/moby.buildkit.v1.Control/Solve\",\"spanID\":\"e0065f882b5f48f5\",\"time\":\"2026-12-12T22:34:00.261593589Z\",\"traceID\":\"ccd184a4043a4faa471c971527dce147\"}",
+    "{\"component\":\"dockerd\",\"level\":\"error\",\"msg\":\"Handler for POST /v1.52/images/create returned error: failed to copy: httpReadSeeker: failed open: failed to do request: Get \\\"[registry URL redacted]\\\": net/http: TLS handshake timeout\",\"time\":\"2026-12-12T22:39:25.359516170Z\"}"
+  ]
+}

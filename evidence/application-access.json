@@ -1,0 +1,13 @@
+{
+  "observedAt": "2026-12-12T23:06:30.823848+00:00",
+  "url": "http://127.0.0.1:18080",
+  "identity": {
+    "service": "cloudops-sample",
+    "instance": "cloudops-sample-548f5c777-hbzrp",
+    "node": "cloudops-worker2"
+  },
+  "identityStatus": 200,
+  "readyStatus": 200,
+  "metricsStatus": 200,
+  "passed": true
+}

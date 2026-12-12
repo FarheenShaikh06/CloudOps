@@ -1,6 +1,6 @@
 # Consolidated architecture
 
-This is the target architecture, not a claim that every component is running. Phase 2 contains only kind infrastructure and sample workload. Later phases are explicitly labeled.
+This is the target architecture. Phase 2 kind infrastructure and sample workload are now running and verified: one control plane, two Ready workers, and one ready sample replica per worker. See ../evidence/phase2-verification.json for actual checks. Components labeled phases 3–11 and the optional Floci layer are still planned; the diagram does not imply they are deployed.
 
 ```mermaid
 flowchart TD

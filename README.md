@@ -2,7 +2,7 @@
 
 Local cloud-native infrastructure management for CE408. Kubernetes and the custom management engine are the core; Floci is an optional AWS-compatible service layer after the core is stable. No real cloud resources or accounts are used.
 
-**Development status:** see [PROJECT_STATUS.md](PROJECT_STATUS.md). Only actual runtime verification counts as a completed feature. No benchmark results exist yet.
+**Development status:** Phase 2 verified: three Ready kind nodes and two ready sample replicas spanning both workers, with 21 live checks and 14 local tests passing. See [PROJECT_STATUS.md](PROJECT_STATUS.md). The management engine/dashboard and benchmark evaluation are later phases; no benchmark results exist yet. Floci remains deferred.
 
 - [Unified requirements](PROJECT_SPEC.md)
 - [Architecture diagram](docs/architecture.md)
@@ -50,7 +50,7 @@ python scripts/manage.py publish
 
 The publication command requires reviewed committed changes and checks that the destination is the authenticated user's private repository named `CloudOps` before pushing. If the name already exists without a configured origin, inspect it before explicitly setting the remote. Never paste or commit a token. GitHub authentication failures are tracked in status and do not block local development.
 
-Current deployment blocker: Docker Hub node/base-image downloads failed repeatedly with TLS handshake timeouts or truncated data. No cluster is running. Restore reliable image downloads, then rerun the commands above; `PROJECT_STATUS.md` records the failed live verification separately from the passing local tests. The scripts have not changed proxy/firewall/WSL settings.
+Docker Hub recovery: the deployment scripts now prefetch only digest-pinned project images, reuse the local cache and retry transient timeouts/EOF errors with bounded backoff. They preserve certificate verification and record actual outcomes. See [download diagnosis](docs/docker-downloads.md) and [current runtime status](PROJECT_STATUS.md). Proxy/firewall/WSL global settings are preserved.
 
 ## Later phases
 
