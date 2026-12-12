@@ -227,6 +227,11 @@ def publish():
 
 
 def main():
+    # gh/kind emit Unicode status symbols; Windows redirected consoles can default
+    # to cp1252 even though child output is decoded as UTF-8 above.
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=["install-tools", "setup", "create", "build", "deploy", "verify", "access", "cleanup", "publish"])
     command = parser.parse_args().command
@@ -241,8 +246,11 @@ def main():
         return 1
     finally:
         attempt["finishedAt"] = datetime.now(timezone.utc).isoformat()
-        with (ROOT / "evidence/lifecycle-attempts.jsonl").open("a", encoding="utf-8") as output:
-            output.write(json.dumps(attempt) + "\n")
+        # Publishing must leave the reviewed checkout clean; record its verified
+        # URL/commit in PROJECT_STATUS instead of modifying a tracked log on push.
+        if command != "publish":
+            with (ROOT / "evidence/lifecycle-attempts.jsonl").open("a", encoding="utf-8") as output:
+                output.write(json.dumps(attempt) + "\n")
     return 0
 
 
