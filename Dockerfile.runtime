@@ -4,5 +4,6 @@ WORKDIR /app
 COPY requirements-runtime.lock.txt .
 RUN pip install --no-cache-dir --timeout 90 --retries 3 -r requirements-runtime.lock.txt
 COPY cloudops ./cloudops
+COPY dashboard/dist ./dashboard
 USER 10001:10001
 CMD ["python", "-m", "cloudops.router"]

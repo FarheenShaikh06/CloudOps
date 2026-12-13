@@ -2,7 +2,7 @@
 
 Local cloud-native infrastructure management for CE408. Kubernetes and the custom management engine are the core; Floci is an optional AWS-compatible service layer after the core is stable. No real cloud resources or accounts are used.
 
-**Development status:** Phases 2–7 are verified, including the centralized FastAPI backend. Latest gate: 72 local tests, 47 live API checks and routing/scaling/monitoring/TLS regressions. See [PROJECT_STATUS.md](PROJECT_STATUS.md) for results and retained failure evidence. React dashboard is next; Floci follows its verification/resource gates in Phase 9. Comprehensive benchmarks and academic deliverables remain deferred.
+**Development status:** Phases 1–8 are verified, including the central API and seven-page React dashboard. Phase 8 passed 72 Python and two frontend unit tests, 15 production checks, rendered-browser controls and routing/scaling/monitoring/TLS regressions. See [PROJECT_STATUS.md](PROJECT_STATUS.md). Phase 9 optional Floci services follow resource/contract gates. Comprehensive benchmarks and academic deliverables remain deferred.
 
 - [Unified requirements](PROJECT_SPEC.md)
 - [Architecture diagram](docs/architecture.md)
@@ -14,6 +14,8 @@ Local cloud-native infrastructure management for CE408. Kubernetes and the custo
 - [Scaling algorithm and exclusive ownership](docs/scaling.md)
 - [Incident diagnosis, recovery and persistent audit](docs/recovery.md)
 - [Central backend API, authentication and bounded testing](docs/backend.md)
+- [React dashboard and browser verification](docs/dashboard.md)
+- [Launching and stopping the local platform](docs/operations.md)
 
 ## Phase 2 setup and verification
 

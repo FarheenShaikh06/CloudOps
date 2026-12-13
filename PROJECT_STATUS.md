@@ -4,7 +4,15 @@ Updated 2026-12-14 PKT.
 
 ## Current checkpoint
 
-**Phases 1–7 are verified; Phase 8 is next under the sequential Phase 7–9 authorization.** Latest complete Phase 6 acceptance commit is 41edcd9. The full new request is docs/phase7-9-request.md. Verified React integration/resource checks must precede Floci. Stop before comprehensive Phase 10 benchmarks and academic deliverables.
+**Phases 1–8 are verified; Phase 9 is next under the sequential Phase 7–9 authorization.** Latest complete Phase 6 acceptance commit is 41edcd9. The full new request is docs/phase7-9-request.md. Verified React integration/resource checks must precede Floci. Stop before comprehensive Phase 10 benchmarks and academic deliverables.
+
+## Phase 8 — verified
+
+Seven React pages use actual backend observations and persistent records. The existing manager serves production assets (image 0.8.0), without another frontend container or external asset dependency. Browser checks exercised all pages, node/pod inspection/search, fixed/HPA/custom switching, actual fixed 2→3→2, all routing strategies, incident filters/timelines, healing pause/resume, every bounded traffic profile, opt-in crash/unresponsive faults and restoration. Actual traffic reached about 16 req/s; job 79ea8b3645 recorded 1,012 HTTP 200 responses in 61.2 seconds. New fault records INC-0031/0032 resolved with native recovery attribution. Desktop/mobile screenshots and DOM observations are retained. The 390-pixel viewport/document widths matched; tables scroll within panels. Invalid duration produced a visible error; the inspected production console had no errors/warnings.
+
+**72 Python tests, two frontend tests and 15 production/static/API/baseline checks passed.** Production build passed and npm audit reported zero vulnerabilities. Regressions passed: **18 routing, 13 scaling, 40 monitoring and 7 TLS/RBAC checks**. Actual custom and HPA scale-up/down and persistence after manager replacement remained functional. All four loopback access endpoints returned HTTP 200. Final state: fixed two across both workers, HPA absent, adaptive routing, healing enabled, fault controls disabled. The reconnecting access helper owns only its own children and leaves occupied ports untouched. See docs/dashboard.md, docs/operations.md and evidence/phase8-*.
+
+Harness notes preserve the corrected benchmark field assumption and an overlapping baseline assertion during routing regression. The final verifier ran sequentially and checked actual termination evidence. A crash can initially be classified unresponsive before termination is reported; INC-0031 retained that classification while evidence records exit 23 and verified recovery. Preserving subsequent specific diagnosis is a Phase 9 improvement; no historical records were relabeled to pass. Component inspection is an observed snapshot, refreshed by reopening. Polling, shared-host limitations and process-local router counters are explicit. Formal performance results remain empty. No Floci container was introduced during Phase 8; Phase 9 follows this verified commit/push.
 
 ## Phase 7 — verified
 
@@ -65,10 +73,10 @@ The kind node topology is preserved. Application pod identities and restart coun
 
 Windows laptop: 7.68 GiB usable RAM; Docker VM about 3.66 GiB, shared by all three kind nodes. Recent host free memory was approximately 0.67 GiB; inspect again before Phase 5. Control all infrastructure operations through the repository kubeconfig/context and ownership record. Do not sum node capacities as independent physical hardware.
 
-See docs/routing.md for deployment, verification and local proxy tunnel commands; docs/monitoring.md for monitoring and Python collectors. Loopback tunnels were restored and verified at 127.0.0.1:18080, :18081 and :18090. Selected-pod replacement can end a port-forward; use the documented commands to reopen it. No general backend/dashboard is implemented yet.
+See docs/routing.md for deployment, verification and local proxy tunnel commands; docs/monitoring.md for monitoring and Python collectors. Loopback tunnels were restored and verified at 127.0.0.1:18080, :18081 and :18090. Selected-pod replacement can end a port-forward; use the documented commands to reopen it. The general backend/dashboard runs in the existing manager; see docs/dashboard.md and docs/operations.md.
 
 ## Remaining phases and limitations
 
-The authorized Phase 4–6 session is complete. Phase 7 general backend, Phase 8 dashboard, advanced rollback and formal Locust evaluation remain future work. Floci is still deferred until the full core stability gate.
+Phases 1–8 are verified. Phase 9 optional Floci contracts/integration and advanced rollback/diagnosis/policies are next. Formal Locust evaluation remains Phase 10; academic deliverables remain deferred.
 
-Missing/stale metrics remain explicit rather than fabricated as zero. Adaptive routing is a documented heuristic with cold/stale latency priors, not a proven optimization. Polling permits transient errors before exclusion. The system shares one laptop/VM, is capped at four sample replicas, and uses singleton router/manager plus local SQLite storage. Router strategy/EWMA/in-flight state is process-local; unified persistent routing configuration belongs to Phase 7. Detailed planning/original requirements remain in PROJECT_SPEC.md and docs/phase4-6-request.md. Private GitHub repository: https://github.com/FarheenShaikh06/CloudOps.
+Missing/stale metrics remain explicit rather than fabricated as zero. Adaptive routing is a documented heuristic with cold/stale latency priors, not a proven optimization. Polling permits transient errors before exclusion. The system shares one laptop/VM, is capped at four sample replicas, and uses singleton router/manager plus local SQLite storage. Router strategy/EWMA/in-flight state is process-local; Phase 7 persists the selected strategy and restores it after router replacement. Detailed planning/original requirements remain in PROJECT_SPEC.md and docs/phase4-6-request.md. Private GitHub repository: https://github.com/FarheenShaikh06/CloudOps.

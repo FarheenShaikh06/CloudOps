@@ -5,3 +5,6 @@
 !requirements-runtime.lock.txt
 !cloudops/
 !cloudops/**/*.py
+!dashboard/
+!dashboard/dist/
+!dashboard/dist/**

@@ -1,11 +1,11 @@
 # Consolidated architecture
 
-Phases 2–7 are verified. The central FastAPI API, collectors, bounded testing and recovery run in the same singleton manager, sharing its action lock, Lease and persistent SQLite. Actual API traffic triggered scaling, dynamic discovery, fault detection, recovery and return to two replicas. React is next; Phase 9 Floci follows verified core UI integration/resource/contract gates. Formal benchmarks remain Phase 10. Evidence is recorded in PROJECT_STATUS.md.
+Phases 2–8 are verified. The central FastAPI API, collectors, bounded testing and recovery run in the same singleton manager, sharing its action lock, Lease and persistent SQLite. Actual API traffic triggered scaling, dynamic discovery, fault detection, recovery and return to two replicas. React static assets run in the existing manager container, with no extra frontend service; Phase 9 Floci follows verified core UI integration/resource/contract gates. Formal benchmarks remain Phase 10. Evidence is recorded in PROJECT_STATUS.md.
 
 ```mermaid
 flowchart TD
-  User[Local browser] --> UI[React dashboard - phase 8 planned]
-  UI --> API[Central FastAPI API - phase 7 verified]
+  User[Local browser] --> UI[React dashboard - phase 8 verified]
+  UI --> API[FastAPI API and static UI - shared manager]
   Traffic[Bounded HTTP traffic - running verification scripts] --> Proxy[Direct pod router - RR least-active adaptive]
   Locust[Locust comparisons - future phase 10] --> Proxy
   subgraph Laptop[Windows laptop - Docker Desktop Linux WSL2]

@@ -6,6 +6,7 @@ import json
 import os
 import time
 import uuid
+from pathlib import Path
 
 from fastapi import FastAPI, Header, HTTPException, Request, Query
 from fastapi.responses import JSONResponse
@@ -22,6 +23,7 @@ from cloudops.backend.service import Backend, api as public_api, auth as auth_ap
 from cloudops.backend.security import ORIGINS
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.exceptions import RequestValidationError
+from fastapi.staticfiles import StaticFiles
 
 
 class Engine:
@@ -395,3 +397,10 @@ async def policy(body: ScalingPolicy, request: Request, x_cloudops_token: str = 
     except Exception as error:
         raise HTTPException(409, str(error)) from error
     return body.model_dump()
+
+
+# Registered last so API, health and OpenAPI routes keep their own semantics.
+# The UI uses hash navigation; unknown API paths still return a genuine 404.
+dashboard_path = Path(__file__).resolve().parents[2] / "dashboard"
+if (dashboard_path / "index.html").is_file():
+    app.mount("/", StaticFiles(directory=dashboard_path, html=True), name="dashboard")

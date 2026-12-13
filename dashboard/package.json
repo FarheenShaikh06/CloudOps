@@ -1,0 +1,22 @@
+{
+  "name": "cloudops-dashboard",
+  "version": "0.8.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "test": "node --test src/data.test.mjs"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "uplot": "1.6.32"
+  },
+  "devDependencies": {
+    "vite": "8.4.2"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}
