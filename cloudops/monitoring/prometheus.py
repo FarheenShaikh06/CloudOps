@@ -70,6 +70,25 @@ class PrometheusClient:
         response.raise_for_status()
         return response.json()["data"]["activeTargets"]
 
+    def range_query(self, expression, *, minutes=15, step=15):
+        if not 1 <= minutes <= 120 or not 5 <= step <= 60 or minutes*60/step > 1440:
+            raise ValueError("Historical query exceeds local bounds")
+        end = self.clock()
+        try:
+            reply = self.client.get("/api/v1/query_range", params={"query": expression, "start": end-minutes*60,
+                "end": end, "step": step, "limit": 20, "timeout": "3s"})
+            reply.raise_for_status()
+            body = reply.json()
+            if body.get("status") != "success" or body.get("data", {}).get("resultType") != "matrix":
+                return {"available": False, "series": [], "reason": "historical_query_error"}
+            series = [{"labels": row["metric"], "values": [[float(t), float(v) if math.isfinite(float(v)) else None] for t,v in row["values"]]}
+                      for row in body["data"]["result"]]
+            available = any(any(v is not None for _,v in row["values"]) for row in series)
+            return {"available": available, "series": series,
+                    "reason": None if available else "no_finite_recorded_samples", "start": end-minutes*60, "end": end, "step": step}
+        except (httpx.HTTPError, ValueError, KeyError, TypeError):
+            return {"available": False, "series": [], "reason": "historical_source_unavailable"}
+
     def application(self, expected_pods=None):
         group = "namespace,pod,node"
         healthy = '(up{job="cloudops-app"} == 1) and on(namespace,pod) ((time()-timestamp(up{job="cloudops-app"})) < 20)'

@@ -207,7 +207,7 @@ class Recovery:
                 "lastTimestamp": v.get("lastTimestamp"), "count": v.get("count")} for v in events
                 if v.get("involvedObject", {}).get("uid") == uid][-8:]
             age = now-(seconds(meta.get("creationTimestamp")) or now)
-            if kind and age >= 15 and not meta.get("deletionTimestamp"):
+            if kind and (age >= 15 or kind in {"container_crash", "repeated_failure"}) and not meta.get("deletionTimestamp"):
                 identifier = self.open("health:"+uid, kind, cause, pod, evidence, onset)
                 item = next(i for i in self.e.store.active_incidents() if i["id"] == identifier)
                 data = item["data"]

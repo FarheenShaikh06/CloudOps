@@ -1,0 +1,239 @@
+{
+  "observedAt": "2026-12-13T18:40:16.914838+00:00",
+  "passed": false,
+  "checks": [
+    {
+      "name": "central infrastructure API rejects unauthenticated requests",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "management API rejects untrusted browser origins",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "CORS allows only explicit local dashboard origin",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Swagger OpenAPI describes required API groups and bearer security",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "browser sign-in creates a private strict session cookie",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "cookie mutation without CSRF is denied",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "authenticated browser mutation with CSRF is functional",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "logout invalidates the actual session",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one-time local sign-in ticket works once",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "infrastructure API returns three real Ready nodes and worker pod placement",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "node and pod resource values are real available samples",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "component inspection is scoped to actual infrastructure",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "existing SQLite incident history is reused",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "incident filters and pagination work",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "actual decisions history is exposed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "actual actions history is exposed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "actual events history is exposed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "benchmark page contract is explicitly empty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unbounded traffic and unconfirmed fault input are rejected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fault action is denied before opt-in window",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "round_robin strategy API changes the real router",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "least_connections strategy API changes the real router",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "adaptive strategy API changes the real router",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "overlapping traffic jobs are refused",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "traffic and latency metrics respond to actual API-started traffic",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "per-pod request distribution and active samples are retrievable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "actual rps history is available",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "actual latency history is available",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "actual p95 history is available",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "actual cpu history is available",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "actual memory history is available",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "actual active history is available",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "actual replicas history is available",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "stop API persists real traffic outcomes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "HPA API creates the actual CPU autoscaler",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "custom API transition removes HPA before custom ownership",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "central traffic and policy APIs trigger actual automatic scale-up and discovery",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "custom scaling returns to two after traffic stops",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "authenticated fault window arms the actual workload with expiry",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "fault target outside Deployment is rejected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "crash API applies an actual application fault",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "observations": {},
+  "normalJob": {
+    "id": "13c86045b7cf49f6bfd10fe3983a753b",
+    "kind": "traffic",
+    "status": "stopped",
+    "started_at": "2026-12-13T18:40:20.367476+00:00",
+    "config": {
+      "profile": "normal",
+      "duration_seconds": 60,
+      "concurrency": 2
+    },
+    "responses": {
+      "200": 52
+    },
+    "pod_distribution": {
+      "cloudops-sample-548f5c777-bvwxq": 27,
+      "cloudops-sample-548f5c777-65l82": 25
+    },
+    "successful_pod_distribution": {
+      "cloudops-sample-548f5c777-bvwxq": 27,
+      "cloudops-sample-548f5c777-65l82": 25
+    },
+    "completed": 52,
+    "elapsed_seconds": 7.124477609999985,
+    "average_client_latency_seconds": 0.21905511846001674,
+    "ended_at": "2026-12-13T18:40:27.503017+00:00"
+  },
+  "error": "Backend live condition timed out"
+}

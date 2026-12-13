@@ -135,6 +135,9 @@ class InfrastructureMonitor:
                          memory_percent_of_capacity=100 * usage["memory_bytes"] / memory if usage["available"] and memory else None)
             conditions = {c["type"]: c["status"] for c in node["status"]["conditions"]}
             result["nodes"].append({"name": name, "uid": node["metadata"]["uid"], "ready": conditions.get("Ready") == "True",
+                                    "roles": [k.split("/", 1)[1] for k in node["metadata"].get("labels", {}) if k.startswith("node-role.kubernetes.io/")] or (["worker"] if node["metadata"].get("labels", {}).get("cloudops.io/role") == "workload" else []),
+                                    "kubelet_version": node["status"]["nodeInfo"]["kubeletVersion"],
+                                    "operating_system": node["status"]["nodeInfo"]["osImage"],
                                     "conditions": conditions, "capacity_cpu_cores": cpu, "capacity_memory_bytes": memory, "usage": usage})
         for pod in data["pods"].get("items", []):
             name = pod["metadata"]["name"]

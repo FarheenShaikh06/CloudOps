@@ -19,6 +19,8 @@ class Store:
             # One serialized local writer. DELETE/FULL deliberately avoids the
             # multi-connection WAL checkpoint concerns in older bundled SQLite.
             db.execute("PRAGMA journal_mode=DELETE")
+            if db.execute("PRAGMA user_version").fetchone()[0] > 3:
+                raise RuntimeError("Database schema is newer than this manager")
             db.executescript("""
                 CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY, value TEXT NOT NULL);
                 CREATE TABLE IF NOT EXISTS decisions(id INTEGER PRIMARY KEY, created_at TEXT NOT NULL, actor TEXT NOT NULL,
@@ -30,7 +32,9 @@ class Store:
                 CREATE UNIQUE INDEX IF NOT EXISTS active_incident ON incidents(correlation) WHERE status != 'resolved';
                 CREATE TABLE IF NOT EXISTS actions(id INTEGER PRIMARY KEY, created_at TEXT NOT NULL,
                     incident_id INTEGER NOT NULL, actor TEXT NOT NULL, action TEXT NOT NULL, outcome TEXT NOT NULL, payload TEXT NOT NULL);
-                PRAGMA user_version=2;
+                CREATE TABLE IF NOT EXISTS testing_jobs(id TEXT PRIMARY KEY, created_at TEXT NOT NULL, data TEXT NOT NULL);
+                CREATE TABLE IF NOT EXISTS telemetry_samples(id INTEGER PRIMARY KEY, created_at TEXT NOT NULL, data TEXT NOT NULL);
+                PRAGMA user_version=3;
             """)
 
     @contextmanager
@@ -112,3 +116,42 @@ class Store:
             db.execute("DELETE FROM incidents WHERE status='resolved' AND id NOT IN (SELECT id FROM incidents ORDER BY id DESC LIMIT 2000)")
             db.execute("DELETE FROM actions WHERE incident_id NOT IN (SELECT id FROM incidents)")
             db.execute("DELETE FROM settings WHERE key LIKE 'pod:%' AND CAST(json_extract(value,'$.last_seen') AS REAL) < ?", (__import__('time').time()-86400,))
+            db.execute("DELETE FROM telemetry_samples WHERE id NOT IN (SELECT id FROM telemetry_samples ORDER BY id DESC LIMIT 720)")
+            db.execute("DELETE FROM testing_jobs WHERE id NOT IN (SELECT id FROM testing_jobs ORDER BY created_at DESC LIMIT 100)")
+
+    def save_job(self, job):
+        with self.connection() as db:
+            db.execute("INSERT INTO testing_jobs VALUES(?,?,?) ON CONFLICT(id) DO UPDATE SET data=excluded.data", (job["id"], job["started_at"], json.dumps(job, allow_nan=False)))
+
+    def jobs(self, limit=50):
+        with self.connection() as db:
+            return [json.loads(r[0]) for r in db.execute("SELECT data FROM testing_jobs ORDER BY created_at DESC LIMIT ?", (min(limit,100),))]
+
+    def sample(self, data):
+        with self.connection() as db:
+            db.execute("INSERT INTO telemetry_samples(created_at,data) VALUES(?,?)", (utcnow(), json.dumps(data, allow_nan=False)))
+
+    def samples(self, since):
+        with self.connection() as db:
+            return [{"at": r[0], **json.loads(r[1])} for r in db.execute("SELECT created_at,data FROM telemetry_samples WHERE created_at>=? ORDER BY id LIMIT 720", (since,))]
+
+    def records(self, table, limit=50, offset=0, filters=None):
+        if table not in {"incidents", "actions", "decisions", "events"}:
+            raise ValueError("Unknown record table")
+        clauses, parameters = [], []
+        for key, value in (filters or {}).items():
+            column = {"status": "status", "type": "json_extract(data,'$.type')", "severity": "json_extract(data,'$.severity')"}.get(key)
+            if table != "incidents" or not column:
+                raise ValueError("Unsupported record filter")
+            if value:
+                clauses.append(column+"=?")
+                parameters.append(value)
+        where = " WHERE "+" AND ".join(clauses) if clauses else ""
+        with self.connection() as db:
+            total = db.execute(f"SELECT count(*) FROM {table}"+where, parameters).fetchone()[0]
+            rows = [dict(r) for r in db.execute(f"SELECT * FROM {table}"+where+" ORDER BY id DESC LIMIT ? OFFSET ?", (*parameters, limit, offset))]
+        for row in rows:
+            for key in ("data", "payload", "inputs"):
+                if key in row:
+                    row[key] = json.loads(row[key])
+        return {"items": rows, "total": total, "limit": limit, "offset": offset}

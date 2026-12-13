@@ -1,4 +1,5 @@
 from datetime import datetime, timezone
+from datetime import timedelta
 import asyncio
 from types import SimpleNamespace
 
@@ -97,3 +98,26 @@ def test_rollout_and_exact_routed_pods_are_required_for_recovery():
     dep["status"]["updatedReplicas"] = 2
     router["backends"][1]["name"] = "unrelated"
     assert not workload_recovered(dep, pods, router)
+
+
+def test_real_termination_is_not_lost_during_startup_grace(tmp_path):
+    stamp = datetime.now(timezone.utc)
+    dep = {"metadata": {"uid": "deployment", "generation": 1}, "spec": {"replicas": 1}, "status": {
+        "observedGeneration": 1, "replicas": 1, "updatedReplicas": 1, "availableReplicas": 1}}
+    pod = {"metadata": {"name": "cloudops-sample-fixture", "uid": "young-pod", "creationTimestamp": (stamp-timedelta(seconds=5)).isoformat()},
+        "spec": {"containers": [{"resources": {"limits": {"cpu": "500m", "memory": "128Mi"}}}]},
+        "status": {"phase": "Running", "conditions": [{"type": "Ready", "status": "True"}], "containerStatuses": [{"restartCount": 1,
+            "lastState": {"terminated": {"exitCode": 23, "finishedAt": stamp.isoformat()}}}]}}
+    store = Store(tmp_path/"young-crash.db")
+    engine = SimpleNamespace(store=store, lock=asyncio.Lock())
+    recovery = Recovery(engine)
+    recovery.collect = lambda: (dep, [pod], [], {}, {"young-pod": {"live": 200, "ready": 200}}, {
+        "backends": [{"name": "cloudops-sample-fixture", "eligible": True}], "discovery_age_seconds": 1})
+    try:
+        asyncio.run(recovery.cycle())
+        assert store.active_incidents()[0]["data"]["type"] == "container_crash"
+        asyncio.run(recovery.cycle())
+        assert store.history("incidents")[0]["status"] == "resolved"
+        assert not store.history("actions")
+    finally:
+        recovery.http.close()

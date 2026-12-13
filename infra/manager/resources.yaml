@@ -38,7 +38,7 @@ rules:
   - apiGroups: [apps]
     resources: [deployments]
     resourceNames: [cloudops-sample]
-    verbs: [get]
+    verbs: [get, patch]
   - apiGroups: [apps]
     resources: [deployments/scale]
     resourceNames: [cloudops-sample]
@@ -132,13 +132,18 @@ spec:
             claimName: cloudops-manager-data
       containers:
         - name: manager
-          image: cloudops-runtime:0.6.2
+          image: cloudops-runtime:0.7.2
           imagePullPolicy: Never
           command: [python, -m, cloudops.manager]
           ports:
             - name: http
               containerPort: 8081
           env:
+            - name: CLOUDOPS_FAULT_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: cloudops-fault-controls
+                  key: token
             - name: CLOUDOPS_ADMIN_TOKEN
               valueFrom:
                 secretKeyRef:

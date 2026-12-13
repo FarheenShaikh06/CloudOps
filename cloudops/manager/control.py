@@ -40,6 +40,23 @@ class ControlAPI:
     def hpas(self):
         return self.request("GET", HPAS)["items"]
 
+    def testing_environment(self, env):
+        """Only the bounded testing subsystem supplies this saved/restored env list."""
+        from .recovery import DEP
+        current = self.api.get(DEP)
+        if current["metadata"]["name"] != "cloudops-sample" or not isinstance(env, list):
+            raise ValueError("Invalid testing target")
+        headers = {"Content-Type": "application/strategic-merge-patch+json"}
+        if self.api.token_file:
+            headers["Authorization"] = "Bearer "+self.api.token_file.read_text().strip()
+        # Replace the entire array so an expired window cannot leave a token ref.
+        body = {"metadata": {"resourceVersion": current["metadata"]["resourceVersion"]}, "spec": {"template": {"spec": {
+            "containers": [{"name": "sample", "env": [{"$patch": "replace"}, *env]}]}}}}
+        response = self.api.client.patch(DEP, headers=headers, json=body)
+        if response.status_code >= 400:
+            raise MetricsUnavailable(f"Testing environment change failed: HTTP {response.status_code}")
+        return response.json()
+
     def delete_pod(self, candidate):
         from .recovery import owned_pods, ready, DEP, RS, BASE
         name = candidate["metadata"]["name"]

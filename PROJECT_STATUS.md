@@ -1,10 +1,20 @@
 # CloudOps project status
 
-Updated 2026-12-13 PKT.
+Updated 2026-12-14 PKT.
 
 ## Current checkpoint
 
-**Phases 1–6 and the final integrated scenario are verified. Work stops before Phase 7.** Phase 4 was committed/pushed as 07c14dd, Phase 5 as 29b2e72 and Phase 6 as 15bf08a; the closing commit adds integrated/final acceptance evidence. Floci, academic deliverables and advanced rollback remain deferred.
+**Phases 1–7 are verified; Phase 8 is next under the sequential Phase 7–9 authorization.** Latest complete Phase 6 acceptance commit is 41edcd9. The full new request is docs/phase7-9-request.md. Verified React integration/resource checks must precede Floci. Stop before comprehensive Phase 10 benchmarks and academic deliverables.
+
+## Phase 7 — verified
+
+Docker Desktop was stopped at session start. Starting it recovered the existing three kind nodes with original UIDs and persistent data. Docker changed their internal IP assignments; scoped monitoring hostAliases were reconciled to verified Docker/Kubernetes IP agreement, preserving TLS, certificates, images and PVCs. A baseline verifier wrongly required lifetime-zero restarts after Docker restart; it now checks restart-count changes against the captured baseline. The initial failed record is retained. A new temporary process-scoped sleep inhibitor is active for this session.
+
+The FastAPI backend is integrated into the existing singleton manager, image cloudops-runtime:0.7.2, reusing its Lease/action lock, controllers, collectors and SQLite PVC. It exposes scoped infrastructure/component inspection, resource and per-pod/proxy metrics, actual Prometheus history, sampled replica history, validated fixed/HPA/custom policies, persistent routing selection, incident/action/decision/event pagination and filters, bounded real workload jobs and a reversible opt-in fault window. Swagger/OpenAPI is available at the manager /docs. Bearer authentication and strict HTTP-only browser sessions, CSRF, explicit local CORS, one-use login tickets, input bounds and redacted validation errors protect the surface. Fault credentials are distinct from administrator credentials.
+
+**72 local tests and 47 live API checks passed.** Live checks covered auth/session/CSRF/CORS/tickets, every API group, actual telemetry/history, all three strategies, job start/stop/limits, native HPA creation/removal, custom API-driven 2→3→2, actual exit-23 crash and unresponsive timeout/liveness failure, observed incident recovery, automatic window expiry and history/configuration after manager replacement. The first API fault run exposed a startup-age filter that lost an actual new crash; the detector now records terminations/backoff regardless of initial readiness grace. Failed evidence and the observed persisted restart-without-incident diagnosis are retained separately.
+
+Regressions passed: **18 routing, 13 scaling, 40 monitoring and 7 TLS/RBAC checks**. Existing cluster/PVC/monitoring were retained. Final state is fixed two, HPA absent, fault window disabled and sample token reference removed. Typical observed manager/router memory was 55Mi/46Mi; no backend container was added. Evidence is evidence/phase7-*, documentation is docs/backend.md. No React UI, Floci or Phase 10 experimental results were claimed at this gate.
 
 ## Phase 6 — verified, including integrated acceptance
 

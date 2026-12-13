@@ -146,7 +146,8 @@ def main(output_path=None):
             # Same node UID, application pod UID/restarts, deployment generation: no recreation.
             check("original node identities preserved", {n["name"]: n["uid"] for n in infrastructure["nodes"]} == {n["metadata"]["name"]: n["metadata"]["uid"] for n in baseline["nodes"]})
             check("original sample pod identities preserved", {p["name"]: p["uid"] for p in infrastructure["pods"]} == {p["metadata"]["name"]: p["metadata"]["uid"] for p in baseline["pods"]})
-            check("sample pods did not restart", all(p["restart_count"] == 0 and p["ready"] for p in infrastructure["pods"]))
+            baseline_restarts = {p["metadata"]["name"]: sum(c.get("restartCount", 0) for c in p.get("status", {}).get("containerStatuses", [])) for p in baseline["pods"]}
+            check("sample pods did not restart during verification", all(p["restart_count"] == baseline_restarts[p["name"]] and p["ready"] for p in infrastructure["pods"]))
             check("worker placement unchanged", {p["node"] for p in infrastructure["pods"]} == {"cloudops-worker", "cloudops-worker2"})
             check("sample deployment generation unchanged", infrastructure["deployment"]["generation"] == baseline["deployment"]["metadata"]["generation"])
             service = manage.kube("exec", "-n", "cloudops", pod_names[0], "--", "python", "-c",

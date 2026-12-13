@@ -1,0 +1,5052 @@
+{
+  "observedAt": "2026-12-13T18:53:30.483801+00:00",
+  "checks": [
+    {
+      "name": "initial ready backends match application replicas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unauthenticated strategy mutation rejected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "failure injection cannot be forwarded",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "round_robin actual direct pod responses",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "round_robin distributes requests across ready pods",
+      "passed": true,
+      "detail": {
+        "cloudops-sample-548f5c777-qql8l": 24,
+        "cloudops-sample-548f5c777-wxzzs": 24
+      }
+    },
+    {
+      "name": "round robin distribution differs by at most one",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "round robin handles concurrent work with capacity guards",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "least_connections actual direct pod responses",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "least_connections distributes requests across ready pods",
+      "passed": true,
+      "detail": {
+        "cloudops-sample-548f5c777-wxzzs": 24,
+        "cloudops-sample-548f5c777-qql8l": 24
+      }
+    },
+    {
+      "name": "adaptive actual direct pod responses",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "adaptive distributes requests across ready pods",
+      "passed": true,
+      "detail": {
+        "cloudops-sample-548f5c777-wxzzs": 23,
+        "cloudops-sample-548f5c777-qql8l": 25
+      }
+    },
+    {
+      "name": "least connections avoids a genuinely busy backend",
+      "passed": true,
+      "detail": {
+        "busy": "cloudops-sample-548f5c777-qql8l",
+        "selected": "cloudops-sample-548f5c777-wxzzs"
+      }
+    },
+    {
+      "name": "adaptive selection exposes measured explainable components",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "adaptive follows lower actual measured workload score",
+      "passed": true,
+      "detail": {
+        "slow_observation": "cloudops-sample-548f5c777-qql8l",
+        "fast_observation": "cloudops-sample-548f5c777-wxzzs",
+        "lowest_score": "cloudops-sample-548f5c777-wxzzs",
+        "selected": "cloudops-sample-548f5c777-wxzzs"
+      }
+    },
+    {
+      "name": "new replica discovered and actually receives traffic",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "real unready canary excluded from discovery and traffic",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "removed/terminating replica no longer routed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "router real metrics scraped by Prometheus",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "passed": true,
+  "strategies": {
+    "round_robin": {
+      "distribution": {
+        "cloudops-sample-548f5c777-qql8l": 24,
+        "cloudops-sample-548f5c777-wxzzs": 24
+      },
+      "responses": [
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.14857930000016495
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.06428300000015952
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.052998999999999796
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.05520410000008269
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.06206580000025497
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.05672450000020035
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.05688789999976507
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.057071300000188785
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.05870850000019345
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.05372159999978976
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.05787159999999858
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.05577880000009827
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.05962580000004891
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.05709190000015951
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.05828910000036558
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.058493100000305276
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.055225699999937206
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.06277570000020205
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.06051630000001751
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.059610000000247965
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.05848680000008244
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.05627869999989343
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.05598149999968882
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.05564060000006066
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.059515899999951216
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.0557954000000791
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.05898909999996249
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.05638779999981125
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.05421589999969001
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.05685360000006767
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.05766559999983656
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.0581993999999213
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.056895000000167784
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.056009999999787397
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.05550730000004478
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.05484019999994416
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.05564430000003995
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.0579462999999123
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.05790590000015072
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.05673109999997905
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.056542199999967124
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.05840940000007322
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.05632500000001528
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.05714910000006057
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.05782999999973981
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.05860880000000179
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.057469400000172755
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.05565810000007332
+        }
+      ]
+    },
+    "least_connections": {
+      "distribution": {
+        "cloudops-sample-548f5c777-wxzzs": 24,
+        "cloudops-sample-548f5c777-qql8l": 24
+      },
+      "responses": [
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "least_connections",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.1430425999997169
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "least_connections",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.11250910000035219
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "least_connections",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.14411659999996118
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "least_connections",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.10034519999999247
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "least_connections",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.13897859999997308
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "least_connections",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.12239580000004935
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "least_connections",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.06315540000014153
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "least_connections",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.06918210000003455
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "least_connections",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.06239340000001903
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "least_connections",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.06455749999986438
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "least_connections",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.06617020000021512
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "least_connections",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.07082220000029338
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "least_connections",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.06090519999997923
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "least_connections",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.05927979999978561
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "least_connections",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.06216259999973772
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "least_connections",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.0626366000001326
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "least_connections",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.06514619999961724
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "least_connections",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.062377400000059424
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "least_connections",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.062003099999856204
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "least_connections",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.08006860000023153
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "least_connections",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.06615389999979016
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "least_connections",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.06354499999997643
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "least_connections",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.06302289999985078
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "least_connections",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.06340890000001309
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "least_connections",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.0767001999997774
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "least_connections",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.06031359999997221
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "least_connections",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.06235599999990882
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "least_connections",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.06196880000015881
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "least_connections",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.05990939999992406
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "least_connections",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.059152199999971344
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "least_connections",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.05897180000010849
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "least_connections",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.06061490000001868
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "least_connections",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.05875289999994493
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "least_connections",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.062089100000321196
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "least_connections",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.05740590000004886
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "least_connections",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.05734170000005179
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "least_connections",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.057201399999939895
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "least_connections",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.05824040000015884
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "least_connections",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.05980829999998605
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "least_connections",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.05877489999966201
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "least_connections",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.058357599999908416
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "least_connections",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.0586247999999614
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "least_connections",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.05814069999996718
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "least_connections",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.06022399999983463
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "least_connections",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.05917180000005828
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "least_connections",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.057616500000222004
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "least_connections",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.058575999999902706
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "least_connections",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.05684149999979127
+        }
+      ]
+    },
+    "adaptive": {
+      "distribution": {
+        "cloudops-sample-548f5c777-wxzzs": 23,
+        "cloudops-sample-548f5c777-qql8l": 25
+      },
+      "responses": [
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "adaptive",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.09118100000023333
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "adaptive",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.11238779999985127
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "adaptive",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.11159040000029563
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "adaptive",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.11980690000018512
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "adaptive",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.09745069999962652
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "adaptive",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.11475390000032348
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "adaptive",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.06701879999991434
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "adaptive",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.06442900000001828
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "adaptive",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.07288100000005215
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "adaptive",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.076231099999859
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "adaptive",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.07634729999972478
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "adaptive",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.07877349999989747
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "adaptive",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.06091440000000148
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "adaptive",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.058593499999915366
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "adaptive",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.05845519999957105
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "adaptive",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.057989200000065466
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "adaptive",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.0670588999996653
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "adaptive",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.06622590000006312
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "adaptive",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.05916919999981474
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "adaptive",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.05714820000002874
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "adaptive",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.05873699999983728
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "adaptive",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.06326490000037666
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "adaptive",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.06539149999980509
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "adaptive",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.06624539999984336
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "adaptive",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.06277230000023337
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "adaptive",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.06243700000004537
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "adaptive",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.058000300000003335
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "adaptive",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.05951740000000427
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "adaptive",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.06175000000030195
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "adaptive",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.06307779999997365
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "adaptive",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.0665023999999903
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "adaptive",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.06425080000008165
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "adaptive",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.0607082999999875
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "adaptive",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.057336599999871396
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "adaptive",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.06310090000033597
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "adaptive",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.06053220000012516
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "adaptive",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.06322719999980109
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "adaptive",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.06559530000004088
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "adaptive",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.058218699999997625
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "adaptive",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.06078960000013467
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "adaptive",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.059565699999893695
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "adaptive",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.06365929999992659
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "adaptive",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.060257199999796285
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "adaptive",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.058453199999803473
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "adaptive",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.05933610000010958
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-wxzzs",
+          "strategy": "adaptive",
+          "identity": "cloudops-sample-548f5c777-wxzzs",
+          "seconds": 0.05637270000033823
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "adaptive",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.07200719999991634
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qql8l",
+          "strategy": "adaptive",
+          "identity": "cloudops-sample-548f5c777-qql8l",
+          "seconds": 0.05948790000002191
+        }
+      ]
+    }
+  },
+  "concurrentRoundRobin": {
+    "distribution": {
+      "cloudops-sample-548f5c777-qql8l": 24,
+      "cloudops-sample-548f5c777-wxzzs": 24
+    },
+    "responses": [
+      {
+        "status": 200,
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "strategy": "round_robin",
+        "identity": "cloudops-sample-548f5c777-qql8l",
+        "seconds": 0.11276610000004439
+      },
+      {
+        "status": 200,
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "strategy": "round_robin",
+        "identity": "cloudops-sample-548f5c777-wxzzs",
+        "seconds": 0.11725459999979648
+      },
+      {
+        "status": 200,
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "strategy": "round_robin",
+        "identity": "cloudops-sample-548f5c777-qql8l",
+        "seconds": 0.1256834999999228
+      },
+      {
+        "status": 200,
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "strategy": "round_robin",
+        "identity": "cloudops-sample-548f5c777-qql8l",
+        "seconds": 0.11419900000009875
+      },
+      {
+        "status": 200,
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "strategy": "round_robin",
+        "identity": "cloudops-sample-548f5c777-wxzzs",
+        "seconds": 0.1293922999998358
+      },
+      {
+        "status": 200,
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "strategy": "round_robin",
+        "identity": "cloudops-sample-548f5c777-qql8l",
+        "seconds": 0.12434870000015508
+      },
+      {
+        "status": 200,
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "strategy": "round_robin",
+        "identity": "cloudops-sample-548f5c777-wxzzs",
+        "seconds": 0.1320394999997916
+      },
+      {
+        "status": 200,
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "strategy": "round_robin",
+        "identity": "cloudops-sample-548f5c777-wxzzs",
+        "seconds": 0.1188350000002174
+      },
+      {
+        "status": 200,
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "strategy": "round_robin",
+        "identity": "cloudops-sample-548f5c777-qql8l",
+        "seconds": 0.0625623999999334
+      },
+      {
+        "status": 200,
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "strategy": "round_robin",
+        "identity": "cloudops-sample-548f5c777-wxzzs",
+        "seconds": 0.06205890000001091
+      },
+      {
+        "status": 200,
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "strategy": "round_robin",
+        "identity": "cloudops-sample-548f5c777-qql8l",
+        "seconds": 0.06499080000003232
+      },
+      {
+        "status": 200,
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "strategy": "round_robin",
+        "identity": "cloudops-sample-548f5c777-wxzzs",
+        "seconds": 0.06699870000011288
+      },
+      {
+        "status": 200,
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "strategy": "round_robin",
+        "identity": "cloudops-sample-548f5c777-qql8l",
+        "seconds": 0.0662851000001865
+      },
+      {
+        "status": 200,
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "strategy": "round_robin",
+        "identity": "cloudops-sample-548f5c777-wxzzs",
+        "seconds": 0.06923400000005131
+      },
+      {
+        "status": 200,
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "strategy": "round_robin",
+        "identity": "cloudops-sample-548f5c777-qql8l",
+        "seconds": 0.08038200000009965
+      },
+      {
+        "status": 200,
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "strategy": "round_robin",
+        "identity": "cloudops-sample-548f5c777-wxzzs",
+        "seconds": 0.07241030000022874
+      },
+      {
+        "status": 200,
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "strategy": "round_robin",
+        "identity": "cloudops-sample-548f5c777-qql8l",
+        "seconds": 0.06046650000007503
+      },
+      {
+        "status": 200,
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "strategy": "round_robin",
+        "identity": "cloudops-sample-548f5c777-wxzzs",
+        "seconds": 0.058541800000057265
+      },
+      {
+        "status": 200,
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "strategy": "round_robin",
+        "identity": "cloudops-sample-548f5c777-qql8l",
+        "seconds": 0.05961380000007921
+      },
+      {
+        "status": 200,
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "strategy": "round_robin",
+        "identity": "cloudops-sample-548f5c777-wxzzs",
+        "seconds": 0.0656847000000198
+      },
+      {
+        "status": 200,
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "strategy": "round_robin",
+        "identity": "cloudops-sample-548f5c777-qql8l",
+        "seconds": 0.05987379999987752
+      },
+      {
+        "status": 200,
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "strategy": "round_robin",
+        "identity": "cloudops-sample-548f5c777-wxzzs",
+        "seconds": 0.06167760000016642
+      },
+      {
+        "status": 200,
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "strategy": "round_robin",
+        "identity": "cloudops-sample-548f5c777-qql8l",
+        "seconds": 0.06052610000006098
+      },
+      {
+        "status": 200,
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "strategy": "round_robin",
+        "identity": "cloudops-sample-548f5c777-wxzzs",
+        "seconds": 0.06113419999974212
+      },
+      {
+        "status": 200,
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "strategy": "round_robin",
+        "identity": "cloudops-sample-548f5c777-qql8l",
+        "seconds": 0.058884499999749096
+      },
+      {
+        "status": 200,
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "strategy": "round_robin",
+        "identity": "cloudops-sample-548f5c777-wxzzs",
+        "seconds": 0.059229100000266044
+      },
+      {
+        "status": 200,
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "strategy": "round_robin",
+        "identity": "cloudops-sample-548f5c777-qql8l",
+        "seconds": 0.05857109999988097
+      },
+      {
+        "status": 200,
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "strategy": "round_robin",
+        "identity": "cloudops-sample-548f5c777-wxzzs",
+        "seconds": 0.06078860000025088
+      },
+      {
+        "status": 200,
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "strategy": "round_robin",
+        "identity": "cloudops-sample-548f5c777-qql8l",
+        "seconds": 0.0820040999997218
+      },
+      {
+        "status": 200,
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "strategy": "round_robin",
+        "identity": "cloudops-sample-548f5c777-wxzzs",
+        "seconds": 0.07631390000005922
+      },
+      {
+        "status": 200,
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "strategy": "round_robin",
+        "identity": "cloudops-sample-548f5c777-qql8l",
+        "seconds": 0.07657259999996313
+      },
+      {
+        "status": 200,
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "strategy": "round_robin",
+        "identity": "cloudops-sample-548f5c777-wxzzs",
+        "seconds": 0.07178239999984726
+      },
+      {
+        "status": 200,
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "strategy": "round_robin",
+        "identity": "cloudops-sample-548f5c777-qql8l",
+        "seconds": 0.07606759999998758
+      },
+      {
+        "status": 200,
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "strategy": "round_robin",
+        "identity": "cloudops-sample-548f5c777-wxzzs",
+        "seconds": 0.07154690000015762
+      },
+      {
+        "status": 200,
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "strategy": "round_robin",
+        "identity": "cloudops-sample-548f5c777-qql8l",
+        "seconds": 0.07267309999997451
+      },
+      {
+        "status": 200,
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "strategy": "round_robin",
+        "identity": "cloudops-sample-548f5c777-wxzzs",
+        "seconds": 0.0790604999997413
+      },
+      {
+        "status": 200,
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "strategy": "round_robin",
+        "identity": "cloudops-sample-548f5c777-qql8l",
+        "seconds": 0.06331180000006498
+      },
+      {
+        "status": 200,
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "strategy": "round_robin",
+        "identity": "cloudops-sample-548f5c777-qql8l",
+        "seconds": 0.1031714999999167
+      },
+      {
+        "status": 200,
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "strategy": "round_robin",
+        "identity": "cloudops-sample-548f5c777-wxzzs",
+        "seconds": 0.06553660000008676
+      },
+      {
+        "status": 200,
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "strategy": "round_robin",
+        "identity": "cloudops-sample-548f5c777-qql8l",
+        "seconds": 0.0762960999995812
+      },
+      {
+        "status": 200,
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "strategy": "round_robin",
+        "identity": "cloudops-sample-548f5c777-wxzzs",
+        "seconds": 0.07084069999973508
+      },
+      {
+        "status": 200,
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "strategy": "round_robin",
+        "identity": "cloudops-sample-548f5c777-wxzzs",
+        "seconds": 0.0785622999997031
+      },
+      {
+        "status": 200,
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "strategy": "round_robin",
+        "identity": "cloudops-sample-548f5c777-qql8l",
+        "seconds": 0.07189410000000862
+      },
+      {
+        "status": 200,
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "strategy": "round_robin",
+        "identity": "cloudops-sample-548f5c777-wxzzs",
+        "seconds": 0.061256999999841355
+      },
+      {
+        "status": 200,
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "strategy": "round_robin",
+        "identity": "cloudops-sample-548f5c777-qql8l",
+        "seconds": 0.059077200000047014
+      },
+      {
+        "status": 200,
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "strategy": "round_robin",
+        "identity": "cloudops-sample-548f5c777-wxzzs",
+        "seconds": 0.05847189999985858
+      },
+      {
+        "status": 200,
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "strategy": "round_robin",
+        "identity": "cloudops-sample-548f5c777-qql8l",
+        "seconds": 0.060559900000043854
+      },
+      {
+        "status": 200,
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "strategy": "round_robin",
+        "identity": "cloudops-sample-548f5c777-wxzzs",
+        "seconds": 0.06444299999975556
+      }
+    ]
+  },
+  "adaptiveState": {
+    "strategy": "adaptive",
+    "discovery_age_seconds": 1.2523660300000756,
+    "quiesced": false,
+    "backends": [
+      {
+        "name": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "ip": "10.244.2.11",
+        "cpu_limit": 0.5,
+        "in_service": true,
+        "ready": true,
+        "health_at": 1712.141670594,
+        "active": 0,
+        "completed": 125,
+        "failures": 0,
+        "ewma_latency": 0.0324212613872957,
+        "latency_at": 1712.375374931,
+        "cpu_cores": 0.007509212,
+        "cpu_at": 1699.021434990335,
+        "observed_active": 0.0,
+        "rps": 1.2540932209294222,
+        "metric_at": 1710.444048551,
+        "circuit_until": 0,
+        "eligible": true,
+        "score_components": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.0324212613872957,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.015018424,
+          "observed_rps": 1.2540932209294222,
+          "metrics_fresh": true,
+          "score": 1.3508879721819358
+        }
+      },
+      {
+        "name": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "ip": "10.244.1.12",
+        "cpu_limit": 0.5,
+        "in_service": true,
+        "ready": true,
+        "health_at": 1712.140895372,
+        "active": 0,
+        "completed": 122,
+        "failures": 0,
+        "ewma_latency": 0.4737025417572255,
+        "latency_at": 1712.368697377,
+        "cpu_cores": 0.005886984,
+        "cpu_at": 1693.0214337196376,
+        "observed_active": 0.0,
+        "rps": 1.2540932209294222,
+        "metric_at": 1710.444050475,
+        "circuit_until": 0,
+        "eligible": true,
+        "score_components": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.4737025417572255,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011773968,
+          "observed_rps": 1.2540932209294222,
+          "metrics_fresh": true,
+          "score": 5.84317039590368
+        }
+      }
+    ],
+    "errors": {},
+    "recent_selections": [
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "least_connections",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.04965499532340294,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 1.5052085168571063
+        },
+        "selected_at": 1797188016.8462489,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "least_connections",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.04977490535249653,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.012536676,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 1.5071374508316397
+        },
+        "selected_at": 1797188016.8473566,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "least_connections",
+        "score": {
+          "local_active": 1,
+          "effective_active": 1,
+          "latency_seconds": 0.04965499532340294,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 3.0104170337142127
+        },
+        "selected_at": 1797188016.8672543,
+        "active_after_selection": 2
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "least_connections",
+        "score": {
+          "local_active": 1,
+          "effective_active": 1,
+          "latency_seconds": 0.04977490535249653,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.012536676,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 3.0142749016632795
+        },
+        "selected_at": 1797188016.8683202,
+        "active_after_selection": 2
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "least_connections",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.04965499532340294,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.515625550571319
+        },
+        "selected_at": 1797188016.8693163,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "least_connections",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.04977490535249653,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.012536676,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.521412352494919
+        },
+        "selected_at": 1797188016.8701918,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "least_connections",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.04954579305871953,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.512330528340227
+        },
+        "selected_at": 1797188016.908713,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "least_connections",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.0498477962819978,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.012536676,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.523612787529455
+        },
+        "selected_at": 1797188016.9129412,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "least_connections",
+        "score": {
+          "local_active": 1,
+          "effective_active": 1,
+          "latency_seconds": 0.053113509797617704,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 3.079987520566482
+        },
+        "selected_at": 1797188016.9365814,
+        "active_after_selection": 2
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "least_connections",
+        "score": {
+          "local_active": 1,
+          "effective_active": 1,
+          "latency_seconds": 0.051712453500524266,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.012536676,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 3.0532687687574964
+        },
+        "selected_at": 1797188016.9439993,
+        "active_after_selection": 2
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "least_connections",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.053113509797617704,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.619981280849722
+        },
+        "selected_at": 1797188016.9503138,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "least_connections",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.051712453500524266,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.012536676,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.579903153136245
+        },
+        "selected_at": 1797188016.9518409,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "least_connections",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.052262413438102284,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.594300664852103
+        },
+        "selected_at": 1797188016.9665067,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "least_connections",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.05246607280039072,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.012536676,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.602653450347086
+        },
+        "selected_at": 1797188016.9790158,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "least_connections",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.05139527135048785,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.568135891946623
+        },
+        "selected_at": 1797188016.9936078,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "least_connections",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.05157892684029992,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.012536676,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.575872243622365
+        },
+        "selected_at": 1797188017.0014362,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "least_connections",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.05120464768038009,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.5623840951995644
+        },
+        "selected_at": 1797188017.0127485,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "least_connections",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.0513890002722691,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.012536676,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.570138730863732
+        },
+        "selected_at": 1797188017.01712,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "least_connections",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.05085434534430628,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.551814222969229
+        },
+        "selected_at": 1797188017.024769,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "least_connections",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.05066388501778886,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.012536676,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.548248915204205
+        },
+        "selected_at": 1797188017.034492,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "least_connections",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.05088996467548062,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.552888985369225
+        },
+        "selected_at": 1797188017.0528433,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "least_connections",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.05063650421424619,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.012536676,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.547422342133984
+        },
+        "selected_at": 1797188017.0612729,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "least_connections",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.05085535254037556,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.5518446136708235
+        },
+        "selected_at": 1797188017.0734437,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "least_connections",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.05063364697143124,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.012536676,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.5473360875446245
+        },
+        "selected_at": 1797188017.0775867,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "least_connections",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.05080041463227876,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.550186940828291
+        },
+        "selected_at": 1797188017.0905468,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "least_connections",
+        "score": {
+          "local_active": 1,
+          "effective_active": 1,
+          "latency_seconds": 0.05379426614170186,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.012536676,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 3.0951660116868
+        },
+        "selected_at": 1797188017.1146808,
+        "active_after_selection": 2
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "least_connections",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.05107194770582832,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.558380063163405
+        },
+        "selected_at": 1797188017.1168578,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "least_connections",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.05379426614170186,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.012536676,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.642749017530201
+        },
+        "selected_at": 1797188017.1220543,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "least_connections",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.05104949236468277,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.557702505344472
+        },
+        "selected_at": 1797188017.1332219,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "least_connections",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.05324772971337769,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.012536676,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.626250148428612
+        },
+        "selected_at": 1797188017.137991,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "least_connections",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.052890376491745585,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.613248552316325
+        },
+        "selected_at": 1797188017.158123,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "least_connections",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.05203835077070463,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.012536676,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.589741356268939
+        },
+        "selected_at": 1797188017.172457,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "least_connections",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.05243123859340789,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.599394722576202
+        },
+        "selected_at": 1797188017.176043,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "least_connections",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.05203307741657293,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.012536676,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.589582163990005
+        },
+        "selected_at": 1797188017.1812625,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "least_connections",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.05184562047472336,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.581724532991853
+        },
+        "selected_at": 1797188017.1900275,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "least_connections",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.05141230173325547,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.012536676,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.570842156536324
+        },
+        "selected_at": 1797188017.1938722,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "least_connections",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.051298273779753656,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.565209128908716
+        },
+        "selected_at": 1797188017.215009,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "least_connections",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.050710338386583384,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.012536676,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.549651251830545
+        },
+        "selected_at": 1797188017.2285628,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "least_connections",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.05047768102380422,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.540448915543492
+        },
+        "selected_at": 1797188017.232539,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "least_connections",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.05100353930925236,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.012536676,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.558502415985171
+        },
+        "selected_at": 1797188017.2405686,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "least_connections",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.05000987121904704,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.526333423423739
+        },
+        "selected_at": 1797188017.2452447,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "least_connections",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.05036423324741246,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.012536676,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.539203012535542
+        },
+        "selected_at": 1797188017.2492888,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "least_connections",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.04946799797520547,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.50998317290404
+        },
+        "selected_at": 1797188017.269687,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "least_connections",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.049927600397943105,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.012536676,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.52602191818299
+        },
+        "selected_at": 1797188017.2858894,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "least_connections",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.04963345218014223,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.514975517019566
+        },
+        "selected_at": 1797188017.2906728,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "least_connections",
+        "score": {
+          "local_active": 1,
+          "effective_active": 1,
+          "latency_seconds": 0.049400234734671304,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.012536676,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 3.006734518065351
+        },
+        "selected_at": 1797188017.29778,
+        "active_after_selection": 2
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "least_connections",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.04936702834409912,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.5069365586225025
+        },
+        "selected_at": 1797188017.301816,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "least_connections",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.049400234734671304,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.012536676,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.5101017770980265
+        },
+        "selected_at": 1797188017.3061028,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.04848222032017029,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.012536676,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 1.4941295706412758
+        },
+        "selected_at": 1797188017.7953746,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.048707855256213586,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 1.4956823176633594
+        },
+        "selected_at": 1797188017.7971117,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 1,
+          "effective_active": 1,
+          "latency_seconds": 0.04848222032017029,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.012536676,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 2.9882591412825517
+        },
+        "selected_at": 1797188017.797732,
+        "active_after_selection": 2
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 1,
+          "effective_active": 1,
+          "latency_seconds": 0.048707855256213586,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 2.9913646353267187
+        },
+        "selected_at": 1797188017.7987318,
+        "active_after_selection": 2
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.04848222032017029,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.012536676,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.482388711923827
+        },
+        "selected_at": 1797188017.7993765,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.048707855256213586,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.487046952990078
+        },
+        "selected_at": 1797188017.8003716,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.051959220187931046,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.012536676,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 1.5291175194228541
+        },
+        "selected_at": 1797188017.859838,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.05561324161917169,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 1.5651357050578263
+        },
+        "selected_at": 1797188017.8725944,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 1,
+          "effective_active": 1,
+          "latency_seconds": 0.051959220187931046,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.012536676,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 3.0582350388457082
+        },
+        "selected_at": 1797188017.891604,
+        "active_after_selection": 2
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 1,
+          "effective_active": 1,
+          "latency_seconds": 0.05561324161917169,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 3.1302714101156526
+        },
+        "selected_at": 1797188017.8973954,
+        "active_after_selection": 2
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.051959220187931046,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.012536676,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.587352558268562
+        },
+        "selected_at": 1797188017.901983,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.05561324161917169,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.695407115173478
+        },
+        "selected_at": 1797188017.9046254,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.05176447295033807,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.012536676,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.5814735188954785
+        },
+        "selected_at": 1797188017.9192104,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.05424300169531886,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.654062084242893
+        },
+        "selected_at": 1797188017.92977,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 1,
+          "effective_active": 1,
+          "latency_seconds": 0.05081696792823048,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.012536676,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 3.0352467931867952
+        },
+        "selected_at": 1797188017.9512029,
+        "active_after_selection": 2
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 1,
+          "effective_active": 1,
+          "latency_seconds": 0.05207081928501327,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 3.059013056778933
+        },
+        "selected_at": 1797188017.9560406,
+        "active_after_selection": 2
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.05081696792823048,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.012536676,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.552870189780193
+        },
+        "selected_at": 1797188017.9636712,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.05207081928501327,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.588519585168399
+        },
+        "selected_at": 1797188017.9659095,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.05058129314254765,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.012536676,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.545755627533267
+        },
+        "selected_at": 1797188017.976928,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.05130715542800853,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.565477119948403
+        },
+        "selected_at": 1797188017.9860168,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.049904177114051054,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.012536676,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.525314814914414
+        },
+        "selected_at": 1797188018.0068223,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.05058096814242592,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.543565456697933
+        },
+        "selected_at": 1797188018.0131457,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 1,
+          "effective_active": 1,
+          "latency_seconds": 0.05005754895298645,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.012536676,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 3.019963207785506
+        },
+        "selected_at": 1797188018.028117,
+        "active_after_selection": 2
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.05005754895298645,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.012536676,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.529944811678259
+        },
+        "selected_at": 1797188018.0301712,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 1,
+          "effective_active": 1,
+          "latency_seconds": 0.04996391045116928,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 3.016631081969603
+        },
+        "selected_at": 1797188018.0340345,
+        "active_after_selection": 2
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.04996391045116928,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.524946622954404
+        },
+        "selected_at": 1797188018.0408766,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.04959184696237567,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.012536676,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.515886176635403
+        },
+        "selected_at": 1797188018.0629003,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.05035093956091764,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.536624673079078
+        },
+        "selected_at": 1797188018.0725498,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 1,
+          "effective_active": 1,
+          "latency_seconds": 0.049271359398965035,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 3.0026999233085303
+        },
+        "selected_at": 1797188018.0921633,
+        "active_after_selection": 2
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 1,
+          "effective_active": 1,
+          "latency_seconds": 0.0499622960559034,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.012536676,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 3.018046208296757
+        },
+        "selected_at": 1797188018.0972354,
+        "active_after_selection": 2
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.049271359398965035,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.504049884962796
+        },
+        "selected_at": 1797188018.1003966,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.0499622960559034,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.012536676,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.527069312445136
+        },
+        "selected_at": 1797188018.1017613,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.049391231844703926,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.012536676,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.509829997404287
+        },
+        "selected_at": 1797188018.1198435,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.049167658119171294,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.500920847087036
+        },
+        "selected_at": 1797188018.129638,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 1,
+          "effective_active": 1,
+          "latency_seconds": 0.04845651879627266,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 2.9863088230662287
+        },
+        "selected_at": 1797188018.1516972,
+        "active_after_selection": 2
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 1,
+          "effective_active": 1,
+          "latency_seconds": 0.049050780780595805,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.012536676,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 2.99970162907385
+        },
+        "selected_at": 1797188018.1567547,
+        "active_after_selection": 2
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.04845651879627266,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.4794632345993435
+        },
+        "selected_at": 1797188018.164043,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.049050780780595805,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.012536676,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.499552443610774
+        },
+        "selected_at": 1797188018.1668491,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.04820726983701977,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.471942503557767
+        },
+        "selected_at": 1797188018.1780868,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.049046622224482514,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.012536676,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.499426904910316
+        },
+        "selected_at": 1797188018.185455,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.04814339886962515,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.4700152884208215
+        },
+        "selected_at": 1797188018.2088735,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.048456140295728464,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.4794518138864925
+        },
+        "selected_at": 1797188018.215261,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 1,
+          "effective_active": 1,
+          "latency_seconds": 0.04877855726368707,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.012536676,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 2.9942230309553644
+        },
+        "selected_at": 1797188018.2237892,
+        "active_after_selection": 2
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.04827169723661328,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.47388650824089
+        },
+        "selected_at": 1797188018.226335,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.04877855726368707,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.012536676,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.491334546433046
+        },
+        "selected_at": 1797188018.2339115,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.04889266901095573,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.012536676,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.494779357581155
+        },
+        "selected_at": 1797188018.2422516,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 1,
+          "effective_active": 1,
+          "latency_seconds": 0.048783554031441696,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 2.99288737021362
+        },
+        "selected_at": 1797188018.2674353,
+        "active_after_selection": 2
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 1,
+          "effective_active": 1,
+          "latency_seconds": 0.04865688882514144,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 2.990339409192999
+        },
+        "selected_at": 1797188018.275576,
+        "active_after_selection": 2
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "least_connections",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.05020661480809774,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 1.510756626658805
+        },
+        "selected_at": 1797188018.8264036,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "least_connections",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.048289977917628825,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.012536676,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 1.4921950962122903
+        },
+        "selected_at": 1797188019.042913,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "round_robin",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.34112153744651497,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011773968,
+          "observed_rps": 1.2540932209294222,
+          "metrics_fresh": true,
+          "score": 4.492830554154556
+        },
+        "selected_at": 1797188020.3432305,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "round_robin",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.039867924734092716,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.015018424,
+          "observed_rps": 1.2540932209294222,
+          "metrics_fresh": true,
+          "score": 1.4268546851001473
+        },
+        "selected_at": 1797188021.3512995,
+        "active_after_selection": 1
+      }
+    ]
+  },
+  "expandedBackends": [
+    {
+      "name": "cloudops-sample-548f5c777-wxzzs",
+      "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+      "ip": "10.244.2.11"
+    },
+    {
+      "name": "cloudops-sample-548f5c777-qql8l",
+      "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+      "ip": "10.244.1.12"
+    },
+    {
+      "name": "cloudops-sample-548f5c777-nk5pc",
+      "uid": "3de029f3-f557-4a3f-805c-02ec017d5197",
+      "ip": "10.244.1.14"
+    }
+  ],
+  "finalState": {
+    "strategy": "adaptive",
+    "discovery_age_seconds": 0.080582854000113,
+    "quiesced": false,
+    "backends": [
+      {
+        "name": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "ip": "10.244.2.11",
+        "cpu_limit": 0.5,
+        "in_service": true,
+        "ready": true,
+        "health_at": 1730.959942853,
+        "active": 0,
+        "completed": 149,
+        "failures": 0,
+        "ewma_latency": 0.02011295080892152,
+        "latency_at": 1730.730787569,
+        "cpu_cores": 0.046000069,
+        "cpu_at": 1711.8392244589534,
+        "observed_active": 0.0,
+        "rps": 1.977391169572399,
+        "metric_at": 1730.728547416,
+        "circuit_until": 0,
+        "eligible": true,
+        "score_components": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.02011295080892152,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.092000138,
+          "observed_rps": 1.977391169572399,
+          "metrics_fresh": true,
+          "score": 1.2812251261322527
+        }
+      },
+      {
+        "name": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "ip": "10.244.1.12",
+        "cpu_limit": 0.5,
+        "in_service": true,
+        "ready": true,
+        "health_at": 1730.959573996,
+        "active": 0,
+        "completed": 145,
+        "failures": 0,
+        "ewma_latency": 0.01727395611665983,
+        "latency_at": 1730.74087272,
+        "cpu_cores": 0.034033686,
+        "cpu_at": 1706.8392234071632,
+        "observed_active": 0.0,
+        "rps": 1.9997889996156424,
+        "metric_at": 1730.728551412,
+        "circuit_until": 0,
+        "eligible": true,
+        "score_components": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.01727395611665983,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.068067372,
+          "observed_rps": 1.9997889996156424,
+          "metrics_fresh": true,
+          "score": 1.2369026966733159
+        }
+      }
+    ],
+    "errors": {},
+    "recent_selections": [
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.05424300169531886,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.654062084242893
+        },
+        "selected_at": 1797188017.92977,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 1,
+          "effective_active": 1,
+          "latency_seconds": 0.05081696792823048,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.012536676,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 3.0352467931867952
+        },
+        "selected_at": 1797188017.9512029,
+        "active_after_selection": 2
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 1,
+          "effective_active": 1,
+          "latency_seconds": 0.05207081928501327,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 3.059013056778933
+        },
+        "selected_at": 1797188017.9560406,
+        "active_after_selection": 2
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.05081696792823048,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.012536676,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.552870189780193
+        },
+        "selected_at": 1797188017.9636712,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.05207081928501327,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.588519585168399
+        },
+        "selected_at": 1797188017.9659095,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.05058129314254765,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.012536676,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.545755627533267
+        },
+        "selected_at": 1797188017.976928,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.05130715542800853,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.565477119948403
+        },
+        "selected_at": 1797188017.9860168,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.049904177114051054,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.012536676,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.525314814914414
+        },
+        "selected_at": 1797188018.0068223,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.05058096814242592,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.543565456697933
+        },
+        "selected_at": 1797188018.0131457,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 1,
+          "effective_active": 1,
+          "latency_seconds": 0.05005754895298645,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.012536676,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 3.019963207785506
+        },
+        "selected_at": 1797188018.028117,
+        "active_after_selection": 2
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.05005754895298645,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.012536676,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.529944811678259
+        },
+        "selected_at": 1797188018.0301712,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 1,
+          "effective_active": 1,
+          "latency_seconds": 0.04996391045116928,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 3.016631081969603
+        },
+        "selected_at": 1797188018.0340345,
+        "active_after_selection": 2
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.04996391045116928,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.524946622954404
+        },
+        "selected_at": 1797188018.0408766,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.04959184696237567,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.012536676,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.515886176635403
+        },
+        "selected_at": 1797188018.0629003,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.05035093956091764,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.536624673079078
+        },
+        "selected_at": 1797188018.0725498,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 1,
+          "effective_active": 1,
+          "latency_seconds": 0.049271359398965035,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 3.0026999233085303
+        },
+        "selected_at": 1797188018.0921633,
+        "active_after_selection": 2
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 1,
+          "effective_active": 1,
+          "latency_seconds": 0.0499622960559034,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.012536676,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 3.018046208296757
+        },
+        "selected_at": 1797188018.0972354,
+        "active_after_selection": 2
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.049271359398965035,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.504049884962796
+        },
+        "selected_at": 1797188018.1003966,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.0499622960559034,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.012536676,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.527069312445136
+        },
+        "selected_at": 1797188018.1017613,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.049391231844703926,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.012536676,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.509829997404287
+        },
+        "selected_at": 1797188018.1198435,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.049167658119171294,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.500920847087036
+        },
+        "selected_at": 1797188018.129638,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 1,
+          "effective_active": 1,
+          "latency_seconds": 0.04845651879627266,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 2.9863088230662287
+        },
+        "selected_at": 1797188018.1516972,
+        "active_after_selection": 2
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 1,
+          "effective_active": 1,
+          "latency_seconds": 0.049050780780595805,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.012536676,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 2.99970162907385
+        },
+        "selected_at": 1797188018.1567547,
+        "active_after_selection": 2
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.04845651879627266,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.4794632345993435
+        },
+        "selected_at": 1797188018.164043,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.049050780780595805,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.012536676,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.499552443610774
+        },
+        "selected_at": 1797188018.1668491,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.04820726983701977,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.471942503557767
+        },
+        "selected_at": 1797188018.1780868,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.049046622224482514,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.012536676,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.499426904910316
+        },
+        "selected_at": 1797188018.185455,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.04814339886962515,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.4700152884208215
+        },
+        "selected_at": 1797188018.2088735,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.048456140295728464,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.4794518138864925
+        },
+        "selected_at": 1797188018.215261,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 1,
+          "effective_active": 1,
+          "latency_seconds": 0.04877855726368707,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.012536676,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 2.9942230309553644
+        },
+        "selected_at": 1797188018.2237892,
+        "active_after_selection": 2
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.04827169723661328,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.47388650824089
+        },
+        "selected_at": 1797188018.226335,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.04877855726368707,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.012536676,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.491334546433046
+        },
+        "selected_at": 1797188018.2339115,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 2,
+          "effective_active": 2,
+          "latency_seconds": 0.04889266901095573,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.012536676,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 4.494779357581155
+        },
+        "selected_at": 1797188018.2422516,
+        "active_after_selection": 3
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 1,
+          "effective_active": 1,
+          "latency_seconds": 0.048783554031441696,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 2.99288737021362
+        },
+        "selected_at": 1797188018.2674353,
+        "active_after_selection": 2
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 1,
+          "effective_active": 1,
+          "latency_seconds": 0.04865688882514144,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 2.990339409192999
+        },
+        "selected_at": 1797188018.275576,
+        "active_after_selection": 2
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "least_connections",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.05020661480809774,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011571366,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 1.510756626658805
+        },
+        "selected_at": 1797188018.8264036,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "least_connections",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.048289977917628825,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.012536676,
+          "observed_rps": 0.0,
+          "metrics_fresh": true,
+          "score": 1.4921950962122903
+        },
+        "selected_at": 1797188019.042913,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "round_robin",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.34112153744651497,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011773968,
+          "observed_rps": 1.2540932209294222,
+          "metrics_fresh": true,
+          "score": 4.492830554154556
+        },
+        "selected_at": 1797188020.3432305,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "round_robin",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.039867924734092716,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.015018424,
+          "observed_rps": 1.2540932209294222,
+          "metrics_fresh": true,
+          "score": 1.4268546851001473
+        },
+        "selected_at": 1797188021.3512995,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "adaptive",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.0324212613872957,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.015018424,
+          "observed_rps": 1.2540932209294222,
+          "metrics_fresh": true,
+          "score": 1.3508879721819358
+        },
+        "selected_at": 1797188021.3684692,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "round_robin",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.026423667309834257,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.015018424,
+          "observed_rps": 1.669097106312701,
+          "metrics_fresh": true,
+          "score": 1.2949898864409215
+        },
+        "selected_at": 1797188029.7122915,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "round_robin",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.4737025417572255,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011773968,
+          "observed_rps": 1.7394054395951928,
+          "metrics_fresh": true,
+          "score": 5.871176789508833
+        },
+        "selected_at": 1797188029.7130816,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-nk5pc",
+        "uid": "3de029f3-f557-4a3f-805c-02ec017d5197",
+        "strategy": "round_robin",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": null,
+          "latency_prior_used": true,
+          "cpu_fraction_of_limit": null,
+          "observed_rps": null,
+          "metrics_fresh": false,
+          "score": 1.5
+        },
+        "selected_at": 1797188029.7139332,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "round_robin",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.021774816847862782,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.015018424,
+          "observed_rps": 1.669097106312701,
+          "metrics_fresh": true,
+          "score": 1.2473705248139948
+        },
+        "selected_at": 1797188029.726158,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "round_robin",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.3803870374057555,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011773968,
+          "observed_rps": 1.7394054395951928,
+          "metrics_fresh": true,
+          "score": 4.916201373901375
+        },
+        "selected_at": 1797188029.7342293,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-nk5pc",
+        "uid": "3de029f3-f557-4a3f-805c-02ec017d5197",
+        "strategy": "round_robin",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.0030401839999285585,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": null,
+          "observed_rps": null,
+          "metrics_fresh": false,
+          "score": 1.0304018399992856
+        },
+        "selected_at": 1797188029.7347903,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "round_robin",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.018009098478282158,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.015018424,
+          "observed_rps": 1.669097106312701,
+          "metrics_fresh": true,
+          "score": 1.208797310576819
+        },
+        "selected_at": 1797188029.7408538,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "round_robin",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.30516157172461494,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011773968,
+          "observed_rps": 1.7394054395951928,
+          "metrics_fresh": true,
+          "score": 4.146356417777746
+        },
+        "selected_at": 1797188029.7507765,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-nk5pc",
+        "uid": "3de029f3-f557-4a3f-805c-02ec017d5197",
+        "strategy": "round_robin",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.0034356833999481754,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": null,
+          "observed_rps": null,
+          "metrics_fresh": false,
+          "score": 1.0343568339994818
+        },
+        "selected_at": 1797188029.756395,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "round_robin",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.014985052582649079,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.015018424,
+          "observed_rps": 1.669097106312701,
+          "metrics_fresh": true,
+          "score": 1.1778212367584526
+        },
+        "selected_at": 1797188029.760134,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "round_robin",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.24461887817969105,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011773968,
+          "observed_rps": 1.7394054395951928,
+          "metrics_fresh": true,
+          "score": 3.526772519776258
+        },
+        "selected_at": 1797188029.7631977,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-nk5pc",
+        "uid": "3de029f3-f557-4a3f-805c-02ec017d5197",
+        "strategy": "round_robin",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.0033760749199973367,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": null,
+          "observed_rps": null,
+          "metrics_fresh": false,
+          "score": 1.0337607491999734
+        },
+        "selected_at": 1797188029.768024,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "round_robin",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.012743661466098233,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.015018424,
+          "observed_rps": 1.669097106312701,
+          "metrics_fresh": true,
+          "score": 1.1548620955687074
+        },
+        "selected_at": 1797188029.7733412,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "round_robin",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.19639601054375175,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011773968,
+          "observed_rps": 1.7394054395951928,
+          "metrics_fresh": true,
+          "score": 3.033267679584189
+        },
+        "selected_at": 1797188029.7782855,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-nk5pc",
+        "uid": "3de029f3-f557-4a3f-805c-02ec017d5197",
+        "strategy": "round_robin",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.0032620483360224174,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": null,
+          "observed_rps": null,
+          "metrics_fresh": false,
+          "score": 1.0326204833602242
+        },
+        "selected_at": 1797188029.783202,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "round_robin",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.010665826372890264,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.015018424,
+          "observed_rps": 1.669097106312701,
+          "metrics_fresh": true,
+          "score": 1.1335783004640936
+        },
+        "selected_at": 1797188029.7877421,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "round_robin",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.15757472823501156,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011773968,
+          "observed_rps": 1.7394054395951928,
+          "metrics_fresh": true,
+          "score": 2.635977106438188
+        },
+        "selected_at": 1797188029.7911038,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-nk5pc",
+        "uid": "3de029f3-f557-4a3f-805c-02ec017d5197",
+        "strategy": "round_robin",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.0032909326687869914,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": null,
+          "observed_rps": null,
+          "metrics_fresh": false,
+          "score": 1.03290932668787
+        },
+        "selected_at": 1797188029.795241,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "round_robin",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.009335697698285196,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.015018424,
+          "observed_rps": 1.7891109060434283,
+          "metrics_fresh": true,
+          "score": 1.1212754856980918
+        },
+        "selected_at": 1797188035.5163832,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "round_robin",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.1267418895880207,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011773968,
+          "observed_rps": 1.8644418915610463,
+          "metrics_fresh": true,
+          "score": 2.3232907329216537
+        },
+        "selected_at": 1797188035.5171192,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-nk5pc",
+        "uid": "3de029f3-f557-4a3f-805c-02ec017d5197",
+        "strategy": "round_robin",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.0031828053350158015,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": null,
+          "observed_rps": null,
+          "metrics_fresh": true,
+          "score": 1.031828053350158
+        },
+        "selected_at": 1797188035.5175607,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "round_robin",
+        "score": {
+          "local_active": 1,
+          "effective_active": 1,
+          "latency_seconds": 0.009335697698285196,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.015018424,
+          "observed_rps": 1.7891109060434283,
+          "metrics_fresh": true,
+          "score": 2.2425509713961835
+        },
+        "selected_at": 1797188035.5178924,
+        "active_after_selection": 2
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "round_robin",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.10222414547039496,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011773968,
+          "observed_rps": 1.8644418915610463,
+          "metrics_fresh": true,
+          "score": 2.0720718346222644
+        },
+        "selected_at": 1797188035.535198,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-nk5pc",
+        "uid": "3de029f3-f557-4a3f-805c-02ec017d5197",
+        "strategy": "round_robin",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.0036617418680069827,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": null,
+          "observed_rps": null,
+          "metrics_fresh": true,
+          "score": 1.0366174186800698
+        },
+        "selected_at": 1797188035.5451524,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "round_robin",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.008549696206915883,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.015018424,
+          "observed_rps": 1.7891109060434283,
+          "metrics_fresh": true,
+          "score": 1.1132147679037387
+        },
+        "selected_at": 1797188035.5484333,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "round_robin",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.08273405777629857,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011773968,
+          "observed_rps": 1.8644418915610463,
+          "metrics_fresh": true,
+          "score": 1.872368373537953
+        },
+        "selected_at": 1797188035.5498135,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-nk5pc",
+        "uid": "3de029f3-f557-4a3f-805c-02ec017d5197",
+        "strategy": "round_robin",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.003972207494444147,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": null,
+          "observed_rps": null,
+          "metrics_fresh": true,
+          "score": 1.0397220749444416
+        },
+        "selected_at": 1797188035.5553315,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "round_robin",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.008074482765564517,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.015018424,
+          "observed_rps": 1.7891109060434283,
+          "metrics_fresh": true,
+          "score": 1.1083412893100235
+        },
+        "selected_at": 1797188035.5589979,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "round_robin",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.06701415962102632,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011773968,
+          "observed_rps": 1.8644418915610463,
+          "metrics_fresh": true,
+          "score": 1.7112958263655942
+        },
+        "selected_at": 1797188035.569679,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-nk5pc",
+        "uid": "3de029f3-f557-4a3f-805c-02ec017d5197",
+        "strategy": "round_robin",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.003745472995537283,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": null,
+          "observed_rps": null,
+          "metrics_fresh": true,
+          "score": 1.037454729955373
+        },
+        "selected_at": 1797188035.5788453,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "round_robin",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.007032737012434228,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.015018424,
+          "observed_rps": 1.7891109060434283,
+          "metrics_fresh": true,
+          "score": 1.0976578254468448
+        },
+        "selected_at": 1797188035.5860798,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "round_robin",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.054359684696841465,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011773968,
+          "observed_rps": 1.8644418915610463,
+          "metrics_fresh": true,
+          "score": 1.581632867418015
+        },
+        "selected_at": 1797188035.5897708,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-nk5pc",
+        "uid": "3de029f3-f557-4a3f-805c-02ec017d5197",
+        "strategy": "round_robin",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.0037896161964375997,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": null,
+          "observed_rps": null,
+          "metrics_fresh": true,
+          "score": 1.037896161964376
+        },
+        "selected_at": 1797188035.5956397,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "round_robin",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.006520252009940728,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.015018424,
+          "observed_rps": 1.7891109060434283,
+          "metrics_fresh": true,
+          "score": 1.0924021140718678
+        },
+        "selected_at": 1797188035.5969722,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "round_robin",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.044232509157456135,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011773968,
+          "observed_rps": 1.8644418915610463,
+          "metrics_fresh": true,
+          "score": 1.4778656582619358
+        },
+        "selected_at": 1797188035.6023345,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-nk5pc",
+        "uid": "3de029f3-f557-4a3f-805c-02ec017d5197",
+        "strategy": "round_robin",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.0036485405571812586,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": null,
+          "observed_rps": null,
+          "metrics_fresh": true,
+          "score": 1.0364854055718127
+        },
+        "selected_at": 1797188035.605993,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "round_robin",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.005948666007923505,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.015018424,
+          "observed_rps": 1.7891109060434283,
+          "metrics_fresh": true,
+          "score": 1.0865403014569368
+        },
+        "selected_at": 1797188035.6133027,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "round_robin",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.036343493125982736,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011773968,
+          "observed_rps": 1.8644418915610463,
+          "metrics_fresh": true,
+          "score": 1.3970315527021095
+        },
+        "selected_at": 1797188035.620834,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-nk5pc",
+        "uid": "3de029f3-f557-4a3f-805c-02ec017d5197",
+        "strategy": "round_robin",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.0037937080457381817,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": null,
+          "observed_rps": null,
+          "metrics_fresh": true,
+          "score": 1.0379370804573818
+        },
+        "selected_at": 1797188035.622186,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "round_robin",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.005325322206339648,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.015018424,
+          "observed_rps": 1.7891109060434283,
+          "metrics_fresh": true,
+          "score": 1.0801476946634396
+        },
+        "selected_at": 1797188035.6269336,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "round_robin",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.029703960500784995,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.011773968,
+          "observed_rps": 1.8644418915610463,
+          "metrics_fresh": true,
+          "score": 1.329000168439235
+        },
+        "selected_at": 1797188035.6286778,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-nk5pc",
+        "uid": "3de029f3-f557-4a3f-805c-02ec017d5197",
+        "strategy": "round_robin",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.003619493836587205,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": null,
+          "observed_rps": null,
+          "metrics_fresh": true,
+          "score": 1.036194938365872
+        },
+        "selected_at": 1797188035.6371245,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "round_robin",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.004937763365086857,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.092000138,
+          "observed_rps": 1.8714773660609172,
+          "metrics_fresh": true,
+          "score": 1.1181913312445497
+        },
+        "selected_at": 1797188040.6692414,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "round_robin",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.02432880520062981,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.068067372,
+          "observed_rps": 1.7975128504898643,
+          "metrics_fresh": true,
+          "score": 1.3087105834279371
+        },
+        "selected_at": 1797188040.6707134,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "round_robin",
+        "score": {
+          "local_active": 1,
+          "effective_active": 1,
+          "latency_seconds": 0.004937763365086857,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.092000138,
+          "observed_rps": 1.8714773660609172,
+          "metrics_fresh": true,
+          "score": 2.2363826624890994
+        },
+        "selected_at": 1797188040.6721134,
+        "active_after_selection": 2
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "round_robin",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.02025418176048493,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.068067372,
+          "observed_rps": 1.7975128504898643,
+          "metrics_fresh": true,
+          "score": 1.265820258768289
+        },
+        "selected_at": 1797188040.684519,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "round_robin",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.005064010313650564,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.092000138,
+          "observed_rps": 1.8714773660609172,
+          "metrics_fresh": true,
+          "score": 1.1195365880801549
+        },
+        "selected_at": 1797188040.6895504,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "round_robin",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.016778281208410958,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.068067372,
+          "observed_rps": 1.7975128504898643,
+          "metrics_fresh": true,
+          "score": 1.2292322144120231
+        },
+        "selected_at": 1797188040.691985,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "round_robin",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.004819498650912562,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.092000138,
+          "observed_rps": 1.8714773660609172,
+          "metrics_fresh": true,
+          "score": 1.116931131160794
+        },
+        "selected_at": 1797188040.6972654,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "round_robin",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.014090121166732137,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.068067372,
+          "observed_rps": 1.7975128504898643,
+          "metrics_fresh": true,
+          "score": 1.2009360887409357
+        },
+        "selected_at": 1797188040.705075,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "round_robin",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.0043608989207162135,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.092000138,
+          "observed_rps": 1.8714773660609172,
+          "metrics_fresh": true,
+          "score": 1.1120444037676003
+        },
+        "selected_at": 1797188040.7101507,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "round_robin",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.011747431133404262,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.068067372,
+          "observed_rps": 1.7975128504898643,
+          "metrics_fresh": true,
+          "score": 1.1762764514560773
+        },
+        "selected_at": 1797188040.713952,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "round_robin",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.004083122736580325,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.092000138,
+          "observed_rps": 1.8714773660609172,
+          "metrics_fresh": true,
+          "score": 1.1090844881836717
+        },
+        "selected_at": 1797188040.7191331,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "round_robin",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.009866849706705238,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.068067372,
+          "observed_rps": 1.7975128504898643,
+          "metrics_fresh": true,
+          "score": 1.1564810644405947
+        },
+        "selected_at": 1797188040.726145,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "round_robin",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.00447667318926988,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.092000138,
+          "observed_rps": 1.8714773660609172,
+          "metrics_fresh": true,
+          "score": 1.1132780662674147
+        },
+        "selected_at": 1797188040.7794843,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "round_robin",
+        "score": {
+          "local_active": 1,
+          "effective_active": 1,
+          "latency_seconds": 0.009866849706705238,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.068067372,
+          "observed_rps": 1.7975128504898643,
+          "metrics_fresh": true,
+          "score": 2.3129621288811895
+        },
+        "selected_at": 1797188040.7861955,
+        "active_after_selection": 2
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "round_robin",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.0074186179514383575,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.092000138,
+          "observed_rps": 1.8714773660609172,
+          "metrics_fresh": true,
+          "score": 1.1446267154530478
+        },
+        "selected_at": 1797188040.8109844,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "round_robin",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.021094496932306358,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.068067372,
+          "observed_rps": 1.7975128504898643,
+          "metrics_fresh": true,
+          "score": 1.2746655891565537
+        },
+        "selected_at": 1797188040.8718495,
+        "active_after_selection": 1
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-wxzzs",
+        "uid": "746963ba-803b-412f-b171-317f9e7380d6",
+        "strategy": "round_robin",
+        "score": {
+          "local_active": 1,
+          "effective_active": 1,
+          "latency_seconds": 0.0074186179514383575,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.092000138,
+          "observed_rps": 1.8714773660609172,
+          "metrics_fresh": true,
+          "score": 2.2892534309060957
+        },
+        "selected_at": 1797188040.8756464,
+        "active_after_selection": 2
+      },
+      {
+        "pod": "cloudops-sample-548f5c777-qql8l",
+        "uid": "8a097923-bdfe-45ec-ae64-d4b8fee79a44",
+        "strategy": "round_robin",
+        "score": {
+          "local_active": 0,
+          "effective_active": 0,
+          "latency_seconds": 0.02046979814583647,
+          "latency_prior_used": false,
+          "cpu_fraction_of_limit": 0.068067372,
+          "observed_rps": 1.9997889996156424,
+          "metrics_fresh": true,
+          "score": 1.2706096317416464
+        },
+        "selected_at": 1797188040.8971472,
+        "active_after_selection": 1
+      }
+    ]
+  }
+}

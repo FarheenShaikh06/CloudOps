@@ -1,0 +1,63 @@
+{
+  "job": {
+    "id": "0802a5aff73847bc8f4cae716fc3cee8",
+    "kind": "fault",
+    "status": "applied",
+    "started_at": "2026-12-13T18:42:02.101765+00:00",
+    "pod": "cloudops-sample-5bcf8b6986-7qswc",
+    "pod_uid": "dfc0cd64-befc-4f40-b322-328b9e2e23d8",
+    "mode": "crash",
+    "duration_seconds": 1,
+    "applied_at": "2026-12-13T18:42:02.142674+00:00"
+  },
+  "matching_incidents": [],
+  "persisted_restart_baseline": {
+    "restarts": 1,
+    "last_seen": 1797187417.958177
+  },
+  "actual_kubernetes_events": [
+    {
+      "reason": "Scheduled",
+      "firstTimestamp": null,
+      "lastTimestamp": null,
+      "message": "Successfully assigned cloudops/cloudops-sample-5bcf8b6986-7qswc to cloudops-worker"
+    },
+    {
+      "reason": "Pulled",
+      "firstTimestamp": "2026-12-13T18:41:52Z",
+      "lastTimestamp": "2026-12-13T18:42:02Z",
+      "message": "Container image \"cloudops-sample:0.1.0\" already present on machine"
+    },
+    {
+      "reason": "Created",
+      "firstTimestamp": "2026-12-13T18:41:52Z",
+      "lastTimestamp": "2026-12-13T18:42:02Z",
+      "message": "Created container: sample"
+    },
+    {
+      "reason": "Started",
+      "firstTimestamp": "2026-12-13T18:41:52Z",
+      "lastTimestamp": "2026-12-13T18:42:03Z",
+      "message": "Started container sample"
+    },
+    {
+      "reason": "Unhealthy",
+      "firstTimestamp": "2026-12-13T18:41:53Z",
+      "lastTimestamp": "2026-12-13T18:42:03Z",
+      "message": "Startup probe failed: Get \"http://10.244.1.8:8000/health/live\": dial tcp 10.244.1.8:8000: connect: connection refused"
+    },
+    {
+      "reason": "Killing",
+      "firstTimestamp": "2026-12-13T18:43:39Z",
+      "lastTimestamp": "2026-12-13T18:43:39Z",
+      "message": "Stopping container sample"
+    },
+    {
+      "reason": "Unhealthy",
+      "firstTimestamp": "2026-12-13T18:43:39Z",
+      "lastTimestamp": "2026-12-13T18:43:39Z",
+      "message": "Readiness probe failed: Get \"http://10.244.1.8:8000/health/ready\": dial tcp 10.244.1.8:8000: connect: connection refused"
+    }
+  ],
+  "diagnosis": "Prior detector applied the startup-age readiness filter to a real new termination; fixed to retain crash/backoff observations."
+}

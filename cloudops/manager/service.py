@@ -18,6 +18,10 @@ from .policy import ScalingPolicy, analyze
 from .store import Store, utcnow
 from .recovery import Recovery
 from pydantic import BaseModel, ConfigDict
+from cloudops.backend.service import Backend, api as public_api, auth as auth_api
+from cloudops.backend.security import ORIGINS
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.exceptions import RequestValidationError
 
 
 class Engine:
@@ -307,10 +311,14 @@ async def lifespan(app):
     engine = Engine()
     app.state.engine = engine
     engine.recovery = Recovery(engine)
-    tasks = [asyncio.create_task(engine.lease_loop()), asyncio.create_task(engine.loop()), asyncio.create_task(engine.recovery.loop())]
+    backend = Backend(engine)
+    app.state.backend = backend
+    tasks = [asyncio.create_task(engine.lease_loop()), asyncio.create_task(engine.loop()), asyncio.create_task(engine.recovery.loop()),
+             asyncio.create_task(backend.loop()), asyncio.create_task(backend.testing.loop())]
     try:
         yield
     finally:
+        await backend.workloads.stop()
         for task in tasks:
             task.cancel()
         await asyncio.gather(*tasks, return_exceptions=True)
@@ -320,7 +328,30 @@ async def lifespan(app):
         engine.recovery.http.close()
 
 
-app = FastAPI(title="CloudOps internal controller", lifespan=lifespan)
+app = FastAPI(title="CloudOps Management API", version="0.7.0", lifespan=lifespan,
+              description="Local Kubernetes infrastructure, real telemetry and coordinated management. No public cloud resources.")
+app.add_middleware(CORSMiddleware, allow_origins=sorted(ORIGINS), allow_credentials=True,
+    allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"], allow_headers=["Authorization", "Content-Type", "X-CloudOps-CSRF"])
+app.include_router(auth_api)
+app.include_router(public_api)
+
+
+@app.middleware("http")
+async def security_headers(request: Request, call_next):
+    if request.url.path.startswith("/api/") and int(request.headers.get("content-length", "0")) > 16384:
+        return JSONResponse({"detail": "Request body exceeds 16KiB"}, status_code=413)
+    response = await call_next(request)
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["Referrer-Policy"] = "no-referrer"
+    if request.url.path.startswith("/api/"):
+        response.headers["Cache-Control"] = "no-store"
+    return response
+
+
+@app.exception_handler(RequestValidationError)
+async def validation_error(request, error):
+    return JSONResponse({"detail": [{"loc": e["loc"], "msg": e["msg"], "type": e["type"]} for e in error.errors()]}, status_code=422)
 
 
 @app.get("/health/ready")
