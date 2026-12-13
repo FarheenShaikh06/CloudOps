@@ -34,6 +34,9 @@ Authenticated internal endpoints: GET /admin/state returns incident/action/scali
 ```powershell
 .venv/Scripts/python.exe scripts/deploy_manager.py
 .venv/Scripts/python.exe scripts/verify_recovery.py
+.venv/Scripts/python.exe scripts/verify_bad_rollout.py
+.venv/Scripts/python.exe scripts/recovery_regression.py
+.venv/Scripts/python.exe scripts/verify_integrated.py
 .venv/Scripts/python.exe scripts/monitoring_regression.py 6
 ```
 
@@ -44,6 +47,12 @@ The live verifier temporarily enables the sample's existing bounded fault endpoi
 The first live run revealed that a 25-second hang grace could expire while kubelet termination/startup was completing. It performed an unnecessary, correctly audited replacement. The failed record is retained in evidence/phase6-initial-failure.json. The grace is now 50 seconds and a fresh passing HTTP liveness/readiness pair suppresses deletion even before the Kubernetes Ready condition catches up. A regression test covers that race.
 
 Two verifier races were also corrected: port-forward readiness during container restarts, and waiting for a pod already replaced by the engine. Failed records remain phase6-harness-failure*.json. The final phase6-verification.json explicitly records its verification segments: six scenarios passed in the initial segment, then the corrected repeated-failure and persistence gates were resumed against actual infrastructure. Earlier evidence is retained, not regenerated or relabeled as an uninterrupted successful run. A fresh invocation without --resume runs every scenario; --resume requires all earlier scenario gates to have passed.
+
+Final gates: 58 local tests, 25 recovery checks, 5 rollout checks, 18 routing and 13 scaling regression checks, 40 monitoring and 7 TLS/RBAC checks passed. The initial rollout verifier also attempted access before process startup; it now waits for the actual startup-probe started flag. That failed attempt remains separately recorded.
+
+The integrated run passed six checks, including a post-run read of actual decision rows after asynchronous readiness verification finished. The initial timeline retains its then-proposed downscale snapshot; postRunAudit confirms every issued 2→3→4→3→2 mutation as verified_ready. Traffic returned 2,053 HTTP 200 and 54 HTTP 503 responses during the controlled fault; 54 failed requests are retained, not hidden. The pod was excluded and replaced; five involved pod names, including its replacement, have positive real success counters in Prometheus. Detection from the recorded Kubernetes transition took 3.67 seconds and recovery from detection took 27.64 seconds in this run. Polling can permit transient failures before exclusion. These observations are not comparative healing or routing performance claims.
+
+After fault controls were restored to disabled, another 40 monitoring checks and 16 read-only final-baseline checks passed. Final verification confirms exact worker placement, fixed two replicas, no HPA, enabled healing, 24 resolved incident records, retained failed action records, seven healthy targets and working sample/router/Prometheus loopback access. See evidence/phase6-integrated-verification.json, phase6-final-monitoring-regression.json and phase6-final-state.json.
 
 The diagnosis follows the documented distinction between [pod restart/backoff](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/) and [liveness/readiness probes](https://kubernetes.io/docs/concepts/workloads/pods/probes/). Stable rollout checks use the [Deployment status fields](https://kubernetes.io/docs/reference/kubernetes-api/apps/deployment-v1/). Kubernetes remains the first recovery owner for process/liveness failures.
 

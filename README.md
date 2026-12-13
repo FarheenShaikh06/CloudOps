@@ -2,7 +2,7 @@
 
 Local cloud-native infrastructure management for CE408. Kubernetes and the custom management engine are the core; Floci is an optional AWS-compatible service layer after the core is stable. No real cloud resources or accounts are used.
 
-**Development status:** Phases 2–6 passed their individual gates: three Ready nodes, real monitoring, direct per-pod routing, fixed/HPA/custom scaling and persistent incident recovery. Final cross-phase acceptance is pending. See [PROJECT_STATUS.md](PROJECT_STATUS.md) for actual gates and evidence. General backend/dashboard, rollback and formal benchmarks remain later phases. Floci remains deferred.
+**Development status:** Phases 2–6 and integrated acceptance are verified: three Ready nodes, real monitoring, direct per-pod routing, fixed/HPA/custom scaling and persistent incident recovery. Latest suite: 58 local tests, 25 recovery checks, 5 rollout checks, 18 routing and 13 scaling regression checks, 40 monitoring checks, 7 TLS/RBAC checks, 6 integrated checks and 16 closing checks. See [PROJECT_STATUS.md](PROJECT_STATUS.md) for actual results and retained failure evidence. General backend/dashboard, rollback and formal benchmarks remain later phases. Floci remains deferred.
 
 - [Unified requirements](PROJECT_SPEC.md)
 - [Architecture diagram](docs/architecture.md)

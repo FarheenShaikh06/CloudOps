@@ -1,6 +1,6 @@
 # Consolidated architecture
 
-Phases 2–6 are running and passed their individual verification gates. Recovery runs inside the same manager, sharing its action lock and persistent SQLite. Final cross-phase acceptance is pending. Backend, dashboard, formal benchmarks, rollback and Floci remain future work. Evidence and the current acceptance checkpoint are recorded in PROJECT_STATUS.md.
+Phases 2–6 and cross-phase acceptance are verified. Recovery runs inside the same manager, sharing its action lock and persistent SQLite. Actual traffic triggered 2→4 scaling, dynamic discovery, failed-pod exclusion, verified replacement and return to two replicas. Backend, dashboard, formal benchmarks, rollback and Floci remain future work. Evidence and the current acceptance checkpoint are recorded in PROJECT_STATUS.md.
 
 ```mermaid
 flowchart TD

@@ -1,0 +1,469 @@
+{
+  "observedAt": "2026-12-13T13:58:07.832487+00:00",
+  "passed": true,
+  "checks": [
+    {
+      "name": "real infrastructure and resource telemetry is complete",
+      "passed": true
+    },
+    {
+      "name": "original three-node topology is Ready without resource pressure",
+      "passed": true
+    },
+    {
+      "name": "sample deployment is stable at exactly two replicas",
+      "passed": true
+    },
+    {
+      "name": "one application pod is placed on each worker",
+      "passed": true
+    },
+    {
+      "name": "fault injection and test token are disabled in the restored deployment",
+      "passed": true
+    },
+    {
+      "name": "temporary test Secret was removed",
+      "passed": true
+    },
+    {
+      "name": "no HPA competes with final fixed ownership",
+      "passed": true
+    },
+    {
+      "name": "manager holds the Lease with fixed two and custom healing enabled",
+      "passed": true
+    },
+    {
+      "name": "management collectors report no current errors",
+      "passed": true
+    },
+    {
+      "name": "all recorded test incidents have verified resolved outcomes",
+      "passed": true
+    },
+    {
+      "name": "failed and successful remediation audits remain distinguishable",
+      "passed": true
+    },
+    {
+      "name": "restored local sample tunnel serves an actual pod",
+      "passed": true
+    },
+    {
+      "name": "local custom-router access selects an actual ready pod",
+      "passed": true
+    },
+    {
+      "name": "restored Prometheus tunnel is ready",
+      "passed": true
+    },
+    {
+      "name": "all seven required baseline scrape targets are healthy",
+      "passed": true
+    },
+    {
+      "name": "Prometheus confirms successful requests to each scaled and replacement pod",
+      "passed": true
+    }
+  ],
+  "infrastructure": {
+    "observed_at": "2026-12-13T13:58:07.915098+00:00",
+    "nodes": [
+      {
+        "name": "cloudops-control-plane",
+        "uid": "06de8457-abd1-4019-af91-76c68d2884e5",
+        "ready": true,
+        "conditions": {
+          "MemoryPressure": "False",
+          "DiskPressure": "False",
+          "PIDPressure": "False",
+          "Ready": "True"
+        },
+        "capacity_cpu_cores": 12.0,
+        "capacity_memory_bytes": 3933421568.0,
+        "usage": {
+          "available": true,
+          "cpu_cores": 0.25872679,
+          "memory_bytes": 874504192.0,
+          "timestamp": "2026-12-13T13:57:48Z",
+          "window": "11.698s",
+          "reason": null,
+          "cpu_percent_of_capacity": 2.156056583333333,
+          "memory_percent_of_capacity": 22.232658688670718
+        }
+      },
+      {
+        "name": "cloudops-worker",
+        "uid": "aa4b9d1d-af9a-4286-a721-3586c6e1d66a",
+        "ready": true,
+        "conditions": {
+          "MemoryPressure": "False",
+          "DiskPressure": "False",
+          "PIDPressure": "False",
+          "Ready": "True"
+        },
+        "capacity_cpu_cores": 12.0,
+        "capacity_memory_bytes": 3933421568.0,
+        "usage": {
+          "available": true,
+          "cpu_cores": 0.132338028,
+          "memory_bytes": 453586944.0,
+          "timestamp": "2026-12-13T13:57:56Z",
+          "window": "21.723s",
+          "reason": null,
+          "cpu_percent_of_capacity": 1.1028168999999999,
+          "memory_percent_of_capacity": 11.531612774234933
+        }
+      },
+      {
+        "name": "cloudops-worker2",
+        "uid": "076dceaf-8a28-43bf-b9e5-b33c48df1abd",
+        "ready": true,
+        "conditions": {
+          "MemoryPressure": "False",
+          "DiskPressure": "False",
+          "PIDPressure": "False",
+          "Ready": "True"
+        },
+        "capacity_cpu_cores": 12.0,
+        "capacity_memory_bytes": 3933421568.0,
+        "usage": {
+          "available": true,
+          "cpu_cores": 0.162005668,
+          "memory_bytes": 463343616.0,
+          "timestamp": "2026-12-13T13:57:55Z",
+          "window": "21.7s",
+          "reason": null,
+          "cpu_percent_of_capacity": 1.3500472333333333,
+          "memory_percent_of_capacity": 11.779658192996413
+        }
+      }
+    ],
+    "pods": [
+      {
+        "name": "cloudops-sample-548f5c777-65l82",
+        "uid": "9d7866d7-6124-4934-b160-7e0ea2d41163",
+        "node": "cloudops-worker2",
+        "phase": "Running",
+        "ready": true,
+        "restart_count": 0,
+        "usage": {
+          "available": true,
+          "cpu_cores": 0.049453125,
+          "memory_bytes": 40939520.0,
+          "timestamp": "2026-12-13T13:57:51Z",
+          "window": "20.363s",
+          "reason": null,
+          "cpu_percent_of_request": 98.90625,
+          "memory_percent_of_limit": 30.5023193359375
+        }
+      },
+      {
+        "name": "cloudops-sample-548f5c777-bvwxq",
+        "uid": "00123870-5cb0-4deb-a26c-1eb858fb5d14",
+        "node": "cloudops-worker",
+        "phase": "Running",
+        "ready": true,
+        "restart_count": 0,
+        "usage": {
+          "available": true,
+          "cpu_cores": 0.013585871,
+          "memory_bytes": 39542784.0,
+          "timestamp": "2026-12-13T13:57:48Z",
+          "window": "19.634s",
+          "reason": null,
+          "cpu_percent_of_request": 27.171741999999995,
+          "memory_percent_of_limit": 29.461669921875
+        }
+      }
+    ],
+    "deployment": {
+      "name": "cloudops-sample",
+      "uid": "17592119-ebd6-49b7-8608-7783b5672078",
+      "generation": 51,
+      "desired": 2,
+      "current": 2,
+      "ready": 2,
+      "available": 2
+    },
+    "errors": [],
+    "complete": true
+  },
+  "nodes": [
+    {
+      "name": "cloudops-control-plane",
+      "uid": "06de8457-abd1-4019-af91-76c68d2884e5",
+      "createdAt": "2026-12-12T23:03:46Z"
+    },
+    {
+      "name": "cloudops-worker",
+      "uid": "aa4b9d1d-af9a-4286-a721-3586c6e1d66a",
+      "createdAt": "2026-12-12T23:03:59Z"
+    },
+    {
+      "name": "cloudops-worker2",
+      "uid": "076dceaf-8a28-43bf-b9e5-b33c48df1abd",
+      "createdAt": "2026-12-12T23:03:59Z"
+    }
+  ],
+  "manager": {
+    "identity": "cloudops-manager-d746c4c7b-dp2c6:2011271fa79f",
+    "policy": {
+      "mode": "fixed",
+      "fixed_replicas": 2,
+      "min_replicas": 2,
+      "max_replicas": 4,
+      "cpu_target_percent": 70,
+      "memory_target_fraction": 0.75,
+      "rps_per_pod": 4,
+      "latency_target_seconds": 0.3,
+      "failure_target_fraction": 0.05,
+      "scale_up_cooldown": 15,
+      "scale_down_cooldown": 30,
+      "stabilization_seconds": 60
+    },
+    "leader": true,
+    "last_error": null,
+    "recovery_error": null,
+    "healing_enabled": true
+  },
+  "incidents": [
+    {
+      "id": 24,
+      "type": "unready",
+      "status": "resolved",
+      "recovery_actor": "cloudops_requested_deletion_then_kubernetes_replacement",
+      "recovery_seconds": 27.63905382156372
+    },
+    {
+      "id": 23,
+      "type": "cpu_pressure",
+      "status": "resolved",
+      "recovery_actor": "workload_cleared_observed",
+      "recovery_seconds": 47.94693922996521
+    },
+    {
+      "id": 22,
+      "type": "cpu_pressure",
+      "status": "resolved",
+      "recovery_actor": "workload_cleared_observed",
+      "recovery_seconds": 47.97880506515503
+    },
+    {
+      "id": 21,
+      "type": "unhealthy_deployment",
+      "status": "resolved",
+      "recovery_actor": "kubernetes_native_restart_or_replacement",
+      "recovery_seconds": 9.472414016723633
+    },
+    {
+      "id": 20,
+      "type": "unready",
+      "status": "resolved",
+      "recovery_actor": "kubernetes_native_restart_or_replacement",
+      "recovery_seconds": 42.60124397277832
+    },
+    {
+      "id": 19,
+      "type": "unresponsive",
+      "status": "resolved",
+      "recovery_actor": "kubernetes_native_restart_or_replacement",
+      "recovery_seconds": 54.02731156349182
+    },
+    {
+      "id": 18,
+      "type": "repeated_failure",
+      "status": "resolved",
+      "recovery_actor": "cloudops_requested_deletion_then_kubernetes_replacement",
+      "recovery_seconds": 32.65001893043518
+    },
+    {
+      "id": 17,
+      "type": "repeated_failure",
+      "status": "resolved",
+      "recovery_actor": "cloudops_requested_deletion_then_kubernetes_replacement",
+      "recovery_seconds": 30.225103616714478
+    },
+    {
+      "id": 16,
+      "type": "unready",
+      "status": "resolved",
+      "recovery_actor": "workload_cleared_observed",
+      "recovery_seconds": 34.75291419029236
+    },
+    {
+      "id": 15,
+      "type": "memory_pressure",
+      "status": "resolved",
+      "recovery_actor": "workload_cleared_observed",
+      "recovery_seconds": 63.84418845176697
+    },
+    {
+      "id": 14,
+      "type": "cpu_pressure",
+      "status": "resolved",
+      "recovery_actor": "workload_cleared_observed",
+      "recovery_seconds": 34.44249629974365
+    },
+    {
+      "id": 13,
+      "type": "unready",
+      "status": "resolved",
+      "recovery_actor": "cloudops_requested_deletion_then_kubernetes_replacement",
+      "recovery_seconds": 32.03737282752991
+    },
+    {
+      "id": 12,
+      "type": "unresponsive",
+      "status": "resolved",
+      "recovery_actor": "kubernetes_native_restart_or_replacement",
+      "recovery_seconds": 37.51409339904785
+    },
+    {
+      "id": 11,
+      "type": "unresponsive",
+      "status": "resolved",
+      "recovery_actor": "kubernetes_native_restart_or_replacement",
+      "recovery_seconds": 12.592344760894775
+    },
+    {
+      "id": 10,
+      "type": "unready",
+      "status": "resolved",
+      "recovery_actor": "workload_cleared_observed",
+      "recovery_seconds": 7.275288343429565
+    },
+    {
+      "id": 9,
+      "type": "container_crash",
+      "status": "resolved",
+      "recovery_actor": "kubernetes_native_restart_or_replacement",
+      "recovery_seconds": 9.908804416656494
+    },
+    {
+      "id": 8,
+      "type": "unready",
+      "status": "resolved",
+      "recovery_actor": "workload_cleared_observed",
+      "recovery_seconds": 35.73940467834473
+    },
+    {
+      "id": 7,
+      "type": "memory_pressure",
+      "status": "resolved",
+      "recovery_actor": "workload_cleared_observed",
+      "recovery_seconds": 61.769102334976196
+    },
+    {
+      "id": 6,
+      "type": "cpu_pressure",
+      "status": "resolved",
+      "recovery_actor": "workload_cleared_observed",
+      "recovery_seconds": 46.6469669342041
+    },
+    {
+      "id": 5,
+      "type": "unready",
+      "status": "resolved",
+      "recovery_actor": "cloudops_requested_deletion_then_kubernetes_replacement",
+      "recovery_seconds": 28.181628942489624
+    },
+    {
+      "id": 4,
+      "type": "unresponsive",
+      "status": "resolved",
+      "recovery_actor": "kubernetes_native_restart_or_replacement",
+      "recovery_seconds": 36.28312826156616
+    },
+    {
+      "id": 3,
+      "type": "container_crash",
+      "status": "resolved",
+      "recovery_actor": "kubernetes_native_restart_or_replacement",
+      "recovery_seconds": 6.677774667739868
+    },
+    {
+      "id": 2,
+      "type": "unresponsive",
+      "status": "resolved",
+      "recovery_actor": "cloudops_requested_deletion_then_kubernetes_replacement",
+      "recovery_seconds": 38.911463260650635
+    },
+    {
+      "id": 1,
+      "type": "unresponsive",
+      "status": "resolved",
+      "recovery_actor": "kubernetes_native_restart_or_replacement",
+      "recovery_seconds": 9.52517032623291
+    }
+  ],
+  "access": {
+    "sample": {
+      "service": "cloudops-sample",
+      "instance": "cloudops-sample-548f5c777-bvwxq",
+      "node": "cloudops-worker"
+    },
+    "router": {
+      "service": "cloudops-sample",
+      "instance": "cloudops-sample-548f5c777-bvwxq",
+      "node": "cloudops-worker"
+    },
+    "selectedPod": "cloudops-sample-548f5c777-bvwxq"
+  },
+  "targets": [
+    {
+      "job": "cloudops-app",
+      "pod": "cloudops-sample-548f5c777-bvwxq",
+      "health": "up"
+    },
+    {
+      "job": "cloudops-app",
+      "pod": "cloudops-sample-548f5c777-65l82",
+      "health": "up"
+    },
+    {
+      "job": "cloudops-router",
+      "pod": null,
+      "health": "up"
+    },
+    {
+      "job": "kubelet-resource",
+      "pod": null,
+      "health": "up"
+    },
+    {
+      "job": "kubelet-resource",
+      "pod": null,
+      "health": "up"
+    },
+    {
+      "job": "kubelet-resource",
+      "pod": null,
+      "health": "up"
+    },
+    {
+      "job": "prometheus",
+      "pod": null,
+      "health": "up"
+    }
+  ],
+  "integratedPodSuccessCounters": {
+    "cloudops-sample-bcdd854bc-mw9v5": 695.0,
+    "cloudops-sample-bcdd854bc-75dwx": 449.0,
+    "cloudops-sample-bcdd854bc-mswjv": 480.0,
+    "cloudops-sample-bcdd854bc-flh2l": 365.0,
+    "cloudops-sample-bcdd854bc-pfkgv": 64.0
+  },
+  "podRestarts": {
+    "cloudops-sample-548f5c777-65l82": 0,
+    "cloudops-sample-548f5c777-bvwxq": 0
+  },
+  "host": {
+    "observedAt": "2026-12-13T13:58:07.2036671Z",
+    "totalPhysicalKiB": 8052092,
+    "freePhysicalKiB": 805676,
+    "freeDiskBytes": 18398011392,
+    "sleepInhibition": "ACTIVE: Windows automatic idle sleep inhibited; started 2026-12-13T13:15:00.877423+00:00"
+  }
+}
