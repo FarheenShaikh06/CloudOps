@@ -1,0 +1,229 @@
+{
+  "observedAt": "2026-12-13T13:41:10.969201+00:00",
+  "passed": true,
+  "checks": [
+    {
+      "name": "actual bad readiness path fails while application health remains valid",
+      "passed": true
+    },
+    {
+      "name": "incomplete rollout is recorded and remains unresolved despite available older replicas",
+      "passed": true
+    },
+    {
+      "name": "older healthy replicas continue serving through the custom router",
+      "passed": true
+    },
+    {
+      "name": "passing direct probes prevent futile pod deletion for a bad probe configuration",
+      "passed": true
+    },
+    {
+      "name": "incident resolves only after explicit probe restoration and verified stable rollout",
+      "passed": true
+    }
+  ],
+  "duringFailure": {
+    "id": 21,
+    "correlation": "deployment:17592119-ebd6-49b7-8608-7783b5672078",
+    "status": "open",
+    "data": {
+      "type": "unhealthy_deployment",
+      "severity": "error",
+      "pod": null,
+      "pod_uid": "17592119-ebd6-49b7-8608-7783b5672078",
+      "deployment": "cloudops-sample",
+      "deployment_uid": "17592119-ebd6-49b7-8608-7783b5672078",
+      "detected_at": "2026-12-13T13:42:01.078129+00:00",
+      "onset_at": null,
+      "detection_seconds": null,
+      "probable_cause": "Desired rollout remains incomplete or workload unavailable; inspect pod incidents and Deployment conditions",
+      "evidence": {
+        "status": {
+          "observedGeneration": 34,
+          "replicas": 3,
+          "updatedReplicas": 1,
+          "readyReplicas": 2,
+          "availableReplicas": 2,
+          "unavailableReplicas": 1,
+          "conditions": [
+            {
+              "type": "Available",
+              "status": "True",
+              "lastUpdateTime": "2026-12-13T13:36:43Z",
+              "lastTransitionTime": "2026-12-13T13:36:43Z",
+              "reason": "MinimumReplicasAvailable",
+              "message": "Deployment has minimum availability."
+            },
+            {
+              "type": "Progressing",
+              "status": "True",
+              "lastUpdateTime": "2026-12-13T13:41:12Z",
+              "lastTransitionTime": "2026-12-12T23:05:28Z",
+              "reason": "ReplicaSetUpdated",
+              "message": "ReplicaSet \"cloudops-sample-64c96bdf69\" is progressing."
+            }
+          ]
+        },
+        "router_eligible": 2,
+        "generation": 34
+      },
+      "last_evidence": {
+        "status": {
+          "observedGeneration": 34,
+          "replicas": 3,
+          "updatedReplicas": 1,
+          "readyReplicas": 2,
+          "availableReplicas": 2,
+          "unavailableReplicas": 1,
+          "conditions": [
+            {
+              "type": "Available",
+              "status": "True",
+              "lastUpdateTime": "2026-12-13T13:36:43Z",
+              "lastTransitionTime": "2026-12-13T13:36:43Z",
+              "reason": "MinimumReplicasAvailable",
+              "message": "Deployment has minimum availability."
+            },
+            {
+              "type": "Progressing",
+              "status": "True",
+              "lastUpdateTime": "2026-12-13T13:41:12Z",
+              "lastTransitionTime": "2026-12-12T23:05:28Z",
+              "reason": "ReplicaSetUpdated",
+              "message": "ReplicaSet \"cloudops-sample-64c96bdf69\" is progressing."
+            }
+          ]
+        },
+        "router_eligible": 2,
+        "generation": 34
+      },
+      "action": "observe_native_or_workload_recovery",
+      "actor": "observer",
+      "healthy_observations": 0,
+      "recovered_at": null,
+      "recovery_seconds": null,
+      "affected_kind": "Deployment"
+    }
+  },
+  "deploymentDuringFailure": {
+    "availableReplicas": 2,
+    "conditions": [
+      {
+        "lastTransitionTime": "2026-12-13T13:36:43Z",
+        "lastUpdateTime": "2026-12-13T13:36:43Z",
+        "message": "Deployment has minimum availability.",
+        "reason": "MinimumReplicasAvailable",
+        "status": "True",
+        "type": "Available"
+      },
+      {
+        "lastTransitionTime": "2026-12-12T23:05:28Z",
+        "lastUpdateTime": "2026-12-13T13:41:12Z",
+        "message": "ReplicaSet \"cloudops-sample-64c96bdf69\" is progressing.",
+        "reason": "ReplicaSetUpdated",
+        "status": "True",
+        "type": "Progressing"
+      }
+    ],
+    "observedGeneration": 34,
+    "readyReplicas": 2,
+    "replicas": 3,
+    "unavailableReplicas": 1,
+    "updatedReplicas": 1
+  },
+  "servingPods": [
+    "cloudops-sample-548f5c777-qnsq7",
+    "cloudops-sample-548f5c777-qwlrw"
+  ],
+  "afterOperatorRestoration": {
+    "id": 21,
+    "correlation": "deployment:17592119-ebd6-49b7-8608-7783b5672078",
+    "status": "resolved",
+    "data": {
+      "type": "unhealthy_deployment",
+      "severity": "error",
+      "pod": null,
+      "pod_uid": "17592119-ebd6-49b7-8608-7783b5672078",
+      "deployment": "cloudops-sample",
+      "deployment_uid": "17592119-ebd6-49b7-8608-7783b5672078",
+      "detected_at": "2026-12-13T13:42:01.078129+00:00",
+      "onset_at": null,
+      "detection_seconds": null,
+      "probable_cause": "Desired rollout remains incomplete or workload unavailable; inspect pod incidents and Deployment conditions",
+      "evidence": {
+        "status": {
+          "observedGeneration": 34,
+          "replicas": 3,
+          "updatedReplicas": 1,
+          "readyReplicas": 2,
+          "availableReplicas": 2,
+          "unavailableReplicas": 1,
+          "conditions": [
+            {
+              "type": "Available",
+              "status": "True",
+              "lastUpdateTime": "2026-12-13T13:36:43Z",
+              "lastTransitionTime": "2026-12-13T13:36:43Z",
+              "reason": "MinimumReplicasAvailable",
+              "message": "Deployment has minimum availability."
+            },
+            {
+              "type": "Progressing",
+              "status": "True",
+              "lastUpdateTime": "2026-12-13T13:41:12Z",
+              "lastTransitionTime": "2026-12-12T23:05:28Z",
+              "reason": "ReplicaSetUpdated",
+              "message": "ReplicaSet \"cloudops-sample-64c96bdf69\" is progressing."
+            }
+          ]
+        },
+        "router_eligible": 2,
+        "generation": 34
+      },
+      "last_evidence": {
+        "status": {
+          "observedGeneration": 34,
+          "replicas": 3,
+          "updatedReplicas": 1,
+          "readyReplicas": 2,
+          "availableReplicas": 2,
+          "unavailableReplicas": 1,
+          "conditions": [
+            {
+              "type": "Available",
+              "status": "True",
+              "lastUpdateTime": "2026-12-13T13:36:43Z",
+              "lastTransitionTime": "2026-12-13T13:36:43Z",
+              "reason": "MinimumReplicasAvailable",
+              "message": "Deployment has minimum availability."
+            },
+            {
+              "type": "Progressing",
+              "status": "True",
+              "lastUpdateTime": "2026-12-13T13:41:12Z",
+              "lastTransitionTime": "2026-12-12T23:05:28Z",
+              "reason": "ReplicaSetUpdated",
+              "message": "ReplicaSet \"cloudops-sample-64c96bdf69\" is progressing."
+            }
+          ]
+        },
+        "router_eligible": 2,
+        "generation": 34
+      },
+      "action": "observe_native_or_workload_recovery",
+      "actor": "observer",
+      "healthy_observations": 2,
+      "recovered_at": "2026-12-13T13:42:10.573777+00:00",
+      "recovery_seconds": 9.472414016723633,
+      "affected_kind": "Deployment",
+      "recovery_actor": "kubernetes_native_restart_or_replacement",
+      "verification": {
+        "ready_replicas": 2,
+        "router_eligible": 2,
+        "healthy_observations": 2
+      }
+    }
+  },
+  "restorationActor": "verification operator restored the exact original readiness probe; no automatic rollback"
+}

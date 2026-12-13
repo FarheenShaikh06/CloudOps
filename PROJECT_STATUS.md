@@ -4,7 +4,17 @@ Updated 2026-12-13 PKT.
 
 ## Current checkpoint
 
-**Phases 1–5 are verified. Phase 6 is next.** The current authorization is sequential Phases 4–6 in this session, with tests, evidence, documentation and a pushed commit after each phase. Stop before Phase 7. Floci, academic deliverables and advanced rollback remain deferred.
+**Phases 1–6 have passed their individual gates. The final cross-phase scenario is next.** The current authorization is sequential Phases 4–6 in this session, with tests, evidence, documentation and a pushed commit after each phase. Stop before Phase 7. Floci, academic deliverables and advanced rollback remain deferred.
+
+## Phase 6 — verified; final integrated scenario pending
+
+Recovery is implemented inside the existing manager, image 0.6.2. SQLite schema 2 retains Phase 5 records and adds incidents/actions, persisted pod restart baselines, deduplication, cooldowns, retry budgets, recovery verification, native/custom attribution and bounded routine history retention. Direct health probes, owner chains, actual events and distinct fresh resource samples supply diagnosis. CPU/memory incidents coordinate with the selected scaling owner; healthy pressure pods are not deleted. Stable-rollout generation/replica checks and exact ready/routed pod-name matching prevent premature resolution.
+
+**58 local tests, 25 recovery live checks and 5 bad-rollout checks passed.** Actual crash, hang, readiness failure, CPU and memory pressure, repeated failures/backoff, denied-action records, unresolved-while-unhealthy status and history after manager replacement were verified. A bad rollout remained unresolved while two older replicas served; explicit probe restoration and stable updated replicas were required for resolution. No automatic rollback was implemented.
+
+Regressions passed on manager 0.6.2: **18 routing, 13 scaling, 40 monitoring and 7 TLS/RBAC checks**. Custom and HPA again performed real 2→4→2 changes while recovery ran. Router strategy batches each reached both pods with 24/24 observed responses; a separate concurrent RR batch also returned 24/24. These are functional runs, not comparative performance claims. Original Phase 3/4/5 evidence was preserved.
+
+Evidence explicitly records resumed recovery verification segments after two harness races; failed records remain separate. The first engine run exposed unnecessary deletion during native startup; a longer grace and fresh HTTP recheck fixed it. A routing regression exposed an incorrect exact-balance assertion under changing concurrent capacity; the verifier now checks sequential rotation and concurrent capacity independently. See docs/recovery.md and evidence/phase6-*. Windows idle-sleep inhibition is temporarily active at the user's request while the remaining integrated scenario runs; normal power policy will be released afterward.
 
 ## Phase 5 — verified
 
@@ -33,16 +43,16 @@ Evidence: evidence/phase4-unit-tests.xml, evidence/phase4-verification.json, evi
 
 Phase 2 verified three Ready nodes, two sample replicas, per-worker placement, Service/host access, RBAC and a native pod replacement. Phase 3 added Prometheus 3.17.0 and Metrics Server 0.9.1 with verified TLS, 40 functional checks, 7 TLS/RBAC checks and 40 local tests. Their original evidence remains under evidence/phase2-* and evidence/phase3-*. Phase 3 commit: 78d89f2.
 
-The current cluster and original two sample pods remain healthy with zero restarts. There are seven healthy Prometheus targets including the router. Monitoring APIs/collectors were reused; no dependencies were reinstalled on the host. TLS checks remain enabled.
+The kind node topology is preserved. Application pod identities and restart counters changed only through authorized scaling, bounded faults and test-control rollouts; earlier zero-restart/UID observations are historical milestone evidence. Monitoring APIs/collectors were reused; no dependencies were reinstalled on the host. TLS checks remain enabled. The normal two-replica baseline has seven Prometheus targets including the router.
 
 ## Resource constraints and operation
 
 Windows laptop: 7.68 GiB usable RAM; Docker VM about 3.66 GiB, shared by all three kind nodes. Recent host free memory was approximately 0.67 GiB; inspect again before Phase 5. Control all infrastructure operations through the repository kubeconfig/context and ownership record. Do not sum node capacities as independent physical hardware.
 
-See docs/routing.md for deployment, verification and local proxy tunnel commands; docs/monitoring.md for monitoring and Python collectors. Sample and Prometheus tunnels remain at 127.0.0.1:18080 and :18090 respectively. No general backend/dashboard is implemented yet.
+See docs/routing.md for deployment, verification and local proxy tunnel commands; docs/monitoring.md for monitoring and Python collectors. Sample and Prometheus use loopback tunnels at 127.0.0.1:18080 and :18090; selected-pod replacement can end a tunnel, so the final acceptance check will restore and verify these. Custom routing uses :18081. No general backend/dashboard is implemented yet.
 
 ## Remaining phases and limitations
 
-Phase 6 must add evidence-based incident diagnosis, bounded coordinated remediation and persistent recovery histories, then integrated traffic/scaling/failure verification. Only proceed after each essential gate passes.
+Only the final integrated traffic/scaling/failure scenario and closing baseline/access check remain for this authorized session. Phase 7 general backend, Phase 8 dashboard, advanced rollback and formal Locust evaluation remain future work. Floci is still deferred until the full core stability gate.
 
 Missing/stale metrics remain explicit rather than fabricated as zero. Adaptive routing is a documented heuristic with cold/stale latency priors, not a proven optimization. Polling has bounded detection delay. Detailed planning/original requirements remain in PROJECT_SPEC.md and docs/phase4-6-request.md. Private GitHub repository: https://github.com/FarheenShaikh06/CloudOps.

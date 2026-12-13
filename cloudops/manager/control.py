@@ -40,6 +40,24 @@ class ControlAPI:
     def hpas(self):
         return self.request("GET", HPAS)["items"]
 
+    def delete_pod(self, candidate):
+        from .recovery import owned_pods, ready, DEP, RS, BASE
+        name = candidate["metadata"]["name"]
+        if not re.fullmatch(r"cloudops-sample-[a-z0-9-]+", name):
+            raise ValueError("Recovery target is outside the sample workload")
+        deployment = self.api.get(DEP)
+        current = self.api.get(BASE+"/pods/"+name)
+        owned = owned_pods(deployment, self.api.get(RS)["items"], [current])
+        if not owned or current["metadata"]["uid"] != candidate["metadata"]["uid"] or ready(current) or current["metadata"].get("deletionTimestamp"):
+            raise ValueError("Recovery target ownership, UID or unhealthy precondition changed")
+        headers = {"Authorization": "Bearer " + self.api.token_file.read_text().strip()} if self.api.token_file else {}
+        response = self.api.client.request(
+            "DELETE", BASE+"/pods/"+name, headers=headers, json={"apiVersion": "v1", "kind": "DeleteOptions",
+                "preconditions": {"uid": current["metadata"]["uid"]}, "gracePeriodSeconds": 5})
+        if response.status_code >= 400:
+            raise MetricsUnavailable(f"Guarded pod deletion failed: HTTP {response.status_code}")
+        return response.json()
+
     def owned_hpa(self, item):
         return item["metadata"].get("labels", {}).get("app.kubernetes.io/part-of") == "cloudops" and item["metadata"]["name"] == "cloudops-sample"
 

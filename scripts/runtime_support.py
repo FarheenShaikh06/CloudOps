@@ -59,7 +59,7 @@ def configure_management_scrape():
 
 
 @contextmanager
-def tunnel(resource="service/cloudops-router", namespace="cloudops-management", port=18081, remote=8080):
+def tunnel(resource="service/cloudops-router", namespace="cloudops-management", port=18081, remote=8080, ready_path="/health/ready"):
     process = subprocess.Popen([*manage.KUBE, "port-forward", "-n", namespace, resource, f"{port}:{remote}", "--address", "127.0.0.1"],
                                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, cwd=manage.ROOT)
     try:
@@ -69,7 +69,7 @@ def tunnel(resource="service/cloudops-router", namespace="cloudops-management", 
                 if process.poll() is not None:
                     raise RuntimeError(f"Tunnel port {port} conflict or target not ready")
                 try:
-                    if client.get(f"http://127.0.0.1:{port}/health/ready").status_code == 200:
+                    if client.get(f"http://127.0.0.1:{port}{ready_path}").status_code == 200:
                         break
                 except httpx.HTTPError:
                     pass

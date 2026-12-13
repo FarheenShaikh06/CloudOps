@@ -1,0 +1,386 @@
+{
+  "observedAt": "2026-12-13T13:38:11.909275+00:00",
+  "checks": [
+    {
+      "name": "initial ready backends match application replicas",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unauthenticated strategy mutation rejected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "failure injection cannot be forwarded",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "round_robin actual direct pod responses",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "round_robin distributes requests across ready pods",
+      "passed": true,
+      "detail": {
+        "cloudops-sample-548f5c777-qnsq7": 25,
+        "cloudops-sample-548f5c777-qwlrw": 23
+      }
+    },
+    {
+      "name": "round robin distribution differs by at most one",
+      "passed": false,
+      "detail": null
+    }
+  ],
+  "passed": false,
+  "strategies": {
+    "round_robin": {
+      "distribution": {
+        "cloudops-sample-548f5c777-qnsq7": 25,
+        "cloudops-sample-548f5c777-qwlrw": 23
+      },
+      "responses": [
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qnsq7",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qnsq7",
+          "seconds": 0.18429280000418657
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qnsq7",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qnsq7",
+          "seconds": 0.11402629999793135
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qwlrw",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qwlrw",
+          "seconds": 0.18235380000260193
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qwlrw",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qwlrw",
+          "seconds": 0.18369589999929303
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qwlrw",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qwlrw",
+          "seconds": 0.1845787000056589
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qnsq7",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qnsq7",
+          "seconds": 0.1112972000046284
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qnsq7",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qnsq7",
+          "seconds": 0.061755800001265015
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qwlrw",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qwlrw",
+          "seconds": 0.11523799999849871
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qnsq7",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qnsq7",
+          "seconds": 0.06642160000046715
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qnsq7",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qnsq7",
+          "seconds": 0.06127830000332324
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qnsq7",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qnsq7",
+          "seconds": 0.06385569999838481
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qnsq7",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qnsq7",
+          "seconds": 0.07045669999934034
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qwlrw",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qwlrw",
+          "seconds": 0.07112140000390355
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qwlrw",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qwlrw",
+          "seconds": 0.0718946999986656
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qnsq7",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qnsq7",
+          "seconds": 0.07504530000005616
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qwlrw",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qwlrw",
+          "seconds": 0.07719619999988936
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qnsq7",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qnsq7",
+          "seconds": 0.06742379999923287
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qwlrw",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qwlrw",
+          "seconds": 0.06941430000006221
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qnsq7",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qnsq7",
+          "seconds": 0.10982929999590851
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qwlrw",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qwlrw",
+          "seconds": 0.14342860000033397
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qnsq7",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qnsq7",
+          "seconds": 0.10046470000088448
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qwlrw",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qwlrw",
+          "seconds": 0.11095149999891873
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qnsq7",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qnsq7",
+          "seconds": 0.12901979999878677
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qwlrw",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qwlrw",
+          "seconds": 0.12724610000441317
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qnsq7",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qnsq7",
+          "seconds": 0.07808960000693332
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qwlrw",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qwlrw",
+          "seconds": 0.06398759999865433
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qnsq7",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qnsq7",
+          "seconds": 0.06570329999522073
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qwlrw",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qwlrw",
+          "seconds": 0.07171889999881387
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qnsq7",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qnsq7",
+          "seconds": 0.06068000000232132
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qwlrw",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qwlrw",
+          "seconds": 0.06203760000062175
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qnsq7",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qnsq7",
+          "seconds": 0.062362800003029406
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qnsq7",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qnsq7",
+          "seconds": 0.07659980000607902
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qwlrw",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qwlrw",
+          "seconds": 0.07107099999848288
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qwlrw",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qwlrw",
+          "seconds": 0.06012580000242451
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qnsq7",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qnsq7",
+          "seconds": 0.060693999999784864
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qwlrw",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qwlrw",
+          "seconds": 0.05969020000338787
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qnsq7",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qnsq7",
+          "seconds": 0.085810999997193
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qwlrw",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qwlrw",
+          "seconds": 0.07130119999783346
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qnsq7",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qnsq7",
+          "seconds": 0.06471980000060285
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qwlrw",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qwlrw",
+          "seconds": 0.06728389999625506
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qnsq7",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qnsq7",
+          "seconds": 0.0878835000039544
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qwlrw",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qwlrw",
+          "seconds": 0.08588870000676252
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qnsq7",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qnsq7",
+          "seconds": 0.06769419999909587
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qwlrw",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qwlrw",
+          "seconds": 0.06338799999502953
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qnsq7",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qnsq7",
+          "seconds": 0.06070650000037858
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qwlrw",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qwlrw",
+          "seconds": 0.057818700006464496
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qnsq7",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qnsq7",
+          "seconds": 0.06101720000151545
+        },
+        {
+          "status": 200,
+          "pod": "cloudops-sample-548f5c777-qwlrw",
+          "strategy": "round_robin",
+          "identity": "cloudops-sample-548f5c777-qwlrw",
+          "seconds": 0.059372700001404155
+        }
+      ]
+    }
+  },
+  "error": "round robin distribution differs by at most one"
+}

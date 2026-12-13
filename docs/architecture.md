@@ -1,12 +1,13 @@
 # Consolidated architecture
 
-This is the target architecture. Phases 2–3 are running and verified: one control plane, two Ready workers, one ready sample replica per worker, Prometheus, Metrics Server and reusable Python monitoring modules. Actual checks are in ../evidence/phase2-verification.json and ../evidence/phase3-verification.json. Components labeled phases 4–11 and the optional Floci layer remain planned; the diagram does not imply they are deployed.
+Phases 2–6 are running and passed their individual verification gates. Recovery runs inside the same manager, sharing its action lock and persistent SQLite. Final cross-phase acceptance is pending. Backend, dashboard, formal benchmarks, rollback and Floci remain future work. Evidence and the current acceptance checkpoint are recorded in PROJECT_STATUS.md.
 
 ```mermaid
 flowchart TD
   User[Local browser] --> UI[React dashboard - phase 8]
   UI --> API[FastAPI management API - phase 7]
-  Locust[Local bounded Locust - phase 10] --> Proxy[Custom pod router - phase 4]
+  Traffic[Bounded HTTP traffic - running verification scripts] --> Proxy[Direct pod router - RR least-active adaptive]
+  Locust[Locust comparisons - future phase 10] --> Proxy
   subgraph Laptop[Windows laptop - Docker Desktop Linux WSL2]
     subgraph Kind[Dedicated kind cloudops cluster - phase 2]
       CP[Control plane - Kubernetes API and kubelet]
@@ -16,7 +17,7 @@ flowchart TD
       subgraph W2[Worker 2]
         P2[Sample pod B]
       end
-      EP[EndpointSlice watch - phase 4] --> Proxy
+      EP[EndpointSlice polling with freshness TTL] --> Proxy
       Proxy -->|Direct pod IP| P1
       Proxy -->|Direct pod IP| P2
       Prom[Prometheus - phase 3 verified] -->|Per-pod scrape| P1
@@ -27,11 +28,16 @@ flowchart TD
       MS[Metrics Server - phase 3 verified] -->|Verified kubelet HTTPS| W1
       MS -->|Kubelet metrics| W2
       MS -->|Kubelet metrics| CP
-      API --> Engine[Monitor Analyze Decide Execute Verify Record - phases 5 to 7]
+      Prom -->|Router arrivals latency errors distribution| Proxy
+      API --> Engine[Singleton Python manager - Lease and shared action lock]
+      Engine --> Scaling[Multi-metric scaler - fixed or HPA or custom]
+      Engine --> Healing[Recovery - detect diagnose observe or act verify record]
       Engine -->|Scoped scale and remediation| CP
-      HPA[CPU HPA mode - phase 5] -->|Exclusive scaling ownership| CP
+      HPA[Native CPU HPA - only when selected] -->|Exclusive scaling ownership| CP
       MS --> HPA
-      Engine --> DB[(SQLite incidents decisions actions experiments)]
+      Scaling --> DB[(Persistent SQLite - decisions events incidents actions)]
+      Healing --> DB
+      Healing -->|Pressure coordination under same policy| Scaling
       API --> Proxy
       CP --> EP
     end
@@ -55,6 +61,8 @@ flowchart TD
 
 The diagram represents two initial application replicas; scaling adds/removes replicas dynamically. Control-plane scheduling is excluded for sample pods. All three nodes share one host and VM. Only loopback port forwards expose services. Future engine/router service accounts use scoped RBAC; the sample has none. Fixed, HPA and custom modes are mutually exclusive. Native kubelet/Deployment recovery remains active in every mode and is recorded separately from custom actions. Prometheus is the core telemetry source; Floci Logs adds logging and does not replace it.
 
-The Python modules currently execute through a host CLI and support future in-cluster use with a read-only service account; they are not another deployed exporter. Prometheus has six healthy targets: two application pods, three verified kubelet resource endpoints and itself. Kubernetes API snapshots provide health, restarts and replica state without kube-state-metrics. See monitoring.md for trust enrollment, resource caps, definitions and limitations.
+The monitoring modules run in the router/manager and through host verification tools; no additional exporter is installed. At the two-replica baseline Prometheus has seven targets: two application pods, router, three verified kubelet resource endpoints and itself. Kubernetes API snapshots provide health, restarts and replica state without kube-state-metrics. See monitoring.md, routing.md, scaling.md and recovery.md for trust, limits and source freshness.
+
+Router resources are 48Mi/50m requested and 128Mi/400m limited. The manager requests 64Mi/50m and is limited to 192Mi/500m, with one 1Gi PVC. Scaling is conservatively bounded to 2–4 sample replicas because all three nodes share the same laptop/VM. Recovery adds a module, not another service. Core sample, monitor and node images are preserved.
 
 Floci placement will be a single dedicated in-cluster namespace/Service with persistent storage and resource caps after core stability, subject to actual free memory. A host-side loopback container may be used only for isolated compatibility tests, explicitly documented. No public cloud endpoint or account exists in the architecture.

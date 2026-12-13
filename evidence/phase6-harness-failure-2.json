@@ -1,0 +1,1025 @@
+{
+  "observedAt": "2026-12-13T13:26:40.019167+00:00",
+  "passed": false,
+  "checks": [
+    {
+      "name": "unauthenticated healing control denied",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "recovery cannot delete pods in cloudops-management",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "recovery cannot delete pods in default",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "single_crash detected, diagnosed, verified and persisted",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "single crash observed as native recovery without custom deletion",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unresponsive workload actually times out",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unresponsive liveness returns failure",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "router excludes failed pod and healthy backend still serves",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unresponsive detected, diagnosed, verified and persisted",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "kubelet liveness recovery is attributed to Kubernetes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unhealthy_readiness detected, diagnosed, verified and persisted",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "persistent readiness failure receives verified custom remediation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "cpu_pressure detected, diagnosed, verified and persisted",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "CPU pressure coordinates with custom scaler",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "memory_pressure detected, diagnosed, verified and persisted",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "memory pressure preserves fixed scaling ownership",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "failed remediation is recorded without claiming success",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "failed attempt leaves an unresolved incident until health is verified",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "denied_then_expired detected, diagnosed, verified and persisted",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "native expiry recovery does not relabel denied action as successful",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "cases": {
+    "single_crash": {
+      "id": 11,
+      "correlation": "health:37b8a8d9-7eb6-4e0c-abc5-35e804ec7bab",
+      "status": "resolved",
+      "data": {
+        "type": "unresponsive",
+        "severity": "error",
+        "pod": "cloudops-sample-bcdd854bc-6p77q",
+        "pod_uid": "37b8a8d9-7eb6-4e0c-abc5-35e804ec7bab",
+        "deployment": "cloudops-sample",
+        "deployment_uid": "17592119-ebd6-49b7-8608-7783b5672078",
+        "detected_at": "2026-12-13T13:27:32.826503+00:00",
+        "onset_at": "2026-12-13T13:27:28Z",
+        "detection_seconds": 4.826538562774658,
+        "probable_cause": "Readiness and liveness requests failed; observe kubelet first",
+        "evidence": {
+          "ready": false,
+          "restarts": 0,
+          "waiting": [
+            null
+          ],
+          "last_termination": [],
+          "probe": {
+            "live": null,
+            "ready": null
+          },
+          "phase": "Running",
+          "ready_transition": [
+            "2026-12-13T13:27:28Z"
+          ],
+          "events": [
+            {
+              "reason": "Scheduled",
+              "message": "Successfully assigned cloudops/cloudops-sample-bcdd854bc-6p77q to cloudops-worker",
+              "lastTimestamp": "2026-12-13T13:26:45Z",
+              "count": 1
+            },
+            {
+              "reason": "Pulled",
+              "message": "Container image \"cloudops-sample:0.1.0\" already present on machine",
+              "lastTimestamp": "2026-12-13T13:27:28Z",
+              "count": 2
+            },
+            {
+              "reason": "Created",
+              "message": "Created container: sample",
+              "lastTimestamp": "2026-12-13T13:27:28Z",
+              "count": 2
+            },
+            {
+              "reason": "Started",
+              "message": "Started container sample",
+              "lastTimestamp": "2026-12-13T13:26:46Z",
+              "count": 1
+            },
+            {
+              "reason": "Unhealthy",
+              "message": "Startup probe failed: Get \"http://10.244.1.28:8000/health/live\": dial tcp 10.244.1.28:8000: connect: connection refused",
+              "lastTimestamp": "2026-12-13T13:26:53Z",
+              "count": 4
+            },
+            {
+              "reason": "Unhealthy",
+              "message": "Readiness probe failed: Get \"http://10.244.1.28:8000/health/ready\": read tcp 10.244.1.1:49218->10.244.1.28:8000: read: connection reset by peer",
+              "lastTimestamp": "2026-12-13T13:27:27Z",
+              "count": 1
+            }
+          ]
+        },
+        "last_evidence": {
+          "ready": false,
+          "restarts": 1,
+          "waiting": [
+            null
+          ],
+          "last_termination": [
+            {
+              "exitCode": 23,
+              "reason": "Error",
+              "startedAt": "2026-12-13T13:26:46Z",
+              "finishedAt": "2026-12-13T13:27:27Z",
+              "containerID": "containerd://9acfe60469c7b77842a498c4b013db6c956f8f11d1636d2f499729914e73ceca"
+            }
+          ],
+          "probe": {
+            "live": null,
+            "ready": null
+          },
+          "phase": "Running",
+          "ready_transition": [
+            "2026-12-13T13:27:28Z"
+          ],
+          "events": [
+            {
+              "reason": "Scheduled",
+              "message": "Successfully assigned cloudops/cloudops-sample-bcdd854bc-6p77q to cloudops-worker",
+              "lastTimestamp": "2026-12-13T13:26:45Z",
+              "count": 1
+            },
+            {
+              "reason": "Pulled",
+              "message": "Container image \"cloudops-sample:0.1.0\" already present on machine",
+              "lastTimestamp": "2026-12-13T13:27:28Z",
+              "count": 2
+            },
+            {
+              "reason": "Created",
+              "message": "Created container: sample",
+              "lastTimestamp": "2026-12-13T13:27:28Z",
+              "count": 2
+            },
+            {
+              "reason": "Started",
+              "message": "Started container sample",
+              "lastTimestamp": "2026-12-13T13:27:32Z",
+              "count": 2
+            },
+            {
+              "reason": "Unhealthy",
+              "message": "Startup probe failed: Get \"http://10.244.1.28:8000/health/live\": dial tcp 10.244.1.28:8000: connect: connection refused",
+              "lastTimestamp": "2026-12-13T13:27:34Z",
+              "count": 5
+            },
+            {
+              "reason": "Unhealthy",
+              "message": "Readiness probe failed: Get \"http://10.244.1.28:8000/health/ready\": read tcp 10.244.1.1:49218->10.244.1.28:8000: read: connection reset by peer",
+              "lastTimestamp": "2026-12-13T13:27:27Z",
+              "count": 1
+            }
+          ]
+        },
+        "action": "observe_native_or_workload_recovery",
+        "actor": "observer",
+        "healthy_observations": 2,
+        "recovered_at": "2026-12-13T13:27:45.433541+00:00",
+        "recovery_seconds": 12.592344760894775,
+        "affected_kind": "Pod",
+        "recovery_actor": "kubernetes_native_restart_or_replacement",
+        "verification": {
+          "ready_replicas": 2,
+          "router_eligible": 2,
+          "healthy_observations": 2
+        }
+      }
+    },
+    "unresponsive": {
+      "id": 12,
+      "correlation": "health:37b8a8d9-7eb6-4e0c-abc5-35e804ec7bab",
+      "status": "resolved",
+      "data": {
+        "type": "unresponsive",
+        "severity": "error",
+        "pod": "cloudops-sample-bcdd854bc-6p77q",
+        "pod_uid": "37b8a8d9-7eb6-4e0c-abc5-35e804ec7bab",
+        "deployment": "cloudops-sample",
+        "deployment_uid": "17592119-ebd6-49b7-8608-7783b5672078",
+        "detected_at": "2026-12-13T13:27:54.319174+00:00",
+        "onset_at": "2026-12-13T13:27:53Z",
+        "detection_seconds": 1.3191885948181152,
+        "probable_cause": "Readiness and liveness requests failed; observe kubelet first",
+        "evidence": {
+          "ready": false,
+          "restarts": 1,
+          "waiting": [
+            null
+          ],
+          "last_termination": [
+            {
+              "exitCode": 23,
+              "reason": "Error",
+              "startedAt": "2026-12-13T13:26:46Z",
+              "finishedAt": "2026-12-13T13:27:27Z",
+              "containerID": "containerd://9acfe60469c7b77842a498c4b013db6c956f8f11d1636d2f499729914e73ceca"
+            }
+          ],
+          "probe": {
+            "live": 503,
+            "ready": 503
+          },
+          "phase": "Running",
+          "ready_transition": [
+            "2026-12-13T13:27:53Z"
+          ],
+          "events": [
+            {
+              "reason": "Scheduled",
+              "message": "Successfully assigned cloudops/cloudops-sample-bcdd854bc-6p77q to cloudops-worker",
+              "lastTimestamp": "2026-12-13T13:26:45Z",
+              "count": 1
+            },
+            {
+              "reason": "Pulled",
+              "message": "Container image \"cloudops-sample:0.1.0\" already present on machine",
+              "lastTimestamp": "2026-12-13T13:27:28Z",
+              "count": 2
+            },
+            {
+              "reason": "Created",
+              "message": "Created container: sample",
+              "lastTimestamp": "2026-12-13T13:27:28Z",
+              "count": 2
+            },
+            {
+              "reason": "Started",
+              "message": "Started container sample",
+              "lastTimestamp": "2026-12-13T13:27:32Z",
+              "count": 2
+            },
+            {
+              "reason": "Unhealthy",
+              "message": "Startup probe failed: Get \"http://10.244.1.28:8000/health/live\": dial tcp 10.244.1.28:8000: connect: connection refused",
+              "lastTimestamp": "2026-12-13T13:27:36Z",
+              "count": 6
+            },
+            {
+              "reason": "Unhealthy",
+              "message": "Readiness probe failed: Get \"http://10.244.1.28:8000/health/ready\": read tcp 10.244.1.1:49218->10.244.1.28:8000: read: connection reset by peer",
+              "lastTimestamp": "2026-12-13T13:27:27Z",
+              "count": 1
+            },
+            {
+              "reason": "Unhealthy",
+              "message": "Liveness probe failed: HTTP probe failed with statuscode: 503",
+              "lastTimestamp": "2026-12-13T13:27:50Z",
+              "count": 1
+            },
+            {
+              "reason": "Unhealthy",
+              "message": "Readiness probe failed: HTTP probe failed with statuscode: 503",
+              "lastTimestamp": "2026-12-13T13:27:53Z",
+              "count": 3
+            }
+          ]
+        },
+        "last_evidence": {
+          "ready": false,
+          "restarts": 2,
+          "waiting": [
+            null
+          ],
+          "last_termination": [
+            {
+              "exitCode": 137,
+              "reason": "Error",
+              "startedAt": "2026-12-13T13:27:32Z",
+              "finishedAt": "2026-12-13T13:28:18Z",
+              "containerID": "containerd://95d626d1fe959c9f7e0e43cba2636bea172ea50f74dec32843db2a29113ad5d8"
+            }
+          ],
+          "probe": {
+            "live": 200,
+            "ready": 200
+          },
+          "phase": "Running",
+          "ready_transition": [
+            "2026-12-13T13:27:53Z"
+          ],
+          "events": [
+            {
+              "reason": "Created",
+              "message": "Created container: sample",
+              "lastTimestamp": "2026-12-13T13:28:18Z",
+              "count": 3
+            },
+            {
+              "reason": "Started",
+              "message": "Started container sample",
+              "lastTimestamp": "2026-12-13T13:28:19Z",
+              "count": 3
+            },
+            {
+              "reason": "Unhealthy",
+              "message": "Startup probe failed: Get \"http://10.244.1.28:8000/health/live\": dial tcp 10.244.1.28:8000: connect: connection refused",
+              "lastTimestamp": "2026-12-13T13:27:36Z",
+              "count": 6
+            },
+            {
+              "reason": "Unhealthy",
+              "message": "Readiness probe failed: Get \"http://10.244.1.28:8000/health/ready\": read tcp 10.244.1.1:49218->10.244.1.28:8000: read: connection reset by peer",
+              "lastTimestamp": "2026-12-13T13:27:27Z",
+              "count": 1
+            },
+            {
+              "reason": "Unhealthy",
+              "message": "Liveness probe failed: HTTP probe failed with statuscode: 503",
+              "lastTimestamp": "2026-12-13T13:28:00Z",
+              "count": 3
+            },
+            {
+              "reason": "Unhealthy",
+              "message": "Readiness probe failed: HTTP probe failed with statuscode: 503",
+              "lastTimestamp": "2026-12-13T13:28:00Z",
+              "count": 7
+            },
+            {
+              "reason": "Killing",
+              "message": "Container sample failed liveness probe, will be restarted",
+              "lastTimestamp": "2026-12-13T13:28:00Z",
+              "count": 1
+            },
+            {
+              "reason": "Unhealthy",
+              "message": "Readiness probe failed: Get \"http://10.244.1.28:8000/health/ready\": dial tcp 10.244.1.28:8000: connect: connection refused",
+              "lastTimestamp": "2026-12-13T13:28:18Z",
+              "count": 8
+            }
+          ]
+        },
+        "action": "observe_native_or_workload_recovery",
+        "actor": "observer",
+        "healthy_observations": 2,
+        "recovered_at": "2026-12-13T13:28:31.846304+00:00",
+        "recovery_seconds": 37.51409339904785,
+        "affected_kind": "Pod",
+        "recovery_actor": "kubernetes_native_restart_or_replacement",
+        "verification": {
+          "ready_replicas": 2,
+          "router_eligible": 2,
+          "healthy_observations": 2
+        }
+      }
+    },
+    "unhealthy_readiness": {
+      "id": 13,
+      "correlation": "health:37b8a8d9-7eb6-4e0c-abc5-35e804ec7bab",
+      "status": "resolved",
+      "data": {
+        "type": "unready",
+        "severity": "error",
+        "pod": "cloudops-sample-bcdd854bc-6p77q",
+        "pod_uid": "37b8a8d9-7eb6-4e0c-abc5-35e804ec7bab",
+        "deployment": "cloudops-sample",
+        "deployment_uid": "17592119-ebd6-49b7-8608-7783b5672078",
+        "detected_at": "2026-12-13T13:28:39.643428+00:00",
+        "onset_at": "2026-12-13T13:28:39Z",
+        "detection_seconds": 0.6434555053710938,
+        "probable_cause": "Readiness failed while application liveness may remain healthy",
+        "evidence": {
+          "ready": false,
+          "restarts": 2,
+          "waiting": [
+            null
+          ],
+          "last_termination": [
+            {
+              "exitCode": 137,
+              "reason": "Error",
+              "startedAt": "2026-12-13T13:27:32Z",
+              "finishedAt": "2026-12-13T13:28:18Z",
+              "containerID": "containerd://95d626d1fe959c9f7e0e43cba2636bea172ea50f74dec32843db2a29113ad5d8"
+            }
+          ],
+          "probe": {
+            "live": 200,
+            "ready": 503
+          },
+          "phase": "Running",
+          "ready_transition": [
+            "2026-12-13T13:28:39Z"
+          ],
+          "events": [
+            {
+              "reason": "Created",
+              "message": "Created container: sample",
+              "lastTimestamp": "2026-12-13T13:28:18Z",
+              "count": 3
+            },
+            {
+              "reason": "Started",
+              "message": "Started container sample",
+              "lastTimestamp": "2026-12-13T13:28:19Z",
+              "count": 3
+            },
+            {
+              "reason": "Unhealthy",
+              "message": "Startup probe failed: Get \"http://10.244.1.28:8000/health/live\": dial tcp 10.244.1.28:8000: connect: connection refused",
+              "lastTimestamp": "2026-12-13T13:27:36Z",
+              "count": 6
+            },
+            {
+              "reason": "Unhealthy",
+              "message": "Readiness probe failed: Get \"http://10.244.1.28:8000/health/ready\": read tcp 10.244.1.1:49218->10.244.1.28:8000: read: connection reset by peer",
+              "lastTimestamp": "2026-12-13T13:27:27Z",
+              "count": 1
+            },
+            {
+              "reason": "Unhealthy",
+              "message": "Liveness probe failed: HTTP probe failed with statuscode: 503",
+              "lastTimestamp": "2026-12-13T13:28:00Z",
+              "count": 3
+            },
+            {
+              "reason": "Unhealthy",
+              "message": "Readiness probe failed: HTTP probe failed with statuscode: 503",
+              "lastTimestamp": "2026-12-13T13:28:00Z",
+              "count": 7
+            },
+            {
+              "reason": "Killing",
+              "message": "Container sample failed liveness probe, will be restarted",
+              "lastTimestamp": "2026-12-13T13:28:00Z",
+              "count": 1
+            },
+            {
+              "reason": "Unhealthy",
+              "message": "Readiness probe failed: Get \"http://10.244.1.28:8000/health/ready\": dial tcp 10.244.1.28:8000: connect: connection refused",
+              "lastTimestamp": "2026-12-13T13:28:18Z",
+              "count": 8
+            }
+          ]
+        },
+        "last_evidence": {
+          "ready": false,
+          "restarts": 2,
+          "waiting": [
+            null
+          ],
+          "last_termination": [
+            {
+              "exitCode": 137,
+              "reason": "Error",
+              "startedAt": "2026-12-13T13:27:32Z",
+              "finishedAt": "2026-12-13T13:28:18Z",
+              "containerID": "containerd://95d626d1fe959c9f7e0e43cba2636bea172ea50f74dec32843db2a29113ad5d8"
+            }
+          ],
+          "probe": {
+            "live": 200,
+            "ready": 503
+          },
+          "phase": "Running",
+          "ready_transition": [
+            "2026-12-13T13:28:39Z"
+          ],
+          "events": [
+            {
+              "reason": "Created",
+              "message": "Created container: sample",
+              "lastTimestamp": "2026-12-13T13:28:18Z",
+              "count": 3
+            },
+            {
+              "reason": "Started",
+              "message": "Started container sample",
+              "lastTimestamp": "2026-12-13T13:28:19Z",
+              "count": 3
+            },
+            {
+              "reason": "Unhealthy",
+              "message": "Startup probe failed: Get \"http://10.244.1.28:8000/health/live\": dial tcp 10.244.1.28:8000: connect: connection refused",
+              "lastTimestamp": "2026-12-13T13:27:36Z",
+              "count": 6
+            },
+            {
+              "reason": "Unhealthy",
+              "message": "Readiness probe failed: Get \"http://10.244.1.28:8000/health/ready\": read tcp 10.244.1.1:49218->10.244.1.28:8000: read: connection reset by peer",
+              "lastTimestamp": "2026-12-13T13:27:27Z",
+              "count": 1
+            },
+            {
+              "reason": "Unhealthy",
+              "message": "Liveness probe failed: HTTP probe failed with statuscode: 503",
+              "lastTimestamp": "2026-12-13T13:28:00Z",
+              "count": 3
+            },
+            {
+              "reason": "Unhealthy",
+              "message": "Readiness probe failed: HTTP probe failed with statuscode: 503",
+              "lastTimestamp": "2026-12-13T13:28:00Z",
+              "count": 7
+            },
+            {
+              "reason": "Killing",
+              "message": "Container sample failed liveness probe, will be restarted",
+              "lastTimestamp": "2026-12-13T13:28:00Z",
+              "count": 1
+            },
+            {
+              "reason": "Unhealthy",
+              "message": "Readiness probe failed: Get \"http://10.244.1.28:8000/health/ready\": dial tcp 10.244.1.28:8000: connect: connection refused",
+              "lastTimestamp": "2026-12-13T13:28:18Z",
+              "count": 8
+            }
+          ]
+        },
+        "action": "delete_unhealthy_pod",
+        "actor": "cloudops-healer",
+        "healthy_observations": 2,
+        "recovered_at": "2026-12-13T13:29:11.695257+00:00",
+        "recovery_seconds": 32.03737282752991,
+        "affected_kind": "Pod",
+        "action_id": 6,
+        "recovery_actor": "cloudops_requested_deletion_then_kubernetes_replacement",
+        "verification": {
+          "ready_replicas": 2,
+          "router_eligible": 2,
+          "healthy_observations": 2
+        }
+      }
+    },
+    "cpu_pressure": {
+      "id": 14,
+      "correlation": "pressure_cpu:82216b65-be9a-4a3c-86a7-2f5a5f21d952",
+      "status": "resolved",
+      "data": {
+        "type": "cpu_pressure",
+        "severity": "warning",
+        "pod": "cloudops-sample-bcdd854bc-27h6q",
+        "pod_uid": "82216b65-be9a-4a3c-86a7-2f5a5f21d952",
+        "deployment": "cloudops-sample",
+        "deployment_uid": "17592119-ebd6-49b7-8608-7783b5672078",
+        "detected_at": "2026-12-13T13:29:59.267194+00:00",
+        "onset_at": null,
+        "detection_seconds": null,
+        "probable_cause": "Sustained actual usage at least 80% of pod limit",
+        "evidence": {
+          "sample": {
+            "available": true,
+            "cpu_cores": 0.433298748,
+            "memory_bytes": 40497152.0,
+            "timestamp": "2026-12-13T13:29:48Z",
+            "window": "14.303s",
+            "reason": null
+          },
+          "fraction_of_limit": 0.866597496,
+          "limit": 0.5,
+          "distinct_samples": 2
+        },
+        "last_evidence": {
+          "sample": {
+            "available": true,
+            "cpu_cores": 0.433298748,
+            "memory_bytes": 40497152.0,
+            "timestamp": "2026-12-13T13:29:48Z",
+            "window": "14.303s",
+            "reason": null
+          },
+          "fraction_of_limit": 0.866597496,
+          "limit": 0.5,
+          "distinct_samples": 2
+        },
+        "action": "observe_native_or_workload_recovery",
+        "actor": "observer",
+        "healthy_observations": 2,
+        "recovered_at": "2026-12-13T13:30:33.733461+00:00",
+        "recovery_seconds": 34.44249629974365,
+        "affected_kind": "Pod",
+        "last_clear_sample": "2026-12-13T13:30:28Z",
+        "latest_fraction_of_limit": 0.082593718,
+        "coordination": {
+          "mode": "custom",
+          "at": "2026-12-13T13:29:59.312146+00:00",
+          "outcome": "verified_scale_request"
+        },
+        "recovery_actor": "workload_cleared_observed",
+        "verification": {
+          "ready_replicas": 4,
+          "router_eligible": 4,
+          "healthy_observations": 2
+        }
+      }
+    },
+    "memory_pressure": {
+      "id": 15,
+      "correlation": "pressure_memory:82216b65-be9a-4a3c-86a7-2f5a5f21d952",
+      "status": "resolved",
+      "data": {
+        "type": "memory_pressure",
+        "severity": "warning",
+        "pod": "cloudops-sample-bcdd854bc-27h6q",
+        "pod_uid": "82216b65-be9a-4a3c-86a7-2f5a5f21d952",
+        "deployment": "cloudops-sample",
+        "deployment_uid": "17592119-ebd6-49b7-8608-7783b5672078",
+        "detected_at": "2026-12-13T13:31:20.369396+00:00",
+        "onset_at": null,
+        "detection_seconds": null,
+        "probable_cause": "Sustained actual usage at least 80% of pod limit",
+        "evidence": {
+          "sample": {
+            "available": true,
+            "cpu_cores": 0.009621681,
+            "memory_bytes": 112054272.0,
+            "timestamp": "2026-12-13T13:31:15Z",
+            "window": "16.724s",
+            "reason": null
+          },
+          "fraction_of_limit": 0.834869384765625,
+          "limit": 134217728.0,
+          "distinct_samples": 2
+        },
+        "last_evidence": {
+          "sample": {
+            "available": true,
+            "cpu_cores": 0.009621681,
+            "memory_bytes": 112054272.0,
+            "timestamp": "2026-12-13T13:31:15Z",
+            "window": "16.724s",
+            "reason": null
+          },
+          "fraction_of_limit": 0.834869384765625,
+          "limit": 134217728.0,
+          "distinct_samples": 2
+        },
+        "action": "observe_native_or_workload_recovery",
+        "actor": "observer",
+        "healthy_observations": 2,
+        "recovered_at": "2026-12-13T13:32:24.225433+00:00",
+        "recovery_seconds": 63.84418845176697,
+        "affected_kind": "Pod",
+        "last_clear_sample": "2026-12-13T13:32:14Z",
+        "latest_fraction_of_limit": 0.302703857421875,
+        "coordination": {
+          "mode": "fixed",
+          "at": "2026-12-13T13:31:20.395334+00:00",
+          "outcome": "fixed_policy_preserved_no_forced_scale"
+        },
+        "recovery_actor": "workload_cleared_observed",
+        "verification": {
+          "ready_replicas": 2,
+          "router_eligible": 2,
+          "healthy_observations": 2
+        }
+      }
+    },
+    "denied_then_expired": {
+      "id": 16,
+      "correlation": "health:82216b65-be9a-4a3c-86a7-2f5a5f21d952",
+      "status": "resolved",
+      "data": {
+        "type": "unready",
+        "severity": "error",
+        "pod": "cloudops-sample-bcdd854bc-27h6q",
+        "pod_uid": "82216b65-be9a-4a3c-86a7-2f5a5f21d952",
+        "deployment": "cloudops-sample",
+        "deployment_uid": "17592119-ebd6-49b7-8608-7783b5672078",
+        "detected_at": "2026-12-13T13:32:33.656062+00:00",
+        "onset_at": "2026-12-13T13:32:30Z",
+        "detection_seconds": 3.656081199645996,
+        "probable_cause": "Readiness failed while application liveness may remain healthy",
+        "evidence": {
+          "ready": false,
+          "restarts": 0,
+          "waiting": [
+            null
+          ],
+          "last_termination": [],
+          "probe": {
+            "live": 200,
+            "ready": 503
+          },
+          "phase": "Running",
+          "ready_transition": [
+            "2026-12-13T13:32:30Z"
+          ],
+          "events": [
+            {
+              "reason": "Scheduled",
+              "message": "Successfully assigned cloudops/cloudops-sample-bcdd854bc-27h6q to cloudops-worker",
+              "lastTimestamp": "2026-12-13T13:28:54Z",
+              "count": 1
+            },
+            {
+              "reason": "Pulled",
+              "message": "Container image \"cloudops-sample:0.1.0\" already present on machine",
+              "lastTimestamp": "2026-12-13T13:28:56Z",
+              "count": 1
+            },
+            {
+              "reason": "Created",
+              "message": "Created container: sample",
+              "lastTimestamp": "2026-12-13T13:28:56Z",
+              "count": 1
+            },
+            {
+              "reason": "Started",
+              "message": "Started container sample",
+              "lastTimestamp": "2026-12-13T13:28:56Z",
+              "count": 1
+            },
+            {
+              "reason": "Unhealthy",
+              "message": "Startup probe failed: Get \"http://10.244.1.29:8000/health/live\": dial tcp 10.244.1.29:8000: connect: connection refused",
+              "lastTimestamp": "2026-12-13T13:29:00Z",
+              "count": 2
+            },
+            {
+              "reason": "Unhealthy",
+              "message": "Readiness probe failed: HTTP probe failed with statuscode: 503",
+              "lastTimestamp": "2026-12-13T13:32:32Z",
+              "count": 4
+            }
+          ]
+        },
+        "last_evidence": {
+          "ready": false,
+          "restarts": 0,
+          "waiting": [
+            null
+          ],
+          "last_termination": [],
+          "probe": {
+            "live": 200,
+            "ready": 200
+          },
+          "phase": "Running",
+          "ready_transition": [
+            "2026-12-13T13:32:30Z"
+          ],
+          "events": [
+            {
+              "reason": "Scheduled",
+              "message": "Successfully assigned cloudops/cloudops-sample-bcdd854bc-27h6q to cloudops-worker",
+              "lastTimestamp": "2026-12-13T13:28:54Z",
+              "count": 1
+            },
+            {
+              "reason": "Pulled",
+              "message": "Container image \"cloudops-sample:0.1.0\" already present on machine",
+              "lastTimestamp": "2026-12-13T13:28:56Z",
+              "count": 1
+            },
+            {
+              "reason": "Created",
+              "message": "Created container: sample",
+              "lastTimestamp": "2026-12-13T13:28:56Z",
+              "count": 1
+            },
+            {
+              "reason": "Started",
+              "message": "Started container sample",
+              "lastTimestamp": "2026-12-13T13:28:56Z",
+              "count": 1
+            },
+            {
+              "reason": "Unhealthy",
+              "message": "Startup probe failed: Get \"http://10.244.1.29:8000/health/live\": dial tcp 10.244.1.29:8000: connect: connection refused",
+              "lastTimestamp": "2026-12-13T13:29:00Z",
+              "count": 2
+            },
+            {
+              "reason": "Unhealthy",
+              "message": "Readiness probe failed: HTTP probe failed with statuscode: 503",
+              "lastTimestamp": "2026-12-13T13:32:58Z",
+              "count": 16
+            }
+          ]
+        },
+        "action": "observe_native_or_workload_recovery",
+        "actor": "observer",
+        "healthy_observations": 2,
+        "recovered_at": "2026-12-13T13:33:08.421708+00:00",
+        "recovery_seconds": 34.75291419029236,
+        "affected_kind": "Pod",
+        "last_action_error": "Guarded pod deletion failed: HTTP 403",
+        "suppressed_reason": "Deployment recovery cooldown",
+        "recovery_actor": "workload_cleared_observed",
+        "verification": {
+          "ready_replicas": 2,
+          "router_eligible": 2,
+          "healthy_observations": 2
+        }
+      }
+    }
+  },
+  "cpuTraffic": {
+    "responses": {
+      "200": 426
+    },
+    "pod_distribution": {
+      "none": 426
+    },
+    "elapsed_seconds": 49.34300000000076
+  },
+  "deniedAction": {
+    "id": 9,
+    "created_at": "2026-12-13T13:32:47.373683+00:00",
+    "incident_id": 16,
+    "actor": "cloudops-healer",
+    "action": "delete_unhealthy_pod",
+    "outcome": "failed",
+    "payload": {
+      "error": "Guarded pod deletion failed: HTTP 403"
+    }
+  },
+  "unresolvedAfterDeniedAction": {
+    "id": 16,
+    "correlation": "health:82216b65-be9a-4a3c-86a7-2f5a5f21d952",
+    "status": "open",
+    "data": {
+      "type": "unready",
+      "severity": "error",
+      "pod": "cloudops-sample-bcdd854bc-27h6q",
+      "pod_uid": "82216b65-be9a-4a3c-86a7-2f5a5f21d952",
+      "deployment": "cloudops-sample",
+      "deployment_uid": "17592119-ebd6-49b7-8608-7783b5672078",
+      "detected_at": "2026-12-13T13:32:33.656062+00:00",
+      "onset_at": "2026-12-13T13:32:30Z",
+      "detection_seconds": 3.656081199645996,
+      "probable_cause": "Readiness failed while application liveness may remain healthy",
+      "evidence": {
+        "ready": false,
+        "restarts": 0,
+        "waiting": [
+          null
+        ],
+        "last_termination": [],
+        "probe": {
+          "live": 200,
+          "ready": 503
+        },
+        "phase": "Running",
+        "ready_transition": [
+          "2026-12-13T13:32:30Z"
+        ],
+        "events": [
+          {
+            "reason": "Scheduled",
+            "message": "Successfully assigned cloudops/cloudops-sample-bcdd854bc-27h6q to cloudops-worker",
+            "lastTimestamp": "2026-12-13T13:28:54Z",
+            "count": 1
+          },
+          {
+            "reason": "Pulled",
+            "message": "Container image \"cloudops-sample:0.1.0\" already present on machine",
+            "lastTimestamp": "2026-12-13T13:28:56Z",
+            "count": 1
+          },
+          {
+            "reason": "Created",
+            "message": "Created container: sample",
+            "lastTimestamp": "2026-12-13T13:28:56Z",
+            "count": 1
+          },
+          {
+            "reason": "Started",
+            "message": "Started container sample",
+            "lastTimestamp": "2026-12-13T13:28:56Z",
+            "count": 1
+          },
+          {
+            "reason": "Unhealthy",
+            "message": "Startup probe failed: Get \"http://10.244.1.29:8000/health/live\": dial tcp 10.244.1.29:8000: connect: connection refused",
+            "lastTimestamp": "2026-12-13T13:29:00Z",
+            "count": 2
+          },
+          {
+            "reason": "Unhealthy",
+            "message": "Readiness probe failed: HTTP probe failed with statuscode: 503",
+            "lastTimestamp": "2026-12-13T13:32:32Z",
+            "count": 4
+          }
+        ]
+      },
+      "last_evidence": {
+        "ready": false,
+        "restarts": 0,
+        "waiting": [
+          null
+        ],
+        "last_termination": [],
+        "probe": {
+          "live": 200,
+          "ready": 503
+        },
+        "phase": "Running",
+        "ready_transition": [
+          "2026-12-13T13:32:30Z"
+        ],
+        "events": [
+          {
+            "reason": "Scheduled",
+            "message": "Successfully assigned cloudops/cloudops-sample-bcdd854bc-27h6q to cloudops-worker",
+            "lastTimestamp": "2026-12-13T13:28:54Z",
+            "count": 1
+          },
+          {
+            "reason": "Pulled",
+            "message": "Container image \"cloudops-sample:0.1.0\" already present on machine",
+            "lastTimestamp": "2026-12-13T13:28:56Z",
+            "count": 1
+          },
+          {
+            "reason": "Created",
+            "message": "Created container: sample",
+            "lastTimestamp": "2026-12-13T13:28:56Z",
+            "count": 1
+          },
+          {
+            "reason": "Started",
+            "message": "Started container sample",
+            "lastTimestamp": "2026-12-13T13:28:56Z",
+            "count": 1
+          },
+          {
+            "reason": "Unhealthy",
+            "message": "Startup probe failed: Get \"http://10.244.1.29:8000/health/live\": dial tcp 10.244.1.29:8000: connect: connection refused",
+            "lastTimestamp": "2026-12-13T13:29:00Z",
+            "count": 2
+          },
+          {
+            "reason": "Unhealthy",
+            "message": "Readiness probe failed: HTTP probe failed with statuscode: 503",
+            "lastTimestamp": "2026-12-13T13:32:46Z",
+            "count": 11
+          }
+        ]
+      },
+      "action": "observe_native_or_workload_recovery",
+      "actor": "observer",
+      "healthy_observations": 0,
+      "recovered_at": null,
+      "recovery_seconds": null,
+      "affected_kind": "Pod",
+      "last_action_error": "Guarded pod deletion failed: HTTP 403"
+    }
+  },
+  "error": "Timed out: same container ready before next deliberate crash",
+  "cleanupFixedStatus": 200
+}

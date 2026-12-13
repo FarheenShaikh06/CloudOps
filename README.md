@@ -2,7 +2,7 @@
 
 Local cloud-native infrastructure management for CE408. Kubernetes and the custom management engine are the core; Floci is an optional AWS-compatible service layer after the core is stable. No real cloud resources or accounts are used.
 
-**Development status:** Phases 2–3 verified: three Ready nodes, two sample replicas across both workers, Prometheus and Metrics Server collecting actual metrics. Phase 3 passed 40 live functional checks, 7 TLS/RBAC checks and 40 local tests. See [PROJECT_STATUS.md](PROJECT_STATUS.md). Custom algorithms, backend/dashboard and benchmarks remain later phases. Floci remains deferred.
+**Development status:** Phases 2–6 passed their individual gates: three Ready nodes, real monitoring, direct per-pod routing, fixed/HPA/custom scaling and persistent incident recovery. Final cross-phase acceptance is pending. See [PROJECT_STATUS.md](PROJECT_STATUS.md) for actual gates and evidence. General backend/dashboard, rollback and formal benchmarks remain later phases. Floci remains deferred.
 
 - [Unified requirements](PROJECT_SPEC.md)
 - [Architecture diagram](docs/architecture.md)
@@ -10,6 +10,9 @@ Local cloud-native infrastructure management for CE408. Kubernetes and the custo
 - [Floci assessment and verification contracts](docs/floci-assessment.md)
 - [Persistent development rules](AGENTS.md)
 - [Monitoring setup, Python collectors and limitations](docs/monitoring.md)
+- [Routing strategies and observed telemetry](docs/routing.md)
+- [Scaling algorithm and exclusive ownership](docs/scaling.md)
+- [Incident diagnosis, recovery and persistent audit](docs/recovery.md)
 
 ## Phase 2 setup and verification
 
@@ -24,11 +27,11 @@ From this repository:
 python scripts/manage.py access
 ```
 
-Open <http://127.0.0.1:18080/identity>, `/health/ready`, `/metrics` or `/work?delay_ms=25&cpu_ms=10`. The access command keeps a loopback-only tunnel running until Ctrl+C. Port-forwarding to a Service selects one pod for the tunnel; it does not demonstrate custom load balancing. Phase 4 implements per-pod routing.
+Open <http://127.0.0.1:18080/identity>, `/health/ready`, `/metrics` or `/work?delay_ms=25&cpu_ms=10`. The access command keeps a loopback-only tunnel running until Ctrl+C. Port-forwarding to the sample Service selects one pod for the tunnel. The custom routing entry point below selects individual pod IPs.
 
 kind v0.33.0 is downloaded into `.tools/` and checked against its official SHA256 file. Node image Kubernetes 1.34.11 is pinned by digest in `scripts/manage.py`, from the [official kind release](https://github.com/kubernetes-sigs/kind/releases/tag/v0.33.0). This matches installed kubectl 1.34.1. Application dependencies are pinned; the tested environment lock is saved after installation. The image uses Python 3.12.10. No public image registry push is needed; `kind load docker-image` loads the local build.
 
-`Deploy.ps1` creates the dedicated cluster, builds/loads the image, applies manifests and runs live acceptance checks. Kubeconfig stays in ignored `work/cloudops.kubeconfig`; each Kubernetes command explicitly selects it and `kind-cloudops`. An ownership record prevents scripts from adopting an unknown existing cluster. The sample has two replicas across worker nodes, nonroot/read-only containers, resource limits, probes and no service-account token. Observer RBAC is read-only and namespace scoped; management mutation permissions are deferred until their implementation.
+`Deploy.ps1` creates the dedicated cluster, builds/loads the image, applies manifests and runs live acceptance checks. Kubeconfig stays in ignored `work/cloudops.kubeconfig`; each Kubernetes command explicitly selects it and `kind-cloudops`. An ownership record prevents scripts from adopting an unknown existing cluster. The sample has two baseline replicas across worker nodes, nonroot/read-only containers, resource limits, probes and no service-account token. Observer RBAC is read-only and namespace scoped. Manager writes are scoped to the named Deployment scale, its HPA/Lease and guarded application-pod recovery in cloudops.
 
 `evidence/phase2-verification.json` is generated only by actual checks and records pass/fail status. Verification tests native Deployment replacement by deleting one project pod; that observation is not a healing performance benchmark. Fault injection defaults to disabled, requires explicit enablement and a token of at least 24 characters, and has 30-second maximum expiry. CPU/delay endpoints have server-enforced bounds and at most four concurrent work requests per pod.
 
@@ -64,6 +67,22 @@ The publication command requires reviewed committed changes and checks that the 
 
 Docker Hub recovery: the deployment scripts now prefetch only digest-pinned project images, reuse the local cache and retry transient timeouts/EOF errors with bounded backoff. They preserve certificate verification and record actual outcomes. See [download diagnosis](docs/docker-downloads.md) and [current runtime status](PROJECT_STATUS.md). Proxy/firewall/WSL global settings are preserved.
 
+## Routing, scaling and recovery
+
+Deploy these modules only after the existing cluster and monitoring gates pass; these commands preserve that cluster:
+
+```powershell
+.venv/Scripts/python.exe scripts/deploy_router.py
+.venv/Scripts/python.exe scripts/deploy_manager.py
+kubectl --kubeconfig work/cloudops.kubeconfig --context kind-cloudops -n cloudops-management port-forward service/cloudops-router 18081:8080 --address 127.0.0.1
+```
+
+Open <http://127.0.0.1:18081/identity> or `/work?delay_ms=100&cpu_ms=10` for actual selected-pod responses. The router discovers ready EndpointSlices and selects individual pod IPs using round robin, least active requests or measured adaptive scores. Prometheus collects its real arrival, completion, latency and per-pod distribution metrics.
+
+The manager queries those metrics plus Kubernetes CPU/memory/health and runs one selected scaling mode: fixed, native CPU HPA or custom multi-metric. A Lease and action lock coordinate bounded scaling and healing. SQLite retains policies, decisions, events, incidents and action outcomes on a local PVC. Internal administration requires a generated token held in a Kubernetes Secret; the Phase 7 general backend and React dashboard are not implemented yet.
+
+Verification scripts: `verify_router.py`, `verify_scaling.py`, `verify_recovery.py`, `verify_integrated.py`, and `monitoring_regression.py 6`. They perform actual project-scoped operations, not dry runs. Fault verification temporarily enables authenticated 30-second test controls, restores disabled controls afterward, and returns fixed two replicas. Consult each module's documentation before running fault/load tests.
+
 ## Later phases
 
-Prometheus/Metrics Server, custom routing/scaling/healing, the management API/SQLite, React dashboard, automated rollback and Locust comparisons retain all requirements in PROJECT_SPEC.md. Floci is disabled and no Boto3 integration is installed in phase 2. Its documented support requires live contract tests before use. Empty benchmark folders or invented result files are not provided.
+The general management API, React dashboard, automated rollback and Locust comparisons retain all requirements in PROJECT_SPEC.md. SQLite persistence was introduced with the Phase 5/6 engines and will be reused by the later backend. Floci is disabled; its documented support requires live contract tests before integration. No benchmark improvement claims are made from functional acceptance traffic.

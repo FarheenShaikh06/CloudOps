@@ -13,7 +13,7 @@ from scripts.runtime_support import admin_token, tunnel
 from scripts.controlled_traffic import Traffic
 
 
-def main():
+def main(output_path=None):
     report = {"observedAt": datetime.now(timezone.utc).isoformat(), "passed": False, "checks": [], "timeline": []}
     headers = {"X-CloudOps-Token": admin_token()}
     traffic = None
@@ -120,7 +120,7 @@ def main():
                         report["cleanupFixedStatus"] = response.status_code
             except Exception:
                 report["cleanupFixedStatus"] = "unavailable; inspect controller before further mutations"
-        (ROOT / "evidence/phase5-verification.json").write_text(json.dumps(report, indent=2, allow_nan=False)+"\n")
+        (Path(output_path) if output_path else ROOT / "evidence/phase5-verification.json").write_text(json.dumps(report, indent=2, allow_nan=False)+"\n")
         print(json.dumps({"passed": report["passed"], "checks": report["checks"], "error": report.get("error")}, indent=2))
 
 

@@ -17,7 +17,7 @@ from scripts.deploy_monitoring import apply_object
 from scripts.runtime_support import admin_token, tunnel
 
 
-def main():
+def main(output_path=None, manager_url=None, prometheus_url="http://127.0.0.1:18090"):
     manage.require_owner()
     report = {"observedAt": datetime.now(timezone.utc).isoformat(), "checks": [], "passed": False, "strategies": {}}
     original = json.loads(manage.kube("get", "deployment", "cloudops-sample", "-n", "cloudops", "-o", "json", quiet=True))
@@ -25,6 +25,13 @@ def main():
     headers = {"X-CloudOps-Token": token}
     canary = "cloudops-verification-unready"
     original_count = original["spec"]["replicas"]
+
+    def replicas(count):
+        if manager_url:
+            response = httpx.put(manager_url+"/admin/scaling", headers=headers, json={"mode": "fixed", "fixed_replicas": count}, trust_env=False, timeout=150)
+            response.raise_for_status()
+        else:
+            manage.kube("scale", "deployment/cloudops-sample", "-n", "cloudops", f"--replicas={count}")
 
     def check(name, passed, detail=None):
         report["checks"].append({"name": name, "passed": bool(passed), "detail": detail})
@@ -66,13 +73,16 @@ def main():
 
             for strategy in ["round_robin", "least_connections", "adaptive"]:
                 client.put("/admin/strategy", json={"strategy": strategy}).raise_for_status()
-                replies = asyncio.run(batch("/work?delay_ms=40&cpu_ms=3", 48))
+                replies = asyncio.run(batch("/work?delay_ms=40&cpu_ms=3", 48, concurrency=1 if strategy == "round_robin" else 6))
                 counts = dict(Counter(r["pod"] for r in replies))
                 report["strategies"][strategy] = {"distribution": counts, "responses": replies}
                 check(strategy + " actual direct pod responses", all(r["status"] == 200 and r["pod"] == r["identity"] and r["strategy"] == strategy for r in replies))
                 check(strategy + " distributes requests across ready pods", len(counts) == original_count, counts)
                 if strategy == "round_robin":
                     check("round robin distribution differs by at most one", max(counts.values()) - min(counts.values()) <= 1)
+                    concurrent = asyncio.run(batch("/work?delay_ms=40&cpu_ms=3", 48, concurrency=8))
+                    report["concurrentRoundRobin"] = {"distribution": dict(Counter(r["pod"] for r in concurrent)), "responses": concurrent}
+                    check("round robin handles concurrent work with capacity guards", all(r["status"] == 200 and r["pod"] == r["identity"] for r in concurrent))
 
             # Hold one real backend request while proving least-active selection.
             client.put("/admin/strategy", json={"strategy": "least_connections"}).raise_for_status()
@@ -102,7 +112,7 @@ def main():
             report["adaptiveState"] = state_before
 
             # Existing deployment scales without rebuilding it; new replicas must route.
-            manage.kube("scale", "deployment/cloudops-sample", "-n", "cloudops", "--replicas=3")
+            replicas(3)
             manage.kube("rollout", "status", "deployment/cloudops-sample", "-n", "cloudops", "--timeout=90s", timeout=120)
             expanded = wait_count(3)
             client.put("/admin/strategy", json={"strategy": "round_robin"}).raise_for_status()
@@ -125,14 +135,14 @@ def main():
             check("real unready canary excluded from discovery and traffic", canary not in [b["name"] for b in data["backends"]]
                   and all(r["pod"] != canary and r["status"] == 200 for r in replies))
             manage.kube("delete", "pod", canary, "-n", "cloudops", "--wait=true", "--timeout=30s")
-            manage.kube("scale", "deployment/cloudops-sample", "-n", "cloudops", f"--replicas={original_count}")
+            replicas(original_count)
             manage.kube("rollout", "status", "deployment/cloudops-sample", "-n", "cloudops", "--timeout=90s", timeout=120)
             wait_count(original_count)
             check("removed/terminating replica no longer routed", len({r["pod"] for r in asyncio.run(batch("/identity", 18, 3))}) == original_count)
             client.put("/admin/strategy", json={"strategy": "adaptive"}).raise_for_status()
             # Poll real Prometheus ingestion; this is not a generated fixture.
             deadline = time.monotonic() + 80
-            with httpx.Client(base_url="http://127.0.0.1:18090", trust_env=False, timeout=5) as prometheus:
+            with httpx.Client(base_url=prometheus_url, trust_env=False, timeout=5) as prometheus:
                 while time.monotonic() < deadline:
                     targets = prometheus.get("/api/v1/targets").json()["data"]["activeTargets"]
                     router_targets = [t for t in targets if t["labels"].get("job") == "cloudops-router"]
@@ -148,8 +158,8 @@ def main():
         raise
     finally:
         manage.kube("delete", "pod", canary, "-n", "cloudops", "--ignore-not-found", "--wait=false")
-        manage.kube("scale", "deployment/cloudops-sample", "-n", "cloudops", f"--replicas={original_count}")
-        (ROOT / "evidence/phase4-verification.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
+        replicas(original_count)
+        (Path(output_path) if output_path else ROOT / "evidence/phase4-verification.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
         print(json.dumps({"passed": report["passed"], "checks": report["checks"], "error": report.get("error")}, indent=2))
 
 

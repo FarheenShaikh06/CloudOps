@@ -16,6 +16,8 @@ from cloudops.monitoring.kubernetes import quantity
 from .control import ControlAPI, SCALE, HPA, LEASE, LEASES
 from .policy import ScalingPolicy, analyze
 from .store import Store, utcnow
+from .recovery import Recovery
+from pydantic import BaseModel, ConfigDict
 
 
 class Engine:
@@ -304,7 +306,8 @@ def authorize(token):
 async def lifespan(app):
     engine = Engine()
     app.state.engine = engine
-    tasks = [asyncio.create_task(engine.lease_loop()), asyncio.create_task(engine.loop())]
+    engine.recovery = Recovery(engine)
+    tasks = [asyncio.create_task(engine.lease_loop()), asyncio.create_task(engine.loop()), asyncio.create_task(engine.recovery.loop())]
     try:
         yield
     finally:
@@ -314,6 +317,7 @@ async def lifespan(app):
         engine.api.close()
         engine.prom.close()
         engine.router.close()
+        engine.recovery.http.close()
 
 
 app = FastAPI(title="CloudOps internal controller", lifespan=lifespan)
@@ -330,7 +334,26 @@ async def state(request: Request, x_cloudops_token: str = Header(default=""), li
     authorize(x_cloudops_token)
     engine = request.app.state.engine
     return {"leader": engine.owns(), "identity": engine.owner, "policy": engine.policy.model_dump(), "last_metrics": engine.last_metrics,
-            "last_error": engine.last_error, "decisions": engine.store.history("decisions", limit), "events": engine.store.history("events", min(limit, 100))}
+            "last_error": engine.last_error, "recovery_error": engine.recovery.error, "healing_enabled": engine.store.get("healing_enabled", True),
+            "incidents": engine.store.history("incidents", limit), "actions": engine.store.history("actions", limit),
+            "decisions": engine.store.history("decisions", limit), "events": engine.store.history("events", min(limit, 100))}
+
+
+class HealingPolicy(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    enabled: bool
+
+
+@app.put("/admin/healing")
+async def healing(body: HealingPolicy, request: Request, x_cloudops_token: str = Header(default="")):
+    authorize(x_cloudops_token)
+    engine = request.app.state.engine
+    async with engine.lock:
+        if not engine.owns():
+            raise HTTPException(409, "Controller lease unavailable")
+        engine.store.set("healing_enabled", body.enabled)
+        engine.store.event("healing_policy_changed", {"enabled": body.enabled})
+    return {"enabled": body.enabled}
 
 
 @app.put("/admin/scaling")

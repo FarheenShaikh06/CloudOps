@@ -25,7 +25,12 @@ class Store:
                     mode TEXT NOT NULL, current INTEGER, desired INTEGER, reason TEXT NOT NULL, inputs TEXT NOT NULL,
                     outcome TEXT NOT NULL, verified_at TEXT);
                 CREATE TABLE IF NOT EXISTS events(id INTEGER PRIMARY KEY, created_at TEXT NOT NULL, kind TEXT NOT NULL, payload TEXT NOT NULL);
-                PRAGMA user_version=1;
+                CREATE TABLE IF NOT EXISTS incidents(id INTEGER PRIMARY KEY, correlation TEXT NOT NULL,
+                    status TEXT NOT NULL, data TEXT NOT NULL);
+                CREATE UNIQUE INDEX IF NOT EXISTS active_incident ON incidents(correlation) WHERE status != 'resolved';
+                CREATE TABLE IF NOT EXISTS actions(id INTEGER PRIMARY KEY, created_at TEXT NOT NULL,
+                    incident_id INTEGER NOT NULL, actor TEXT NOT NULL, action TEXT NOT NULL, outcome TEXT NOT NULL, payload TEXT NOT NULL);
+                PRAGMA user_version=2;
             """)
 
     @contextmanager
@@ -63,12 +68,47 @@ class Store:
             db.execute("UPDATE decisions SET outcome=?,verified_at=? WHERE id=?", (outcome, utcnow(), decision_id))
 
     def history(self, table, limit=100):
-        if table not in {"decisions", "events"}:
+        if table not in {"decisions", "events", "incidents", "actions"}:
             raise ValueError("Unknown record table")
         with self.connection() as db:
             rows = [dict(row) for row in db.execute(f"SELECT * FROM {table} ORDER BY id DESC LIMIT ?", (min(max(limit, 1), 500),))]
         for row in rows:
-            for column in ["inputs", "payload"]:
+            for column in ["inputs", "payload", "data"]:
                 if column in row:
                     row[column] = json.loads(row[column])
         return rows
+
+    def incident(self, correlation, data):
+        with self.connection() as db:
+            row = db.execute("SELECT id FROM incidents WHERE correlation=? AND status!='resolved'", (correlation,)).fetchone()
+            if row:
+                return row[0], False
+            record = db.execute("INSERT INTO incidents(correlation,status,data) VALUES(?,?,?)",
+                (correlation, "open", json.dumps(data, allow_nan=False)))
+            return record.lastrowid, True
+
+    def update_incident(self, incident_id, data, status="open"):
+        with self.connection() as db:
+            db.execute("UPDATE incidents SET status=?,data=? WHERE id=?", (status, json.dumps(data, allow_nan=False), incident_id))
+
+    def active_incidents(self):
+        with self.connection() as db:
+            return [{**dict(r), "data": json.loads(r["data"])} for r in db.execute("SELECT * FROM incidents WHERE status!='resolved' ORDER BY id")]
+
+    def action(self, incident_id, actor, action, outcome, payload):
+        with self.connection() as db:
+            return db.execute("INSERT INTO actions(created_at,incident_id,actor,action,outcome,payload) VALUES(?,?,?,?,?,?)",
+                (utcnow(), incident_id, actor, action, outcome, json.dumps(payload, allow_nan=False))).lastrowid
+
+    def finish_action(self, action_id, outcome, payload):
+        with self.connection() as db:
+            db.execute("UPDATE actions SET outcome=?,payload=? WHERE id=?", (outcome, json.dumps(payload, allow_nan=False), action_id))
+
+    def prune(self):
+        # Keep unresolved incidents and their audit; bound routine poll history.
+        with self.connection() as db:
+            for table, count in [("decisions", 10000), ("events", 10000)]:
+                db.execute(f"DELETE FROM {table} WHERE id NOT IN (SELECT id FROM {table} ORDER BY id DESC LIMIT ?)", (count,))
+            db.execute("DELETE FROM incidents WHERE status='resolved' AND id NOT IN (SELECT id FROM incidents ORDER BY id DESC LIMIT 2000)")
+            db.execute("DELETE FROM actions WHERE incident_id NOT IN (SELECT id FROM incidents)")
+            db.execute("DELETE FROM settings WHERE key LIKE 'pod:%' AND CAST(json_extract(value,'$.last_seen') AS REAL) < ?", (__import__('time').time()-86400,))
