@@ -1,0 +1,189 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: cloudops-manager
+  namespace: cloudops-management
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: cloudops-manager-observer
+rules:
+  - apiGroups: [""]
+    resources: [nodes, pods]
+    verbs: [get, list]
+  - apiGroups: [metrics.k8s.io]
+    resources: [nodes]
+    verbs: [get, list]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: cloudops-manager-observer
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: cloudops-manager-observer
+subjects:
+  - kind: ServiceAccount
+    name: cloudops-manager
+    namespace: cloudops-management
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: cloudops-manager-scaling
+  namespace: cloudops
+rules:
+  - apiGroups: [apps]
+    resources: [deployments]
+    resourceNames: [cloudops-sample]
+    verbs: [get]
+  - apiGroups: [apps]
+    resources: [deployments/scale]
+    resourceNames: [cloudops-sample]
+    verbs: [get, patch]
+  - apiGroups: [metrics.k8s.io]
+    resources: [pods]
+    verbs: [get, list]
+  - apiGroups: [autoscaling]
+    resources: [horizontalpodautoscalers]
+    verbs: [get, list, create, delete]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: cloudops-manager-scaling
+  namespace: cloudops
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: cloudops-manager-scaling
+subjects:
+  - kind: ServiceAccount
+    name: cloudops-manager
+    namespace: cloudops-management
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: cloudops-manager-lease
+  namespace: cloudops-management
+rules:
+  - apiGroups: [coordination.k8s.io]
+    resources: [leases]
+    verbs: [get, create, patch]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: cloudops-manager-lease
+  namespace: cloudops-management
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: cloudops-manager-lease
+subjects:
+  - kind: ServiceAccount
+    name: cloudops-manager
+    namespace: cloudops-management
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: cloudops-manager-data
+  namespace: cloudops-management
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cloudops-manager
+  namespace: cloudops-management
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: cloudops-manager
+  template:
+    metadata:
+      labels:
+        app: cloudops-manager
+    spec:
+      serviceAccountName: cloudops-manager
+      nodeSelector:
+        cloudops.io/role: workload
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: cloudops-manager-data
+      containers:
+        - name: manager
+          image: cloudops-runtime:0.5.2
+          imagePullPolicy: Never
+          command: [python, -m, cloudops.manager]
+          ports:
+            - name: http
+              containerPort: 8081
+          env:
+            - name: CLOUDOPS_ADMIN_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: cloudops-admin
+                  key: token
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 500m
+              memory: 192Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - name: data
+              mountPath: /data
+          startupProbe:
+            httpGet:
+              path: /health/ready
+              port: http
+            periodSeconds: 2
+            failureThreshold: 45
+          readinessProbe:
+            httpGet:
+              path: /health/ready
+              port: http
+            periodSeconds: 3
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cloudops-manager
+  namespace: cloudops-management
+spec:
+  selector:
+    app: cloudops-manager
+  ports:
+    - name: http
+      port: 8081
+      targetPort: http

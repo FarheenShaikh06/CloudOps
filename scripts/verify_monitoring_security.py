@@ -18,7 +18,7 @@ from scripts import manage
 from cloudops.monitoring import KubernetesAPI, InfrastructureMonitor
 
 
-def main():
+def main(output_path=None):
     manage.require_owner()
     report = {"observedAt": datetime.now(timezone.utc).isoformat(), "checks": [], "passed": False}
 
@@ -85,7 +85,7 @@ def main():
         if tunnel:
             tunnel.terminate()
             tunnel.wait(timeout=10)
-        (ROOT / "evidence/phase3-security-verification.json").write_text(json.dumps(report, indent=2) + "\n")
+        (Path(output_path) if output_path else ROOT / "evidence/phase3-security-verification.json").write_text(json.dumps(report, indent=2) + "\n")
         print(json.dumps(report, indent=2))
 
 

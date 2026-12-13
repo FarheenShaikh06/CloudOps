@@ -4,7 +4,15 @@ Updated 2026-12-13 PKT.
 
 ## Current checkpoint
 
-**Phases 1–4 are verified. Phase 5 is next; Phase 6 follows only after Phase 5 passes.** The current authorization is sequential Phases 4–6 in this session, with tests, evidence, documentation and a pushed commit after each phase. Stop before Phase 7. Floci, academic deliverables and advanced rollback remain deferred.
+**Phases 1–5 are verified. Phase 6 is next.** The current authorization is sequential Phases 4–6 in this session, with tests, evidence, documentation and a pushed commit after each phase. Stop before Phase 7. Floci, academic deliverables and advanced rollback remain deferred.
+
+## Phase 5 — verified
+
+The Python manager uses existing verified collectors and real router traffic, CPU, memory, latency, failure rate and recent rate trends. Separate up/down conditions, cooldowns, continuous quiet stabilization, readiness verification and conservative shared-VM/scheduler capacity checks bound replicas to 2–4. Fixed, native CPU HPA and custom modes switch under one action lock and Kubernetes Lease; custom writes are refused while an HPA owns the target. SQLite policy, scaling decisions and engine events persist on a 1Gi PVC. No additional database or monitoring service was installed.
+
+Verification: **50 local tests**, **13 scaling live checks**, **40 monitoring regression checks**, **7 TLS/RBAC regression checks** passed. Custom and native HPA each performed actual 2→4→2 changes; router discovery matched each ready count. Controlled custom traffic returned 1,238 HTTP 200 responses across four pods; HPA traffic returned 1,735 HTTP 200 responses. These functional loads are not comparative benchmarks. Manager replacement retained the policy and prior decision IDs.
+
+The first live run exposed false monitoring liveness restarts and an idle CPU threshold that blocked downscale. Narrow probe timeout changes preserved images, trust and storage; CPU hysteresis now accommodates observed idle overhead while retaining all other quiet conditions. Final monitoring pods have zero restarts. Failed evidence is retained separately. See docs/scaling.md and evidence/phase5-*. Phase 4 was pushed as 07c14dd.
 
 ## Phase 4 — verified
 
@@ -35,6 +43,6 @@ See docs/routing.md for deployment, verification and local proxy tunnel commands
 
 ## Remaining phases and limitations
 
-Phase 5 must add real multi-metric auto-scaling, fixed/HPA/custom ownership transitions, cooldown/stabilization/capacity checks and persistent decision records. Phase 6 must add evidence-based incident diagnosis, bounded coordinated remediation and persistent recovery histories, then integrated traffic/scaling/failure verification. Only proceed after each essential gate passes.
+Phase 6 must add evidence-based incident diagnosis, bounded coordinated remediation and persistent recovery histories, then integrated traffic/scaling/failure verification. Only proceed after each essential gate passes.
 
 Missing/stale metrics remain explicit rather than fabricated as zero. Adaptive routing is a documented heuristic with cold/stale latency priors, not a proven optimization. Polling has bounded detection delay. Detailed planning/original requirements remain in PROJECT_SPEC.md and docs/phase4-6-request.md. Private GitHub repository: https://github.com/FarheenShaikh06/CloudOps.

@@ -132,9 +132,9 @@ def deployment(name, image, aliases, args, port, requests, limits, mounts, volum
                     "securityContext": {"allowPrivilegeEscalation": False, "readOnlyRootFilesystem": True, "capabilities": {"drop": ["ALL"]}},
                     "env": [{"name": "GOMEMLIMIT", "value": "192MiB" if port == 9090 else "96MiB"}],
                     "readinessProbe": {"httpGet": {"path": "/-/ready" if port == 9090 else "/readyz", "port": port,
-                        "scheme": "HTTP" if port == 9090 else "HTTPS"}, "initialDelaySeconds": 10, "periodSeconds": 5},
+                        "scheme": "HTTP" if port == 9090 else "HTTPS"}, "initialDelaySeconds": 10, "periodSeconds": 5, "timeoutSeconds": 3},
                     "livenessProbe": {"httpGet": {"path": "/-/healthy" if port == 9090 else "/livez", "port": port,
-                        "scheme": "HTTP" if port == 9090 else "HTTPS"}, "initialDelaySeconds": 30, "periodSeconds": 10}}]}}}}
+                        "scheme": "HTTP" if port == 9090 else "HTTPS"}, "initialDelaySeconds": 30, "periodSeconds": 10, "timeoutSeconds": 5, "failureThreshold": 5}}]}}}}
 
 
 def main():
