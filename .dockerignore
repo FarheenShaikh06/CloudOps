@@ -2,3 +2,6 @@
 !requirements.lock.txt
 !sample_app/
 !sample_app/*.py
+!requirements-runtime.lock.txt
+!cloudops/
+!cloudops/**/*.py

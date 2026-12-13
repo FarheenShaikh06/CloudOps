@@ -91,7 +91,7 @@ class KubernetesAPI:
         return cls(httpx.Client(base_url=f"https://{host}:{port}", verify=trust, trust_env=False, timeout=5), token_file=directory / "token")
 
     def get(self, path):
-        if not path.startswith(("/api/v1/", "/apis/apps/v1/", "/apis/metrics.k8s.io/v1beta1/")) or ".." in path or "?" in path:
+        if not path.startswith(("/api/v1/", "/apis/apps/v1/", "/apis/metrics.k8s.io/v1beta1/", "/apis/discovery.k8s.io/v1/")) or ".." in path or "?" in path:
             raise ValueError("Unsupported read-only API path")
         headers = {"Authorization": "Bearer " + self.token_file.read_text().strip()} if self.token_file else {}
         try:

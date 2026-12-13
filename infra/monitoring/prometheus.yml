@@ -3,47 +3,76 @@ global:
   scrape_timeout: 5s
   evaluation_interval: 15s
 scrape_configs:
-  - job_name: prometheus
-    static_configs:
-      - targets: [localhost:9090]
-  - job_name: cloudops-app
-    scrape_interval: 5s
-    sample_limit: 2000
-    kubernetes_sd_configs:
-      - role: pod
-        namespaces:
-          names: [cloudops]
-        selectors:
-          - role: pod
-            label: app=cloudops-sample
-    relabel_configs:
-      - source_labels: [__meta_kubernetes_pod_phase]
-        regex: Running
-        action: keep
-      - source_labels: [__meta_kubernetes_pod_container_port_name]
-        regex: http
-        action: keep
-      - source_labels: [__meta_kubernetes_namespace]
-        target_label: namespace
-      - source_labels: [__meta_kubernetes_pod_name]
-        target_label: pod
-      - source_labels: [__meta_kubernetes_pod_uid]
-        target_label: pod_uid
-      - source_labels: [__meta_kubernetes_pod_node_name]
-        target_label: node
-  - job_name: kubelet-resource
-    scheme: https
-    metrics_path: /metrics/resource
-    sample_limit: 3000
-    authorization:
-      credentials_file: /var/run/secrets/kubernetes.io/serviceaccount/token
-    tls_config:
-      ca_file: /trust/kubelet-ca.crt
-    kubernetes_sd_configs:
-      - role: node
-    relabel_configs:
-      - source_labels: [__meta_kubernetes_node_name]
-        target_label: __address__
-        replacement: ${1}:10250
-      - source_labels: [__meta_kubernetes_node_name]
-        target_label: node
+- job_name: prometheus
+  static_configs:
+  - targets:
+    - localhost:9090
+- job_name: cloudops-app
+  scrape_interval: 5s
+  sample_limit: 2000
+  kubernetes_sd_configs:
+  - role: pod
+    namespaces:
+      names:
+      - cloudops
+    selectors:
+    - role: pod
+      label: app=cloudops-sample
+  relabel_configs:
+  - source_labels:
+    - __meta_kubernetes_pod_phase
+    regex: Running
+    action: keep
+  - source_labels:
+    - __meta_kubernetes_pod_container_port_name
+    regex: http
+    action: keep
+  - source_labels:
+    - __meta_kubernetes_namespace
+    target_label: namespace
+  - source_labels:
+    - __meta_kubernetes_pod_name
+    target_label: pod
+  - source_labels:
+    - __meta_kubernetes_pod_uid
+    target_label: pod_uid
+  - source_labels:
+    - __meta_kubernetes_pod_node_name
+    target_label: node
+- job_name: kubelet-resource
+  scheme: https
+  metrics_path: /metrics/resource
+  sample_limit: 3000
+  authorization:
+    credentials_file: /var/run/secrets/kubernetes.io/serviceaccount/token
+  tls_config:
+    ca_file: /trust/kubelet-ca.crt
+  kubernetes_sd_configs:
+  - role: node
+  relabel_configs:
+  - source_labels:
+    - __meta_kubernetes_node_name
+    target_label: __address__
+    replacement: ${1}:10250
+  - source_labels:
+    - __meta_kubernetes_node_name
+    target_label: node
+- job_name: cloudops-router
+  scrape_interval: 5s
+  sample_limit: 2000
+  kubernetes_sd_configs:
+  - role: pod
+    namespaces:
+      names:
+      - cloudops-management
+    selectors:
+    - role: pod
+      label: app=cloudops-router
+  relabel_configs:
+  - source_labels:
+    - __meta_kubernetes_pod_container_port_name
+    regex: http
+    action: keep
+  - source_labels:
+    - __meta_kubernetes_pod_name
+    target_label: proxy_pod

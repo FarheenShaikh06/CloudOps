@@ -1,0 +1,143 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: cloudops-management
+  labels:
+    app.kubernetes.io/part-of: cloudops
+    pod-security.kubernetes.io/enforce: restricted
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: cloudops-router
+  namespace: cloudops-management
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: cloudops-router
+  namespace: cloudops
+rules:
+  - apiGroups: [discovery.k8s.io]
+    resources: [endpointslices]
+    verbs: [get, list, watch]
+  - apiGroups: [""]
+    resources: [pods]
+    verbs: [get, list]
+  - apiGroups: [metrics.k8s.io]
+    resources: [pods]
+    verbs: [get, list]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: cloudops-router
+  namespace: cloudops
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: cloudops-router
+subjects:
+  - kind: ServiceAccount
+    name: cloudops-router
+    namespace: cloudops-management
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: cloudops-prometheus-discovery
+  namespace: cloudops-management
+rules:
+  - apiGroups: [""]
+    resources: [pods]
+    verbs: [get, list, watch]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: cloudops-prometheus-discovery
+  namespace: cloudops-management
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: cloudops-prometheus-discovery
+subjects:
+  - kind: ServiceAccount
+    name: cloudops-prometheus
+    namespace: cloudops-monitoring
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cloudops-router
+  namespace: cloudops-management
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: cloudops-router
+  template:
+    metadata:
+      labels:
+        app: cloudops-router
+    spec:
+      serviceAccountName: cloudops-router
+      nodeSelector:
+        cloudops.io/role: workload
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: router
+          image: cloudops-runtime:0.4.2
+          imagePullPolicy: Never
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            - name: CLOUDOPS_ADMIN_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: cloudops-admin
+                  key: token
+          resources:
+            requests:
+              cpu: 50m
+              memory: 48Mi
+            limits:
+              cpu: 400m
+              memory: 128Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          startupProbe:
+            httpGet:
+              path: /health/ready
+              port: http
+            periodSeconds: 2
+            failureThreshold: 40
+          readinessProbe:
+            httpGet:
+              path: /health/ready
+              port: http
+            periodSeconds: 2
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cloudops-router
+  namespace: cloudops-management
+spec:
+  selector:
+    app: cloudops-router
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http

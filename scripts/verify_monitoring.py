@@ -45,7 +45,7 @@ def values(result):
     return {item["labels"].get("pod", item["labels"].get("node")): item["value"] for item in result["samples"]}
 
 
-def main():
+def main(output_path=None):
     manage.require_owner()
     report = {"observedAt": datetime.now(timezone.utc).isoformat(), "checks": [], "passed": False,
               "scope": "Functional integration, not a performance benchmark; no cluster/app replacement"}
@@ -89,7 +89,8 @@ def main():
                     report.update(targets=targets, infrastructure=infrastructure, resources=resources)
                     raise RuntimeError("Metrics targets/API did not become fully healthy")
                 time.sleep(3)
-            check("all six Prometheus targets healthy", len(targets) == 6 and all(t["health"] == "up" for t in targets),
+            base_targets = [t for t in targets if t["labels"].get("job") in {"cloudops-app", "kubelet-resource", "prometheus"}]
+            check("all required Prometheus targets healthy", len(base_targets) == 6 and all(t["health"] == "up" for t in targets),
                   [{"job": t["labels"]["job"], "pod": t["labels"].get("pod"), "node": t["labels"].get("node"), "health": t["health"]} for t in targets])
             check("Metrics Server supplies all node and pod resource values", len(infrastructure["nodes"]) == 3 and len(infrastructure["pods"]) == 2 and infrastructure["complete"])
             check("Prometheus node and per-pod CPU/memory available", all(r["available"] for r in resources.values()))
@@ -160,7 +161,7 @@ def main():
         report["error"] = str(error)
         raise
     finally:
-        (ROOT / "evidence/phase3-verification.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
+        (output_path or ROOT / "evidence/phase3-verification.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
         print(json.dumps({"passed": report["passed"], "checks": report["checks"], "error": report.get("error")}, indent=2), flush=True)
 
 
