@@ -5,6 +5,8 @@ import os
 from pathlib import Path
 import secrets
 import time
+import json
+import tempfile
 from typing import Any, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
@@ -17,6 +19,7 @@ from .testing import Testing, WindowConfig, FaultConfig
 from .workloads import Workloads, TrafficConfig
 from cloudops.integrations import Integrations
 from cloudops.manager.advanced import AdvancedPolicy
+from cloudops.benchmark_results import BenchmarkResults,BenchmarkResultError,MAX_REPORT_BYTES,MAX_ARTIFACT_BYTES
 from pydantic import Field
 
 
@@ -61,6 +64,8 @@ class Backend:
         self.cached, self.cached_at, self.cache_lock = None, 0, asyncio.Lock()
         self.router_instance = None
         self.integrations = Integrations(engine)
+        self.benchmarks = BenchmarkResults(engine.store,engine.store.path.parent/'benchmarks')
+        self.integrations.benchmark_source=self.benchmarks
 
     def gather(self):
         infrastructure = self.e.monitor.snapshot()
@@ -229,9 +234,10 @@ async def history(request: Request, metric: Literal["rps", "latency", "p95", "cp
     if metric == "replicas":
         since = (datetime.now(timezone.utc)-timedelta(minutes=minutes)).isoformat()
         samples = e.store.samples(since)
+        valid=any(isinstance(s.get('replicas'),(int,float)) and __import__('math').isfinite(s['replicas']) for s in samples)
         data = {"source": "persisted actual Kubernetes observations", "series": [{"labels": {"metric": "ready_replicas"}, "values": [
-            [datetime.fromisoformat(s["at"]).timestamp(), s["replicas"]] for s in samples]}], "reason": None if samples else "no_recorded_observations"}
-        return envelope(data, available=bool(samples), reason=data["reason"])
+            [datetime.fromisoformat(s["at"]).timestamp(), s["replicas"]] for s in samples]}], "reason": None if valid else "no_recorded_observations"}
+        return envelope(data, available=valid, reason=data["reason"])
     expression = EXPRESSIONS[metric]
     if metric not in {"cpu", "memory"}:
         expression = f'({expression}) and on() (min({ROUTER_HEALTH}) == 1)'
@@ -332,9 +338,69 @@ async def stop_traffic(request: Request):
 
 
 @api.get("/benchmarks", response_model=Envelope, tags=["Evaluation"])
-async def benchmarks():
-    return envelope({"items": [], "state": "not_run", "schema_version": 1, "reason": "Comprehensive Phase 10 experiments have not been run",
-        "required_fields": ["id", "scenario", "scaling_mode", "routing_strategy", "recovery_mode", "started_at", "duration_seconds", "conditions", "metrics", "raw_artifacts"]})
+async def benchmarks(request:Request):
+    return envelope(await asyncio.to_thread(request.app.state.backend.benchmarks.list))
+
+
+@api.get('/benchmarks/{identifier}',response_model=Envelope,tags=['Evaluation'])
+async def benchmark_result(identifier:str,request:Request):
+    result=await asyncio.to_thread(request.app.state.backend.benchmarks.get,identifier)
+    if result is None:raise HTTPException(404,'Benchmark run not found')
+    return envelope(result)
+
+
+@api.post('/benchmarks',response_model=Envelope,tags=['Evaluation'])
+async def import_benchmark(request:Request):
+    data=bytearray()
+    async with asyncio.timeout(30):
+        async for chunk in request.stream():
+            data.extend(chunk)
+            if len(data)>MAX_REPORT_BYTES:raise HTTPException(413,'Benchmark metadata exceeds 512KiB')
+    try:report=json.loads(data)
+    except (ValueError,UnicodeError):raise HTTPException(400,'Invalid benchmark JSON') from None
+    engine=request.app.state.engine;backend=request.app.state.backend
+    async with engine.lock:
+        if not engine.owns():raise HTTPException(409,'Controller lease unavailable')
+        try:
+            saved=await asyncio.to_thread(backend.benchmarks.save,report)
+            engine.store.event('benchmark_imported',{'id':saved['id'],'scenario':saved['scenario'],'status':saved['status']})
+        except BenchmarkResultError as error:raise HTTPException(422,str(error)) from None
+    return envelope({'saved':True,'id':saved['id'],'artifacts':len(saved['artifact_manifest'])})
+
+
+@api.put('/benchmarks/{identifier}/artifacts/{name}',response_model=Envelope,tags=['Evaluation'])
+async def upload_benchmark_artifact(identifier:str,name:str,request:Request):
+    backend=request.app.state.backend;engine=request.app.state.engine
+    try:backend.benchmarks.artifact_path(identifier,name)
+    except BenchmarkResultError as error:raise HTTPException(422,str(error)) from None
+    size=0
+    with tempfile.SpooledTemporaryFile(max_size=512*1024,dir=backend.benchmarks.root) as source:
+        async with asyncio.timeout(30):
+            async for chunk in request.stream():
+                size+=len(chunk)
+                if size>MAX_ARTIFACT_BYTES:raise HTTPException(413,'Artifact exceeds 8MiB')
+                source.write(chunk)
+        source.seek(0)
+        async with engine.lock:
+            if not engine.owns():raise HTTPException(409,'Controller lease unavailable')
+            try:metadata=await asyncio.to_thread(backend.benchmarks.write_artifact,identifier,name,source)
+            except BenchmarkResultError as error:raise HTTPException(422,str(error)) from None
+    return envelope(metadata)
+
+
+@api.get('/benchmarks/{identifier}/artifacts/{name}',tags=['Evaluation'])
+async def download_benchmark_artifact(identifier:str,name:str,request:Request):
+    source=request.app.state.backend.benchmarks
+    report=await asyncio.to_thread(source.get,identifier)
+    if not report or not any(a['name']==name for a in report['artifact_manifest']):raise HTTPException(404,'Recorded artifact not found')
+    try:
+        data=await asyncio.to_thread(source.read_artifact,identifier,name)
+        metadata=source.artifact_metadata(identifier,name)
+    except BenchmarkResultError as error:raise HTTPException(409,str(error)) from None
+    png=name.lower().endswith('.png')
+    return Response(data,media_type='image/png' if png else 'application/octet-stream',headers={
+        'Content-Disposition':('inline' if png else 'attachment')+'; filename="'+name+'"',
+        'X-Artifact-SHA256':metadata['sha256'],'Content-Security-Policy':"sandbox; default-src 'none'"})
 
 
 @api.get("/integrations", response_model=Envelope, tags=["Integrations"])
@@ -372,12 +438,18 @@ async def integration_backup(body: ConfirmOperation, request: Request):
     integration = request.app.state.backend.integrations
     if not integration.enabled:
         raise HTTPException(409,"Optional local cloud is disabled")
-    return envelope(await asyncio.to_thread(integration.backup))
+    engine=request.app.state.engine
+    async with engine.lock:
+        if not engine.owns() or engine.store.get('transitioning',False):raise HTTPException(409,'Stable controller ownership is required for configuration backup')
+        return envelope(await asyncio.to_thread(integration.backup))
 
 
 @api.post("/integrations/retry", response_model=Envelope, tags=["Integrations"])
 async def integration_retry(body: ConfirmOperation, request: Request):
-    return envelope({"requeued":request.app.state.backend.integrations.journal.retry_failed()})
+    engine=request.app.state.engine
+    async with engine.lock:
+        if not engine.owns():raise HTTPException(409,'Controller lease unavailable')
+        return envelope({"requeued":request.app.state.backend.integrations.journal.retry_failed()})
 
 
 @api.get("/integrations/archive", response_model=Envelope, tags=["Integrations"])

@@ -1,0 +1,23 @@
+{
+  "observed_at": "2026-12-14T12:56:41.201181+00:00",
+  "host_total_mib": 7863.4,
+  "host_available_mib": 562.9,
+  "disk_free_gib": 16.03,
+  "packages": {
+    "locust": null,
+    "matplotlib": null,
+    "numpy": null,
+    "gevent": null
+  },
+  "pypi_stable_versions": {
+    "locust": "2.48.0",
+    "matplotlib": "3.11.2"
+  },
+  "docker_vm_meminfo": [
+    "MemTotal:        3841240 kB",
+    "MemFree:          185832 kB",
+    "MemAvailable:    1760304 kB",
+    "Buffers:          327428 kB"
+  ],
+  "sleep_guard": "ACTIVE 2026-12-14T12:54:43.412248+00:00"
+}

@@ -48,7 +48,8 @@ def discovered_backends(slices, pods):
             ip = pod["status"].get("podIP")
             if ip not in endpoint.get("addresses", []):
                 continue
-            address = ipaddress.ip_address(ip)
+            try:address = ipaddress.ip_address(ip)
+            except ValueError:continue
             if not address.is_private or address.is_loopback or address.is_link_local:
                 continue
             limits = [c.get("resources", {}).get("limits", {}) for c in pod["spec"]["containers"]]
@@ -94,7 +95,8 @@ class Router:
             ready = False
             try:
                 reply = await self.client.get(f"http://{backend.ip}:8000/health/ready", timeout=.7)
-                ready = reply.status_code == 200 and reply.json().get("status") == "ready"
+                body=reply.json()
+                ready = reply.status_code == 200 and isinstance(body,dict) and body.get("status") == "ready"
             except (httpx.HTTPError, ValueError):
                 pass
             async with self.lock:
@@ -118,7 +120,8 @@ class Router:
                     age = time.time() - datetime.fromisoformat(value["timestamp"].replace("Z", "+00:00")).timestamp()
                     backend.cpu_at = time.monotonic() - age
                 backend.observed_active, backend.rps = active.get(backend.name), rps.get(backend.name)
-                backend.metric_at = time.monotonic()
+                complete=app['active_requests']['available'] and app['requests_per_second']['available'] and backend.name in active and backend.name in rps and value.get('available')
+                backend.metric_at = time.monotonic() if complete else 0
 
     async def loop(self, operation, seconds):
         while True:
@@ -236,6 +239,11 @@ async def health(request: Request):
     return JSONResponse({"ready": ready}, status_code=200 if ready else 503)
 
 
+@app.get('/health/live')
+async def live():
+    return {'alive':True}
+
+
 @app.get("/metrics")
 async def metrics():
     return Response(generate_latest(), headers={"Content-Type": CONTENT_TYPE_LATEST})
@@ -261,6 +269,23 @@ async def quiesce(body: Quiesce, request: Request, x_cloudops_token: str = Heade
     async with request.app.state.router.lock:
         request.app.state.router.quiesce_until = time.monotonic() + body.seconds
     return {"seconds": body.seconds}
+
+
+@app.post('/admin/reset-observations')
+async def reset_observations(request:Request,x_cloudops_token:str=Header(default='')):
+    authorized(x_cloudops_token)
+    router=request.app.state.router
+    async with router.lock:
+        if any(b.active for b in router.backends.values()) or CLIENT_ACTIVE._value.get()>0:
+            raise HTTPException(409,'Drain active requests before resetting routing observations')
+        router.scheduler.cursor=0;router.history.clear()
+        for backend in router.backends.values():
+            backend.ewma_latency=None;backend.latency_at=0;backend.completed=0;backend.failures=0
+            backend.observed_active=None;backend.rps=None;backend.cpu_cores=None;backend.cpu_at=0;backend.metric_at=0;backend.circuit_until=0
+            try:EWMA.remove(backend.name)
+            except KeyError:pass
+        return {'reset_at':datetime.now().astimezone().isoformat(),'pods':[b.uid for b in router.backends.values()],
+                'counter_policy':'Prometheus request counters and histograms retained; run timestamps define deltas'}
 
 
 @app.get("/{path:path}")

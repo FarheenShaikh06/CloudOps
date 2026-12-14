@@ -53,13 +53,22 @@ class Testing:
                 raise RuntimeError("Arm the failure window in fixed mode before switching scaling modes")
             dep = await asyncio.to_thread(self.e.api.get, DEP)
             original = dep["spec"]["template"]["spec"]["containers"][0].get("env", [])
+            if any('value' in v and any(word in v.get('name','').lower() for word in ('token','password','secret','credential','access_key')) for v in original):
+                raise RuntimeError('Use Kubernetes Secret references for literal credentials before arming fault controls')
             data = {"state": "arming", "original_env": original, "expires_at": time.time()+config.duration_seconds, "requested_at": utcnow()}
             self.e.store.set("testing_window", data)
             env = [v for v in original if v["name"] not in {"CLOUDOPS_TESTING_ENABLED", "CLOUDOPS_TEST_TOKEN"}]
             env += [{"name": "CLOUDOPS_TESTING_ENABLED", "value": "true"}, {"name": "CLOUDOPS_TEST_TOKEN", "valueFrom": {
                 "secretKeyRef": {"name": "cloudops-demo-controls", "key": "token"}}}]
-            await asyncio.to_thread(self.e.control.testing_environment, env)
-            await self.stable()
+            try:
+                await asyncio.to_thread(self.e.control.testing_environment, env)
+                await self.stable()
+            except Exception:
+                data.update(state='restoring',expires_at=time.time(),arming_failed_at=utcnow())
+                self.e.store.set('testing_window',data)
+                try:await self.restore(data)
+                except Exception:pass
+                raise RuntimeError('Fault-window arming failed; original environment restoration is immediate or remains scheduled') from None
             # The configured window starts after the opt-in rollout, not before it.
             data.update(state="armed", expires_at=time.time()+config.duration_seconds)
             self.e.store.set("testing_window", data)

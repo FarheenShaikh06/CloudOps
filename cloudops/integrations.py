@@ -35,6 +35,7 @@ class Integrations:
         self.pod_log_error=None
         self.cached=None
         self.cached_at=0
+        self.benchmark_source=None
 
     @property
     def enabled(self):
@@ -68,15 +69,19 @@ class Integrations:
         # Construct an allowlist, never export Secret data, env values/references,
         # service-account credentials, volumes or arbitrary Kubernetes manifests.
         container=next(c for c in dep["spec"]["template"]["spec"]["containers"] if c["name"]=="sample")
-        record={"schema_version":1,"kind":"cloudops_configuration","scaling_policy":self.e.policy.model_dump(),
-            "routing_strategy":self.e.store.get("routing_strategy"),"healing_enabled":self.e.store.get("healing_enabled",True),
-            "advanced_policy":self.e.store.get("advanced_policy",{}),
-            "sample":{"deployment_uid":dep["metadata"]["uid"],"replicas":dep["spec"]["replicas"],"image":container["image"],
-                "resources":container.get("resources",{}),"readinessProbe":container.get("readinessProbe"),"livenessProbe":container.get("livenessProbe")}}
-        digest=hashlib.sha256(encoded(record)).hexdigest()
-        self.journal.enqueue("config:"+digest,"backups",{"observed_at":utcnow(),**record})
-        self.last_backup=time.monotonic()
-        return {"event_id":"config:"+digest,"sha256":digest}
+        with self.e.store.lock:
+            if not self.e.owns() or self.e.store.get('transitioning',False):
+                self.last_backup=time.monotonic()-58
+                return {'deferred':True,'reason':'stable_management_ownership_required'}
+            record={"schema_version":1,"kind":"cloudops_configuration","scaling_policy":self.e.policy.model_dump(),
+                "routing_strategy":self.e.store.get("routing_strategy"),"healing_enabled":self.e.store.get("healing_enabled",True),
+                "advanced_policy":self.e.store.get("advanced_policy",{}),
+                "sample":{"deployment_uid":dep["metadata"]["uid"],"replicas":dep["spec"]["replicas"],"image":container["image"],
+                    "resources":container.get("resources",{}),"readinessProbe":container.get("readinessProbe"),"livenessProbe":container.get("livenessProbe")}}
+            digest=hashlib.sha256(encoded(record)).hexdigest()
+            self.journal.enqueue("config:"+digest,"backups",{"observed_at":utcnow(),**record})
+            self.last_backup=time.monotonic()
+            return {"event_id":"config:"+digest,"sha256":digest}
 
     @staticmethod
     def key(row):
@@ -86,6 +91,21 @@ class Integrations:
         payload={"schema_version":1,"event_id":row["event_id"],"kind":row["kind"],"record":row["record"]}
         body=encoded(payload)
         stages=row["stages"].copy()
+        if row['kind']=='benchmarks':
+            from cloudops.benchmark_results import BenchmarkResults
+            if self.benchmark_source is None:self.benchmark_source=BenchmarkResults(self.e.store,self.e.store.path.parent/'benchmarks')
+            source=self.benchmark_source
+            uploaded=stages.setdefault('artifacts',{})
+            for artifact in row['record'].get('artifact_manifest',[]):
+                name=artifact['name']
+                if name in uploaded:continue
+                content=source.read_artifact(row['record']['id'],name)
+                digest=hashlib.sha256(content).hexdigest()
+                if digest!=artifact['sha256'] or len(content)!=artifact['size']:raise ValueError('Archived benchmark bytes differ from recorded manifest')
+                key='benchmarks/'+row['record']['id']+'/'+name
+                self.cloud.client('s3').put_object(Bucket=BUCKET,Key=key,Body=content,ContentType='image/png' if name.endswith('.png') else 'application/octet-stream')
+                uploaded[name]={'key':key,'sha256':digest}
+                self.journal.checkpoint(row['event_id'],stages)
         if not stages.get("s3"):
             reply=self.cloud.client("s3").put_object(Bucket=BUCKET,Key=self.key(row),Body=body,ContentType="application/json")
             stages["s3"]={"etag":reply.get("ETag"),"key":self.key(row),"sha256":hashlib.sha256(body).hexdigest()}
@@ -123,6 +143,7 @@ class Integrations:
 
     def tick(self):
         if not self.initialized:self.setup()
+        self.journal.backfill()
         if time.monotonic()-self.last_backup>60:self.backup()
         for row in self.journal.pending(20):
             try:self.dispatch(row)
@@ -197,7 +218,7 @@ class Integrations:
             dead=sqs.get_queue_attributes(QueueUrl=self.dlq,AttributeNames=["ApproximateNumberOfMessages"])["Attributes"]
             topic=sns.get_topic_attributes(TopicArn=self.topic)["Attributes"]
             return {**base,"connected":True,"state":"connected","observed_at":utcnow(),"services":{
-                "s3":{"bucket":BUCKET,"objects":[{"key":o["Key"],"size":o["Size"],"modified_at":o["LastModified"].isoformat()} for o in objects],"truncated":listed.get("IsTruncated",False),"next_token":listed.get("NextContinuationToken")},
+                "s3":{"bucket":BUCKET,"objects":[{"key":o["Key"],"size":o["Size"],"modified_at":o["LastModified"].isoformat(),'download_path':self.artifact_download_path(o['Key'])} for o in objects],"truncated":listed.get("IsTruncated",False),"next_token":listed.get("NextContinuationToken")},
                 "logs":{"group":GROUP,"stream":STREAM,"events":events},"sns":{"topic":self.topic,"attributes":topic},
                 "sqs":{"queue":self.queue,"attributes":queue,"dead_letter":dead}}}
         except Exception as error:
@@ -211,6 +232,15 @@ class Integrations:
         if reply["ContentLength"]>131072:raise ValueError("Archive exceeds inspection bound")
         body=reply["Body"].read()
         return {"key":key,"sha256":hashlib.sha256(body).hexdigest(),"content":json.loads(body)}
+
+    def artifact_download_path(self,key):
+        from urllib.parse import quote
+        pieces=key.split('/')
+        if len(pieces)!=3 or pieces[0]!='benchmarks' or self.benchmark_source is None:return None
+        record=self.benchmark_source.get(pieces[1])
+        if record and any(a['name']==pieces[2] for a in record['artifact_manifest']):
+            return '/api/v1/benchmarks/'+quote(pieces[1],safe='')+'/artifacts/'+quote(pieces[2],safe='')
+        return None
 
     def close(self):
         if self.cloud:self.cloud.close()

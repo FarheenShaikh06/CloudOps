@@ -10,7 +10,7 @@ from scripts import verify_router, verify_scaling, verify_monitoring_security
 
 
 def main(phase="6"):
-    if str(phase) not in {"6", "7", "8", "9"}:
+    if str(phase) not in {"6", "7", "8", "9", "10", "11"}:
         raise ValueError("Unsupported regression phase")
     with tunnel("service/cloudops-manager", port=18082, remote=8081) as manager, \
          tunnel("service/prometheus", namespace="cloudops-monitoring", port=18091, remote=9090, ready_path="/-/ready") as prometheus:

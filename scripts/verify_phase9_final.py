@@ -14,7 +14,8 @@ from scripts.runtime_support import admin_token, tunnel
 from cloudops.local_cloud import LocalCloud, HOST_ENDPOINT
 
 
-def main():
+def main(phase='9'):
+    if str(phase) not in {'9','10','11'}:raise ValueError('Unsupported final verification phase')
     manage.require_owner()
     report = {'observed_at': datetime.now(timezone.utc).isoformat(), 'passed': False, 'checks': []}
     report['runtime_image']=json.loads(manage.kube('get','deployment','cloudops-manager','-n','cloudops-management','-o','json',quiet=True))['spec']['template']['spec']['containers'][0]['image']
@@ -67,7 +68,7 @@ def main():
                 check('Loopback access '+str(port),reply.status_code==200)
         report['passed']=True
     finally:
-        (ROOT/'evidence/phase9-final-state.json').write_text(json.dumps(report,indent=2,default=str)+'\n',encoding='utf-8')
+        (ROOT/f'evidence/phase{phase}-final-state.json').write_text(json.dumps(report,indent=2,default=str)+'\n',encoding='utf-8')
 
 
-if __name__=='__main__': main()
+if __name__=='__main__': main(sys.argv[1] if len(sys.argv)>1 else '9')

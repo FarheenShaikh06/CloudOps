@@ -1,0 +1,1468 @@
+{
+  "observedAt": "2026-12-14T13:53:04.382771+00:00",
+  "checks": [
+    {
+      "name": "per-pod identity cloudops-sample-548f5c777-j5627",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "bounded application work cloudops-sample-548f5c777-j5627",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "real rejected request cloudops-sample-548f5c777-j5627",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "failure simulation stays disabled cloudops-sample-548f5c777-j5627",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "per-pod identity cloudops-sample-548f5c777-vzv5x",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "bounded application work cloudops-sample-548f5c777-vzv5x",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "real rejected request cloudops-sample-548f5c777-vzv5x",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "failure simulation stays disabled cloudops-sample-548f5c777-vzv5x",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "all required Prometheus targets healthy",
+      "passed": true,
+      "detail": [
+        {
+          "job": "cloudops-app",
+          "pod": "cloudops-sample-548f5c777-j5627",
+          "node": "cloudops-worker2",
+          "health": "up"
+        },
+        {
+          "job": "cloudops-app",
+          "pod": "cloudops-sample-548f5c777-vzv5x",
+          "node": "cloudops-worker",
+          "health": "up"
+        },
+        {
+          "job": "cloudops-router",
+          "pod": null,
+          "node": null,
+          "health": "up"
+        },
+        {
+          "job": "kubelet-resource",
+          "pod": null,
+          "node": "cloudops-control-plane",
+          "health": "up"
+        },
+        {
+          "job": "kubelet-resource",
+          "pod": null,
+          "node": "cloudops-worker",
+          "health": "up"
+        },
+        {
+          "job": "kubelet-resource",
+          "pod": null,
+          "node": "cloudops-worker2",
+          "health": "up"
+        },
+        {
+          "job": "prometheus",
+          "pod": null,
+          "node": null,
+          "health": "up"
+        }
+      ]
+    },
+    {
+      "name": "Metrics Server supplies all node and pod resource values",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Prometheus node and per-pod CPU/memory available",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "three Ready nodes without resource pressure",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "deployment still desired/current/ready two",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "individual pods discoverable in Prometheus",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "controlled traffic completed cloudops-sample-548f5c777-j5627",
+      "passed": true,
+      "detail": {
+        "success": 112,
+        "rejected_422": 12,
+        "transport_error": 0
+      }
+    },
+    {
+      "name": "request counter rose cloudops-sample-548f5c777-j5627",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "success/failure counters respond cloudops-sample-548f5c777-j5627",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "nonzero measured request rate cloudops-sample-548f5c777-j5627",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "derived incoming request rate responds cloudops-sample-548f5c777-j5627",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "arrival observations include in-flight requests cloudops-sample-548f5c777-j5627",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "real mean and p95 latency cloudops-sample-548f5c777-j5627",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "active requests observed cloudops-sample-548f5c777-j5627",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "controlled traffic completed cloudops-sample-548f5c777-vzv5x",
+      "passed": true,
+      "detail": {
+        "success": 57,
+        "rejected_422": 6,
+        "transport_error": 0
+      }
+    },
+    {
+      "name": "request counter rose cloudops-sample-548f5c777-vzv5x",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "success/failure counters respond cloudops-sample-548f5c777-vzv5x",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "nonzero measured request rate cloudops-sample-548f5c777-vzv5x",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "derived incoming request rate responds cloudops-sample-548f5c777-vzv5x",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "arrival observations include in-flight requests cloudops-sample-548f5c777-vzv5x",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "real mean and p95 latency cloudops-sample-548f5c777-vzv5x",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "active requests observed cloudops-sample-548f5c777-vzv5x",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "per-pod request distribution retrieved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "missing Prometheus series is unavailable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "old Prometheus samples are unavailable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "original node identities preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "original sample pod identities preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "sample pods did not restart during verification",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "worker placement unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "sample deployment generation unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Phase 2 Service DNS/access preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "aggregated Metrics API verifies its serving CA",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "passed": true,
+  "scope": "Functional integration, not a performance benchmark; no cluster/app replacement",
+  "duringTraffic": {
+    "requests_total": {
+      "available": true,
+      "samples": [
+        {
+          "labels": {
+            "namespace": "cloudops",
+            "node": "cloudops-worker2",
+            "pod": "cloudops-sample-548f5c777-j5627"
+          },
+          "value": 4963.0,
+          "timestamp": 1797256405.582
+        },
+        {
+          "labels": {
+            "namespace": "cloudops",
+            "node": "cloudops-worker",
+            "pod": "cloudops-sample-548f5c777-vzv5x"
+          },
+          "value": 4784.0,
+          "timestamp": 1797256405.582
+        }
+      ],
+      "reason": null,
+      "warnings": []
+    },
+    "requests_per_second": {
+      "available": true,
+      "samples": [
+        {
+          "labels": {
+            "namespace": "cloudops",
+            "node": "cloudops-worker2",
+            "pod": "cloudops-sample-548f5c777-j5627"
+          },
+          "value": 0.869187309865276,
+          "timestamp": 1797256405.589
+        },
+        {
+          "labels": {
+            "namespace": "cloudops",
+            "node": "cloudops-worker",
+            "pod": "cloudops-sample-548f5c777-vzv5x"
+          },
+          "value": 0.39981722641078365,
+          "timestamp": 1797256405.589
+        }
+      ],
+      "reason": null,
+      "warnings": []
+    },
+    "incoming_requests_total_observed": {
+      "available": true,
+      "samples": [
+        {
+          "labels": {
+            "namespace": "cloudops",
+            "node": "cloudops-worker2",
+            "pod": "cloudops-sample-548f5c777-j5627"
+          },
+          "value": 4965.0,
+          "timestamp": 1797256405.595
+        },
+        {
+          "labels": {
+            "namespace": "cloudops",
+            "node": "cloudops-worker",
+            "pod": "cloudops-sample-548f5c777-vzv5x"
+          },
+          "value": 4785.0,
+          "timestamp": 1797256405.595
+        }
+      ],
+      "reason": null,
+      "warnings": []
+    },
+    "incoming_requests_per_second": {
+      "available": true,
+      "samples": [
+        {
+          "labels": {
+            "namespace": "cloudops",
+            "node": "cloudops-worker2",
+            "pod": "cloudops-sample-548f5c777-j5627"
+          },
+          "value": 0.9454545454545454,
+          "timestamp": 1797256405.599
+        },
+        {
+          "labels": {
+            "namespace": "cloudops",
+            "node": "cloudops-worker",
+            "pod": "cloudops-sample-548f5c777-vzv5x"
+          },
+          "value": 0.39999999999999997,
+          "timestamp": 1797256405.599
+        }
+      ],
+      "reason": null,
+      "warnings": []
+    },
+    "successful_requests_total": {
+      "available": true,
+      "samples": [
+        {
+          "labels": {
+            "namespace": "cloudops",
+            "node": "cloudops-worker2",
+            "pod": "cloudops-sample-548f5c777-j5627"
+          },
+          "value": 4929.0,
+          "timestamp": 1797256405.603
+        },
+        {
+          "labels": {
+            "namespace": "cloudops",
+            "node": "cloudops-worker",
+            "pod": "cloudops-sample-548f5c777-vzv5x"
+          },
+          "value": 4765.0,
+          "timestamp": 1797256405.603
+        }
+      ],
+      "reason": null,
+      "warnings": []
+    },
+    "failed_requests_total": {
+      "available": true,
+      "samples": [
+        {
+          "labels": {
+            "namespace": "cloudops",
+            "node": "cloudops-worker2",
+            "pod": "cloudops-sample-548f5c777-j5627"
+          },
+          "value": 34.0,
+          "timestamp": 1797256405.608
+        },
+        {
+          "labels": {
+            "namespace": "cloudops",
+            "node": "cloudops-worker",
+            "pod": "cloudops-sample-548f5c777-vzv5x"
+          },
+          "value": 19.0,
+          "timestamp": 1797256405.608
+        }
+      ],
+      "reason": null,
+      "warnings": []
+    },
+    "average_latency_seconds": {
+      "available": true,
+      "samples": [
+        {
+          "labels": {
+            "namespace": "cloudops",
+            "node": "cloudops-worker2",
+            "pod": "cloudops-sample-548f5c777-j5627"
+          },
+          "value": 0.35197993034009417,
+          "timestamp": 1797256405.618
+        },
+        {
+          "labels": {
+            "namespace": "cloudops",
+            "node": "cloudops-worker",
+            "pod": "cloudops-sample-548f5c777-vzv5x"
+          },
+          "value": 0.3164627109995524,
+          "timestamp": 1797256405.618
+        }
+      ],
+      "reason": null,
+      "warnings": []
+    },
+    "p95_latency_seconds": {
+      "available": true,
+      "samples": [
+        {
+          "labels": {
+            "namespace": "cloudops",
+            "node": "cloudops-worker2",
+            "pod": "cloudops-sample-548f5c777-j5627"
+          },
+          "value": 0.4851190476190476,
+          "timestamp": 1797256405.627
+        },
+        {
+          "labels": {
+            "namespace": "cloudops",
+            "node": "cloudops-worker",
+            "pod": "cloudops-sample-548f5c777-vzv5x"
+          },
+          "value": 0.48359375000000004,
+          "timestamp": 1797256405.627
+        }
+      ],
+      "reason": null,
+      "warnings": []
+    },
+    "active_requests": {
+      "available": true,
+      "samples": [
+        {
+          "labels": {
+            "namespace": "cloudops",
+            "node": "cloudops-worker2",
+            "pod": "cloudops-sample-548f5c777-j5627"
+          },
+          "value": 2.0,
+          "timestamp": 1797256405.634
+        },
+        {
+          "labels": {
+            "namespace": "cloudops",
+            "node": "cloudops-worker",
+            "pod": "cloudops-sample-548f5c777-vzv5x"
+          },
+          "value": 1.0,
+          "timestamp": 1797256405.634
+        }
+      ],
+      "reason": null,
+      "warnings": []
+    },
+    "active_requests_peak_1m": {
+      "available": true,
+      "samples": [
+        {
+          "labels": {
+            "namespace": "cloudops",
+            "node": "cloudops-worker2",
+            "pod": "cloudops-sample-548f5c777-j5627"
+          },
+          "value": 2.0,
+          "timestamp": 1797256405.638
+        },
+        {
+          "labels": {
+            "namespace": "cloudops",
+            "node": "cloudops-worker",
+            "pod": "cloudops-sample-548f5c777-vzv5x"
+          },
+          "value": 1.0,
+          "timestamp": 1797256405.638
+        }
+      ],
+      "reason": null,
+      "warnings": []
+    },
+    "source_health": {
+      "available": true,
+      "samples": [
+        {
+          "labels": {
+            "__name__": "up",
+            "instance": "10.244.2.31:8000",
+            "job": "cloudops-app",
+            "namespace": "cloudops",
+            "node": "cloudops-worker2",
+            "pod": "cloudops-sample-548f5c777-j5627",
+            "pod_uid": "334dfb11-9c21-4129-bf61-ef18bb0e936a"
+          },
+          "value": 1.0,
+          "timestamp": 1797256405.643
+        },
+        {
+          "labels": {
+            "__name__": "up",
+            "instance": "10.244.1.46:8000",
+            "job": "cloudops-app",
+            "namespace": "cloudops",
+            "node": "cloudops-worker",
+            "pod": "cloudops-sample-548f5c777-vzv5x",
+            "pod_uid": "575d7d56-e528-4d69-ab97-3a63d28c35bc"
+          },
+          "value": 1.0,
+          "timestamp": 1797256405.643
+        }
+      ],
+      "reason": null,
+      "warnings": []
+    }
+  },
+  "beforeTraffic": {
+    "requests_total": {
+      "available": true,
+      "samples": [
+        {
+          "labels": {
+            "namespace": "cloudops",
+            "node": "cloudops-worker2",
+            "pod": "cloudops-sample-548f5c777-j5627"
+          },
+          "value": 4917.0,
+          "timestamp": 1797256394.535
+        },
+        {
+          "labels": {
+            "namespace": "cloudops",
+            "node": "cloudops-worker",
+            "pod": "cloudops-sample-548f5c777-vzv5x"
+          },
+          "value": 4767.0,
+          "timestamp": 1797256394.535
+        }
+      ],
+      "reason": null,
+      "warnings": []
+    },
+    "requests_per_second": {
+      "available": true,
+      "samples": [
+        {
+          "labels": {
+            "namespace": "cloudops",
+            "node": "cloudops-worker2",
+            "pod": "cloudops-sample-548f5c777-j5627"
+          },
+          "value": 0.06953498478922208,
+          "timestamp": 1797256394.542
+        },
+        {
+          "labels": {
+            "namespace": "cloudops",
+            "node": "cloudops-worker",
+            "pod": "cloudops-sample-548f5c777-vzv5x"
+          },
+          "value": 0.07615421227986673,
+          "timestamp": 1797256394.542
+        }
+      ],
+      "reason": null,
+      "warnings": []
+    },
+    "incoming_requests_total_observed": {
+      "available": true,
+      "samples": [
+        {
+          "labels": {
+            "namespace": "cloudops",
+            "node": "cloudops-worker2",
+            "pod": "cloudops-sample-548f5c777-j5627"
+          },
+          "value": 4917.0,
+          "timestamp": 1797256394.546
+        },
+        {
+          "labels": {
+            "namespace": "cloudops",
+            "node": "cloudops-worker",
+            "pod": "cloudops-sample-548f5c777-vzv5x"
+          },
+          "value": 4767.0,
+          "timestamp": 1797256394.546
+        }
+      ],
+      "reason": null,
+      "warnings": []
+    },
+    "incoming_requests_per_second": {
+      "available": true,
+      "samples": [
+        {
+          "labels": {
+            "namespace": "cloudops",
+            "node": "cloudops-worker2",
+            "pod": "cloudops-sample-548f5c777-j5627"
+          },
+          "value": 0.07272727272727272,
+          "timestamp": 1797256394.551
+        },
+        {
+          "labels": {
+            "namespace": "cloudops",
+            "node": "cloudops-worker",
+            "pod": "cloudops-sample-548f5c777-vzv5x"
+          },
+          "value": 0.0,
+          "timestamp": 1797256394.551
+        }
+      ],
+      "reason": null,
+      "warnings": []
+    },
+    "successful_requests_total": {
+      "available": true,
+      "samples": [
+        {
+          "labels": {
+            "namespace": "cloudops",
+            "node": "cloudops-worker2",
+            "pod": "cloudops-sample-548f5c777-j5627"
+          },
+          "value": 4887.0,
+          "timestamp": 1797256394.556
+        },
+        {
+          "labels": {
+            "namespace": "cloudops",
+            "node": "cloudops-worker",
+            "pod": "cloudops-sample-548f5c777-vzv5x"
+          },
+          "value": 4749.0,
+          "timestamp": 1797256394.556
+        }
+      ],
+      "reason": null,
+      "warnings": []
+    },
+    "failed_requests_total": {
+      "available": true,
+      "samples": [
+        {
+          "labels": {
+            "namespace": "cloudops",
+            "node": "cloudops-worker2",
+            "pod": "cloudops-sample-548f5c777-j5627"
+          },
+          "value": 30.0,
+          "timestamp": 1797256394.565
+        },
+        {
+          "labels": {
+            "namespace": "cloudops",
+            "node": "cloudops-worker",
+            "pod": "cloudops-sample-548f5c777-vzv5x"
+          },
+          "value": 18.0,
+          "timestamp": 1797256394.565
+        }
+      ],
+      "reason": null,
+      "warnings": []
+    },
+    "average_latency_seconds": {
+      "available": true,
+      "samples": [
+        {
+          "labels": {
+            "namespace": "cloudops",
+            "node": "cloudops-worker2",
+            "pod": "cloudops-sample-548f5c777-j5627"
+          },
+          "value": 0.01205340900014562,
+          "timestamp": 1797256394.572
+        },
+        {
+          "labels": {
+            "namespace": "cloudops",
+            "node": "cloudops-worker",
+            "pod": "cloudops-sample-548f5c777-vzv5x"
+          },
+          "value": 0.01130595274935331,
+          "timestamp": 1797256394.572
+        }
+      ],
+      "reason": null,
+      "warnings": []
+    },
+    "p95_latency_seconds": {
+      "available": true,
+      "samples": [
+        {
+          "labels": {
+            "namespace": "cloudops",
+            "node": "cloudops-worker2",
+            "pod": "cloudops-sample-548f5c777-j5627"
+          },
+          "value": 0.045,
+          "timestamp": 1797256394.577
+        },
+        {
+          "labels": {
+            "namespace": "cloudops",
+            "node": "cloudops-worker",
+            "pod": "cloudops-sample-548f5c777-vzv5x"
+          },
+          "value": 0.045000000000000005,
+          "timestamp": 1797256394.577
+        }
+      ],
+      "reason": null,
+      "warnings": []
+    },
+    "active_requests": {
+      "available": true,
+      "samples": [
+        {
+          "labels": {
+            "namespace": "cloudops",
+            "node": "cloudops-worker2",
+            "pod": "cloudops-sample-548f5c777-j5627"
+          },
+          "value": 0.0,
+          "timestamp": 1797256394.583
+        },
+        {
+          "labels": {
+            "namespace": "cloudops",
+            "node": "cloudops-worker",
+            "pod": "cloudops-sample-548f5c777-vzv5x"
+          },
+          "value": 0.0,
+          "timestamp": 1797256394.583
+        }
+      ],
+      "reason": null,
+      "warnings": []
+    },
+    "active_requests_peak_1m": {
+      "available": true,
+      "samples": [
+        {
+          "labels": {
+            "namespace": "cloudops",
+            "node": "cloudops-worker2",
+            "pod": "cloudops-sample-548f5c777-j5627"
+          },
+          "value": 0.0,
+          "timestamp": 1797256394.587
+        },
+        {
+          "labels": {
+            "namespace": "cloudops",
+            "node": "cloudops-worker",
+            "pod": "cloudops-sample-548f5c777-vzv5x"
+          },
+          "value": 0.0,
+          "timestamp": 1797256394.587
+        }
+      ],
+      "reason": null,
+      "warnings": []
+    },
+    "source_health": {
+      "available": true,
+      "samples": [
+        {
+          "labels": {
+            "__name__": "up",
+            "instance": "10.244.2.31:8000",
+            "job": "cloudops-app",
+            "namespace": "cloudops",
+            "node": "cloudops-worker2",
+            "pod": "cloudops-sample-548f5c777-j5627",
+            "pod_uid": "334dfb11-9c21-4129-bf61-ef18bb0e936a"
+          },
+          "value": 1.0,
+          "timestamp": 1797256394.591
+        },
+        {
+          "labels": {
+            "__name__": "up",
+            "instance": "10.244.1.46:8000",
+            "job": "cloudops-app",
+            "namespace": "cloudops",
+            "node": "cloudops-worker",
+            "pod": "cloudops-sample-548f5c777-vzv5x",
+            "pod_uid": "575d7d56-e528-4d69-ab97-3a63d28c35bc"
+          },
+          "value": 1.0,
+          "timestamp": 1797256394.591
+        }
+      ],
+      "reason": null,
+      "warnings": []
+    }
+  },
+  "afterTraffic": {
+    "requests_total": {
+      "available": true,
+      "samples": [
+        {
+          "labels": {
+            "namespace": "cloudops",
+            "node": "cloudops-worker2",
+            "pod": "cloudops-sample-548f5c777-j5627"
+          },
+          "value": 5041.0,
+          "timestamp": 1797256427.4
+        },
+        {
+          "labels": {
+            "namespace": "cloudops",
+            "node": "cloudops-worker",
+            "pod": "cloudops-sample-548f5c777-vzv5x"
+          },
+          "value": 4830.0,
+          "timestamp": 1797256427.4
+        }
+      ],
+      "reason": null,
+      "warnings": []
+    },
+    "requests_per_second": {
+      "available": true,
+      "samples": [
+        {
+          "labels": {
+            "namespace": "cloudops",
+            "node": "cloudops-worker2",
+            "pod": "cloudops-sample-548f5c777-j5627"
+          },
+          "value": 2.3597949928099995,
+          "timestamp": 1797256427.41
+        },
+        {
+          "labels": {
+            "namespace": "cloudops",
+            "node": "cloudops-worker",
+            "pod": "cloudops-sample-548f5c777-vzv5x"
+          },
+          "value": 1.2352279640862078,
+          "timestamp": 1797256427.41
+        }
+      ],
+      "reason": null,
+      "warnings": []
+    },
+    "incoming_requests_total_observed": {
+      "available": true,
+      "samples": [
+        {
+          "labels": {
+            "namespace": "cloudops",
+            "node": "cloudops-worker2",
+            "pod": "cloudops-sample-548f5c777-j5627"
+          },
+          "value": 5041.0,
+          "timestamp": 1797256427.415
+        },
+        {
+          "labels": {
+            "namespace": "cloudops",
+            "node": "cloudops-worker",
+            "pod": "cloudops-sample-548f5c777-vzv5x"
+          },
+          "value": 4830.0,
+          "timestamp": 1797256427.415
+        }
+      ],
+      "reason": null,
+      "warnings": []
+    },
+    "incoming_requests_per_second": {
+      "available": true,
+      "samples": [
+        {
+          "labels": {
+            "namespace": "cloudops",
+            "node": "cloudops-worker2",
+            "pod": "cloudops-sample-548f5c777-j5627"
+          },
+          "value": 2.327272727272727,
+          "timestamp": 1797256427.42
+        },
+        {
+          "labels": {
+            "namespace": "cloudops",
+            "node": "cloudops-worker",
+            "pod": "cloudops-sample-548f5c777-vzv5x"
+          },
+          "value": 1.218181818181818,
+          "timestamp": 1797256427.42
+        }
+      ],
+      "reason": null,
+      "warnings": []
+    },
+    "successful_requests_total": {
+      "available": true,
+      "samples": [
+        {
+          "labels": {
+            "namespace": "cloudops",
+            "node": "cloudops-worker2",
+            "pod": "cloudops-sample-548f5c777-j5627"
+          },
+          "value": 4999.0,
+          "timestamp": 1797256427.424
+        },
+        {
+          "labels": {
+            "namespace": "cloudops",
+            "node": "cloudops-worker",
+            "pod": "cloudops-sample-548f5c777-vzv5x"
+          },
+          "value": 4806.0,
+          "timestamp": 1797256427.424
+        }
+      ],
+      "reason": null,
+      "warnings": []
+    },
+    "failed_requests_total": {
+      "available": true,
+      "samples": [
+        {
+          "labels": {
+            "namespace": "cloudops",
+            "node": "cloudops-worker2",
+            "pod": "cloudops-sample-548f5c777-j5627"
+          },
+          "value": 42.0,
+          "timestamp": 1797256427.431
+        },
+        {
+          "labels": {
+            "namespace": "cloudops",
+            "node": "cloudops-worker",
+            "pod": "cloudops-sample-548f5c777-vzv5x"
+          },
+          "value": 24.0,
+          "timestamp": 1797256427.431
+        }
+      ],
+      "reason": null,
+      "warnings": []
+    },
+    "average_latency_seconds": {
+      "available": true,
+      "samples": [
+        {
+          "labels": {
+            "namespace": "cloudops",
+            "node": "cloudops-worker2",
+            "pod": "cloudops-sample-548f5c777-j5627"
+          },
+          "value": 0.3658508642499498,
+          "timestamp": 1797256427.438
+        },
+        {
+          "labels": {
+            "namespace": "cloudops",
+            "node": "cloudops-worker",
+            "pod": "cloudops-sample-548f5c777-vzv5x"
+          },
+          "value": 0.35142176967152644,
+          "timestamp": 1797256427.438
+        }
+      ],
+      "reason": null,
+      "warnings": []
+    },
+    "p95_latency_seconds": {
+      "available": true,
+      "samples": [
+        {
+          "labels": {
+            "namespace": "cloudops",
+            "node": "cloudops-worker2",
+            "pod": "cloudops-sample-548f5c777-j5627"
+          },
+          "value": 0.48571428571428565,
+          "timestamp": 1797256427.444
+        },
+        {
+          "labels": {
+            "namespace": "cloudops",
+            "node": "cloudops-worker",
+            "pod": "cloudops-sample-548f5c777-vzv5x"
+          },
+          "value": 0.48530701754385963,
+          "timestamp": 1797256427.444
+        }
+      ],
+      "reason": null,
+      "warnings": []
+    },
+    "active_requests": {
+      "available": true,
+      "samples": [
+        {
+          "labels": {
+            "namespace": "cloudops",
+            "node": "cloudops-worker2",
+            "pod": "cloudops-sample-548f5c777-j5627"
+          },
+          "value": 0.0,
+          "timestamp": 1797256427.449
+        },
+        {
+          "labels": {
+            "namespace": "cloudops",
+            "node": "cloudops-worker",
+            "pod": "cloudops-sample-548f5c777-vzv5x"
+          },
+          "value": 0.0,
+          "timestamp": 1797256427.449
+        }
+      ],
+      "reason": null,
+      "warnings": []
+    },
+    "active_requests_peak_1m": {
+      "available": true,
+      "samples": [
+        {
+          "labels": {
+            "namespace": "cloudops",
+            "node": "cloudops-worker2",
+            "pod": "cloudops-sample-548f5c777-j5627"
+          },
+          "value": 2.0,
+          "timestamp": 1797256427.453
+        },
+        {
+          "labels": {
+            "namespace": "cloudops",
+            "node": "cloudops-worker",
+            "pod": "cloudops-sample-548f5c777-vzv5x"
+          },
+          "value": 1.0,
+          "timestamp": 1797256427.453
+        }
+      ],
+      "reason": null,
+      "warnings": []
+    },
+    "source_health": {
+      "available": true,
+      "samples": [
+        {
+          "labels": {
+            "__name__": "up",
+            "instance": "10.244.2.31:8000",
+            "job": "cloudops-app",
+            "namespace": "cloudops",
+            "node": "cloudops-worker2",
+            "pod": "cloudops-sample-548f5c777-j5627",
+            "pod_uid": "334dfb11-9c21-4129-bf61-ef18bb0e936a"
+          },
+          "value": 1.0,
+          "timestamp": 1797256427.457
+        },
+        {
+          "labels": {
+            "__name__": "up",
+            "instance": "10.244.1.46:8000",
+            "job": "cloudops-app",
+            "namespace": "cloudops",
+            "node": "cloudops-worker",
+            "pod": "cloudops-sample-548f5c777-vzv5x",
+            "pod_uid": "575d7d56-e528-4d69-ab97-3a63d28c35bc"
+          },
+          "value": 1.0,
+          "timestamp": 1797256427.457
+        }
+      ],
+      "reason": null,
+      "warnings": []
+    }
+  },
+  "controlledTraffic": {
+    "cloudops-sample-548f5c777-j5627": {
+      "success": 112,
+      "rejected_422": 12,
+      "transport_error": 0
+    },
+    "cloudops-sample-548f5c777-vzv5x": {
+      "success": 57,
+      "rejected_422": 6,
+      "transport_error": 0
+    }
+  },
+  "infrastructure": {
+    "observed_at": "2026-12-14T13:53:46.258837+00:00",
+    "nodes": [
+      {
+        "name": "cloudops-control-plane",
+        "uid": "06de8457-abd1-4019-af91-76c68d2884e5",
+        "ready": true,
+        "roles": [
+          "control-plane"
+        ],
+        "kubelet_version": "v1.34.11",
+        "operating_system": "Debian GNU/Linux 13 (trixie)",
+        "conditions": {
+          "MemoryPressure": "False",
+          "DiskPressure": "False",
+          "PIDPressure": "False",
+          "Ready": "True"
+        },
+        "capacity_cpu_cores": 12.0,
+        "capacity_memory_bytes": 3933429760.0,
+        "usage": {
+          "available": true,
+          "cpu_cores": 0.276031017,
+          "memory_bytes": 881930240.0,
+          "timestamp": "2026-12-14T13:53:27Z",
+          "window": "20.053s",
+          "reason": null,
+          "cpu_percent_of_capacity": 2.300258475,
+          "memory_percent_of_capacity": 22.421405587778946
+        }
+      },
+      {
+        "name": "cloudops-worker",
+        "uid": "aa4b9d1d-af9a-4286-a721-3586c6e1d66a",
+        "ready": true,
+        "roles": [
+          "worker"
+        ],
+        "kubelet_version": "v1.34.11",
+        "operating_system": "Debian GNU/Linux 13 (trixie)",
+        "conditions": {
+          "MemoryPressure": "False",
+          "DiskPressure": "False",
+          "PIDPressure": "False",
+          "Ready": "True"
+        },
+        "capacity_cpu_cores": 12.0,
+        "capacity_memory_bytes": 3933429760.0,
+        "usage": {
+          "available": true,
+          "cpu_cores": 0.172452196,
+          "memory_bytes": 715202560.0,
+          "timestamp": "2026-12-14T13:53:29Z",
+          "window": "20.051s",
+          "reason": null,
+          "cpu_percent_of_capacity": 1.4371016333333333,
+          "memory_percent_of_capacity": 18.18267017942123
+        }
+      },
+      {
+        "name": "cloudops-worker2",
+        "uid": "076dceaf-8a28-43bf-b9e5-b33c48df1abd",
+        "ready": true,
+        "roles": [
+          "worker"
+        ],
+        "kubelet_version": "v1.34.11",
+        "operating_system": "Debian GNU/Linux 13 (trixie)",
+        "conditions": {
+          "MemoryPressure": "False",
+          "DiskPressure": "False",
+          "PIDPressure": "False",
+          "Ready": "True"
+        },
+        "capacity_cpu_cores": 12.0,
+        "capacity_memory_bytes": 3933429760.0,
+        "usage": {
+          "available": true,
+          "cpu_cores": 0.170513576,
+          "memory_bytes": 469286912.0,
+          "timestamp": "2026-12-14T13:53:28Z",
+          "window": "20.034s",
+          "reason": null,
+          "cpu_percent_of_capacity": 1.4209464666666667,
+          "memory_percent_of_capacity": 11.930730701544293
+        }
+      }
+    ],
+    "pods": [
+      {
+        "name": "cloudops-sample-548f5c777-j5627",
+        "uid": "334dfb11-9c21-4129-bf61-ef18bb0e936a",
+        "node": "cloudops-worker2",
+        "phase": "Running",
+        "ready": true,
+        "restart_count": 0,
+        "usage": {
+          "available": true,
+          "cpu_cores": 0.033744249,
+          "memory_bytes": 53723136.0,
+          "timestamp": "2026-12-14T13:53:28Z",
+          "window": "30.17s",
+          "reason": null,
+          "cpu_percent_of_request": 67.48849799999999,
+          "memory_percent_of_limit": 40.02685546875
+        },
+        "resources": {
+          "cpu_request_cores": 0.05,
+          "memory_request_bytes": 67108864.0,
+          "cpu_limit_cores": 0.5,
+          "memory_limit_bytes": 134217728.0
+        }
+      },
+      {
+        "name": "cloudops-sample-548f5c777-vzv5x",
+        "uid": "575d7d56-e528-4d69-ab97-3a63d28c35bc",
+        "node": "cloudops-worker",
+        "phase": "Running",
+        "ready": true,
+        "restart_count": 0,
+        "usage": {
+          "available": true,
+          "cpu_cores": 0.029611193,
+          "memory_bytes": 42254336.0,
+          "timestamp": "2026-12-14T13:53:26Z",
+          "window": "19.637s",
+          "reason": null,
+          "cpu_percent_of_request": 59.222386,
+          "memory_percent_of_limit": 31.48193359375
+        },
+        "resources": {
+          "cpu_request_cores": 0.05,
+          "memory_request_bytes": 67108864.0,
+          "cpu_limit_cores": 0.5,
+          "memory_limit_bytes": 134217728.0
+        }
+      }
+    ],
+    "deployment": {
+      "name": "cloudops-sample",
+      "uid": "17592119-ebd6-49b7-8608-7783b5672078",
+      "generation": 126,
+      "desired": 2,
+      "current": 2,
+      "ready": 2,
+      "available": 2
+    },
+    "errors": [],
+    "complete": true
+  },
+  "prometheusResources": {
+    "node_cpu_cores": {
+      "available": true,
+      "samples": [
+        {
+          "labels": {
+            "instance": "cloudops-worker2",
+            "job": "kubelet-resource",
+            "node": "cloudops-worker2"
+          },
+          "value": 0.14904977773766123,
+          "timestamp": 1797256428.783
+        },
+        {
+          "labels": {
+            "instance": "cloudops-worker",
+            "job": "kubelet-resource",
+            "node": "cloudops-worker"
+          },
+          "value": 0.17725109150670695,
+          "timestamp": 1797256428.783
+        },
+        {
+          "labels": {
+            "instance": "cloudops-control-plane",
+            "job": "kubelet-resource",
+            "node": "cloudops-control-plane"
+          },
+          "value": 0.3068195164855026,
+          "timestamp": 1797256428.783
+        }
+      ],
+      "reason": null,
+      "warnings": []
+    },
+    "node_memory_working_set_bytes": {
+      "available": true,
+      "samples": [
+        {
+          "labels": {
+            "__name__": "node_memory_working_set_bytes",
+            "instance": "cloudops-worker2",
+            "job": "kubelet-resource",
+            "node": "cloudops-worker2"
+          },
+          "value": 466612224.0,
+          "timestamp": 1797256428.787
+        },
+        {
+          "labels": {
+            "__name__": "node_memory_working_set_bytes",
+            "instance": "cloudops-worker",
+            "job": "kubelet-resource",
+            "node": "cloudops-worker"
+          },
+          "value": 715202560.0,
+          "timestamp": 1797256428.787
+        },
+        {
+          "labels": {
+            "__name__": "node_memory_working_set_bytes",
+            "instance": "cloudops-control-plane",
+            "job": "kubelet-resource",
+            "node": "cloudops-control-plane"
+          },
+          "value": 879603712.0,
+          "timestamp": 1797256428.787
+        }
+      ],
+      "reason": null,
+      "warnings": []
+    },
+    "pod_cpu_cores": {
+      "available": true,
+      "samples": [
+        {
+          "labels": {
+            "namespace": "cloudops",
+            "node": "cloudops-worker2",
+            "pod": "cloudops-sample-548f5c777-j5627"
+          },
+          "value": 0.03617447274110125,
+          "timestamp": 1797256428.791
+        },
+        {
+          "labels": {
+            "namespace": "cloudops",
+            "node": "cloudops-worker",
+            "pod": "cloudops-sample-548f5c777-vzv5x"
+          },
+          "value": 0.01058806060693973,
+          "timestamp": 1797256428.791
+        }
+      ],
+      "reason": null,
+      "warnings": []
+    },
+    "pod_memory_working_set_bytes": {
+      "available": true,
+      "samples": [
+        {
+          "labels": {
+            "namespace": "cloudops",
+            "node": "cloudops-worker2",
+            "pod": "cloudops-sample-548f5c777-j5627"
+          },
+          "value": 53985280.0,
+          "timestamp": 1797256428.794
+        },
+        {
+          "labels": {
+            "namespace": "cloudops",
+            "node": "cloudops-worker",
+            "pod": "cloudops-sample-548f5c777-vzv5x"
+          },
+          "value": 42528768.0,
+          "timestamp": 1797256428.794
+        }
+      ],
+      "reason": null,
+      "warnings": []
+    }
+  },
+  "targets": [
+    {
+      "labels": {
+        "instance": "10.244.2.31:8000",
+        "job": "cloudops-app",
+        "namespace": "cloudops",
+        "node": "cloudops-worker2",
+        "pod": "cloudops-sample-548f5c777-j5627",
+        "pod_uid": "334dfb11-9c21-4129-bf61-ef18bb0e936a"
+      },
+      "health": "up",
+      "lastError": ""
+    },
+    {
+      "labels": {
+        "instance": "10.244.1.46:8000",
+        "job": "cloudops-app",
+        "namespace": "cloudops",
+        "node": "cloudops-worker",
+        "pod": "cloudops-sample-548f5c777-vzv5x",
+        "pod_uid": "575d7d56-e528-4d69-ab97-3a63d28c35bc"
+      },
+      "health": "up",
+      "lastError": ""
+    },
+    {
+      "labels": {
+        "instance": "10.244.1.55:8080",
+        "job": "cloudops-router",
+        "proxy_pod": "cloudops-router-5c9d445c54-kmd6p"
+      },
+      "health": "up",
+      "lastError": ""
+    },
+    {
+      "labels": {
+        "instance": "cloudops-control-plane",
+        "job": "kubelet-resource",
+        "node": "cloudops-control-plane"
+      },
+      "health": "up",
+      "lastError": ""
+    },
+    {
+      "labels": {
+        "instance": "cloudops-worker",
+        "job": "kubelet-resource",
+        "node": "cloudops-worker"
+      },
+      "health": "up",
+      "lastError": ""
+    },
+    {
+      "labels": {
+        "instance": "cloudops-worker2",
+        "job": "kubelet-resource",
+        "node": "cloudops-worker2"
+      },
+      "health": "up",
+      "lastError": ""
+    },
+    {
+      "labels": {
+        "instance": "localhost:9090",
+        "job": "prometheus"
+      },
+      "health": "up",
+      "lastError": ""
+    }
+  ]
+}

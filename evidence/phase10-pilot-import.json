@@ -1,0 +1,63 @@
+{
+  "observed_at": "2026-12-14T13:42:35.427829+00:00",
+  "passed": true,
+  "runs": [
+    {
+      "id": "pilot-fixed-1-20261214T130434-f466",
+      "imported": true,
+      "artifacts": [
+        {
+          "name": "config.json",
+          "size": 922,
+          "sha256": "620cfae8a241fcde15c429102344783b4f45c3c189667689191b6195c09e5d60"
+        },
+        {
+          "name": "finished.json",
+          "size": 127,
+          "sha256": "202ac081829fa7adc80f5f82b1e48e863b5a383e24776ea48f0d65302bb46ce9"
+        },
+        {
+          "name": "locust_exceptions.csv",
+          "size": 31,
+          "sha256": "3e73e8f665731ee4e45a6a91202a31b06999f2c53240f14aee2532e0e0b42b09"
+        },
+        {
+          "name": "locust_failures.csv",
+          "size": 52,
+          "sha256": "51ba68968b591276c95496a6a9624797491ce4eb934b1f6392f44b95148fbb93"
+        },
+        {
+          "name": "locust_stats.csv",
+          "size": 531,
+          "sha256": "22cddec620cd0b7db740e5b585fb5544581cd649fa5893e8f1a80f1f2f3733cb"
+        },
+        {
+          "name": "locust_stats_history.csv",
+          "size": 7134,
+          "sha256": "3852d13779bc41cc9e72a8a9a5ec16a1f65b799ce1734f0a99fc80e2560430a9"
+        },
+        {
+          "name": "requests.csv",
+          "size": 22028,
+          "sha256": "47dc358ee8295b178180a671b968fb03bd00002083ea2485b198b524a3af8549"
+        },
+        {
+          "name": "result.json",
+          "size": 13554,
+          "sha256": "9abf084ebcf5d8296e87f9abfffbf0b3cf3b5cf72f1ee3cf2a92615a66c84446"
+        },
+        {
+          "name": "started.json",
+          "size": 119,
+          "sha256": "28de19b62b0ba044c1791f9398aafdd076a4e35b8c49a08e31dd22782ad0153a"
+        },
+        {
+          "name": "telemetry.jsonl",
+          "size": 25428,
+          "sha256": "522a70896c19ef95cd9b292038f318f468c19641d34c4936a46650ecf7fe703f"
+        }
+      ],
+      "s3_byte_equal": true
+    }
+  ]
+}

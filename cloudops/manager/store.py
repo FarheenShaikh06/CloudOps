@@ -58,6 +58,12 @@ class Store:
         with self.connection() as db:
             db.execute("INSERT INTO settings VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value", (key, json.dumps(value, allow_nan=False)))
 
+    def set_many(self, values):
+        """Commit related controller state as one durable activation boundary."""
+        with self.connection() as db:
+            db.executemany("INSERT INTO settings VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",
+                           [(key,json.dumps(value,allow_nan=False)) for key,value in values.items()])
+
     def event(self, kind, payload):
         with self.connection() as db:
             return db.execute("INSERT INTO events(created_at,kind,payload) VALUES(?,?,?)", (utcnow(), kind, json.dumps(payload, allow_nan=False))).lastrowid

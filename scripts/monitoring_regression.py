@@ -18,6 +18,6 @@ def main(phase):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2 or sys.argv[1] not in {"4", "5", "6"}:
-        raise SystemExit("Usage: monitoring_regression.py 4|5|6")
+    if len(sys.argv) != 2 or sys.argv[1] not in {"4", "5", "6", "7", "8", "9", "10", "11"}:
+        raise SystemExit("Usage: monitoring_regression.py 4|5|6|7|8|9|10|11")
     main(sys.argv[1])

@@ -14,7 +14,8 @@ from scripts.runtime_support import admin_token, tunnel
 from scripts.verify_recovery import kube_json
 
 
-def main():
+def main(phase='7'):
+    if str(phase) not in {'7','10','11'}:raise ValueError('Unsupported API verification phase')
     report = {"observedAt": datetime.now(timezone.utc).isoformat(), "passed": False, "checks": [], "observations": {}}
     headers = {"Authorization": "Bearer "+admin_token()}
 
@@ -34,7 +35,7 @@ def main():
         raise RuntimeError("Backend live condition timed out")
 
     try:
-        with tunnel("service/cloudops-manager", port=18083, remote=8081) as url:
+        with tunnel("service/cloudops-manager", port=18086, remote=8081) as url:
             with httpx.Client(base_url=url+"/api/v1", headers=headers, trust_env=False, timeout=150) as client:
                 def get(path, **kw):
                     response = client.get(path, **kw)
@@ -83,7 +84,8 @@ def main():
                 check("incident filters and pagination work", all(i["status"] == "resolved" for i in get("/history/incidents", params={"status": "resolved", "limit": 5})["items"]))
                 for table in ("decisions", "actions", "events"):
                     check("actual "+table+" history is exposed", get("/history/"+table)["total"] > 0)
-                check("benchmark page contract is explicitly empty", get("/benchmarks")["items"] == [] and get("/benchmarks")["state"] == "not_run")
+                saved=get('/benchmarks')
+                check("benchmark API reports actual persisted state", saved['state']==('available' if saved['items'] else 'not_run') and isinstance(saved['groups'],list))
                 check("unbounded traffic and unconfirmed fault input are rejected", client.post("/tests/traffic", json={"concurrency": 13}).status_code == 422 and client.post("/tests/fault", json={"pod_uid": infra["pods"][0]["uid"], "mode": "crash", "confirm": False}).status_code == 422)
                 check("fault action is denied before opt-in window", client.post("/tests/fault", json={"pod_uid": infra["pods"][0]["uid"], "mode": "crash", "confirm": True}).status_code == 409)
                 for strategy in ("round_robin", "least_connections", "adaptive"):
@@ -149,7 +151,7 @@ def main():
                 report["beforeRestart"] = {"policy": get("/scaling")["policy"], "strategy": get("/routing")["strategy"], "history_total": get("/history/incidents")["total"], "jobs": get("/tests")["jobs"]}
                 manage.kube("rollout", "restart", "deployment/cloudops-manager", "-n", "cloudops-management", quiet=True)
                 manage.kube("rollout", "status", "deployment/cloudops-manager", "-n", "cloudops-management", "--timeout=150s", timeout=180)
-        with tunnel("service/cloudops-manager", port=18083, remote=8081) as url:
+        with tunnel("service/cloudops-manager", port=18086, remote=8081) as url:
             with httpx.Client(base_url=url+"/api/v1", headers=headers, trust_env=False, timeout=30) as client:
                 wait(lambda: client.get("/overview").json()["data"]["routing"]["strategy"] == report["beforeRestart"]["strategy"], 30)
                 current = client.get("/overview").json()["data"]
@@ -161,16 +163,16 @@ def main():
         raise
     finally:
         try:
-            with tunnel("service/cloudops-manager", port=18083, remote=8081) as url:
+            with tunnel("service/cloudops-manager", port=18086, remote=8081) as url:
                 with httpx.Client(base_url=url+"/api/v1", headers=headers, trust_env=False, timeout=150) as client:
                     client.delete("/tests/traffic")
                     client.post("/tests/window", json={"enabled": False, "confirm": True})
                     client.put("/scaling", json={"mode": "fixed", "fixed_replicas": 2})
         except Exception as error:
             report["cleanupError"] = str(error)
-        (ROOT/"evidence/phase7-verification.json").write_text(json.dumps(report, indent=2, allow_nan=False)+"\n")
+        (ROOT/f"evidence/phase{phase}-backend-verification.json").write_text(json.dumps(report, indent=2, allow_nan=False)+"\n")
         print(json.dumps({"passed": report["passed"], "checks": len(report["checks"]), "error": report.get("error")}), flush=True)
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1] if len(sys.argv)>1 else '7')

@@ -28,6 +28,25 @@ def controlled_by(obj, kind, uid):
                for o in obj.get("metadata", {}).get("ownerReferences", []))
 
 
+def verified_recovery_actor(data,pod,jobs=()):
+    """Attribute only observed actions, replacement, restart or bounded expiry."""
+    if data.get('rollback_action_id'):return 'cloudops_rollback_then_kubernetes_rollout'
+    if data.get('action_id'):return 'cloudops_requested_deletion_then_kubernetes_replacement'
+    if pod is None and data.get('affected_kind')!='Deployment':return 'kubernetes_native_restart_or_replacement'
+    if pod:
+        statuses=pod.get('status',{}).get('containerStatuses',[])
+        restarts=sum(c.get('restartCount',0) for c in statuses)
+        before=data.get('evidence',{}).get('restarts',restarts)
+        onset=seconds(data.get('onset_at')) or seconds(data.get('detected_at')) or time.time()
+        recent=any((seconds(c.get('lastState',{}).get('terminated',{}).get('finishedAt')) or 0)>=onset for c in statuses)
+        if restarts>before or recent:return 'kubernetes_native_restart_or_replacement'
+        for job in jobs:
+            if job.get('kind')=='fault' and job.get('pod_uid')==data.get('pod_uid') and job.get('status')=='applied' and job.get('mode') in {'unhealthy','unresponsive'}:
+                applied=seconds(job.get('applied_at'))
+                if applied and applied<=onset+5 and time.time()>=applied+job.get('duration_seconds',30):return 'workload_fault_expiry_observed'
+    return 'workload_cleared_observed'
+
+
 def owned_pods(deployment, replicasets, pods):
     owners = {r["metadata"]["uid"] for r in replicasets if controlled_by(r, "Deployment", deployment["metadata"]["uid"])}
     return [p for p in pods if p["metadata"].get("labels", {}).get("app") == "cloudops-sample"
@@ -285,8 +304,7 @@ class Recovery:
             data["healthy_observations"] = data.get("healthy_observations", 0)+1 if healthy else 0
             elapsed = now-(seconds(data["detected_at"]) or now)
             if data["healthy_observations"] >= 2:
-                actor = "cloudops_rollback_then_kubernetes_rollout" if data.get("rollback_action_id") else "cloudops_requested_deletion_then_kubernetes_replacement" if data.get("action_id") else (
-                    "kubernetes_native_restart_or_replacement" if not pressure and (pod is None or data["type"] in {"container_crash", "unresponsive", "repeated_failure","configuration_failure"}) else "workload_cleared_observed")
+                actor = 'workload_cleared_observed' if pressure else verified_recovery_actor(data,pod,self.e.store.jobs(50))
                 data.update(recovered_at=utcnow(), recovery_seconds=elapsed, recovery_actor=actor,
                     verification={"ready_replicas": len([p for p in pods if ready(p)]), "router_eligible": len(eligible), "healthy_observations": data["healthy_observations"]})
                 if data.get("rollback_action_id"):

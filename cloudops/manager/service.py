@@ -219,12 +219,15 @@ class Engine:
             if quiesced:
                 await asyncio.to_thread(self.router.post, "/admin/quiesce", json={"seconds": 0})
 
-    async def change_policy(self, policy):
+    async def change_policy(self, policy, *, resume=False):
         async with self.lock:
             if not self.owns():
                 raise RuntimeError("Controller lease unavailable")
+            prior=self.store.get('policy_transition',{})
+            record={"id":prior.get('id') if resume else uuid.uuid4().hex,"old_policy":prior.get('old_policy',self.policy.model_dump()) if resume else self.policy.model_dump(),
+                    "target":policy.model_dump(),"stage":"preparing","attempts":prior.get('attempts',0)+1 if resume else 1,"at":utcnow()}
             self.store.event("mode_transition_started", {"from": self.policy.mode, "to": policy.mode})
-            self.store.set("transitioning", True)
+            self.store.set_many({"transitioning":True,"policy_transition":record})
             try:
                 hpas = await asyncio.to_thread(self.control.hpas)
                 for hpa in hpas:
@@ -237,22 +240,29 @@ class Engine:
                         await asyncio.sleep(15)
                 if await asyncio.to_thread(self.control.hpas):
                     raise RuntimeError("HPA deletion not yet observed")
-                self.policy = policy
-                self.store.set("policy", policy.model_dump())
-                self.store.set("previous_rps", None)
-                self.low_since = None
+                record['stage']='previous_owner_disabled';self.store.set('policy_transition',record)
                 if policy.mode == "hpa":
                     await asyncio.to_thread(self.control.create_hpa, policy)
+                    activated=await asyncio.to_thread(self.control.hpas)
+                    if len(activated)!=1 or not self.control.owned_hpa(activated[0]) or activated[0]['spec']['scaleTargetRef'].get('name')!='cloudops-sample':
+                        raise RuntimeError('Requested HPA ownership was not observed')
                 elif policy.mode == "fixed":
                     current = (await asyncio.to_thread(self.control.request, "GET", SCALE))["spec"]["replicas"]
                     if current != policy.fixed_replicas:
                         await self.scale(policy.fixed_replicas, "fixed", "Operator-selected fixed replica count", {}, "operator-fixed")
+                if not self.owns():raise RuntimeError('Lease expired before policy activation')
+                record.update(stage='activated',verified_at=utcnow())
+                with self.store.lock:
+                    self.store.set_many({'policy':policy.model_dump(),'previous_rps':None,'transitioning':False,'policy_transition':record})
+                    self.policy=policy
+                self.low_since=None;self.transition_recovery=False
                 self.store.event("mode_transition_verified", {"policy": policy.model_dump(), "hpa_exists": policy.mode == "hpa"})
             except Exception as error:
+                record.update(stage='failed_pending_repair',error=type(error).__name__,failed_at=utcnow())
+                self.store.set_many({'transitioning':True,'policy_transition':record})
+                self.transition_recovery=True
                 self.store.event("mode_transition_failed", {"to": policy.mode, "error": str(error)})
                 raise
-            finally:
-                self.store.set("transitioning", False)
 
     async def cycle(self):
         async with self.lock:
@@ -291,8 +301,12 @@ class Engine:
         while True:
             try:
                 if self.transition_recovery and self.owns():
-                    await self.change_policy(self.policy)
-                    self.transition_recovery = False
+                    transition=self.store.get('policy_transition',{})
+                    if transition.get('attempts',0)>=3:
+                        self.last_error='Policy activation remains paused after three attempts; submit a validated policy to repair'
+                        await asyncio.sleep(5)
+                        continue
+                    await self.change_policy(ScalingPolicy(**transition.get('target',self.policy.model_dump())),resume=True)
                 else:
                     await self.cycle()
                 self.last_error = None
@@ -333,7 +347,7 @@ async def lifespan(app):
         backend.integrations.close()
 
 
-app = FastAPI(title="CloudOps Management API", version="0.9.4", lifespan=lifespan,docs_url=None,redoc_url=None,swagger_ui_oauth2_redirect_url=None,
+app = FastAPI(title="CloudOps Management API", version="0.10.0", lifespan=lifespan,docs_url=None,redoc_url=None,swagger_ui_oauth2_redirect_url=None,
               description="Local Kubernetes infrastructure, real telemetry and coordinated management. No public cloud resources.")
 app.add_middleware(CORSMiddleware, allow_origins=sorted(ORIGINS), allow_credentials=True,
     allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"], allow_headers=["Authorization", "Content-Type", "X-CloudOps-CSRF"])
@@ -343,8 +357,12 @@ app.include_router(public_api)
 
 @app.middleware("http")
 async def security_headers(request: Request, call_next):
-    if request.url.path.startswith("/api/") and int(request.headers.get("content-length", "0")) > 16384:
-        return JSONResponse({"detail": "Request body exceeds 16KiB"}, status_code=413)
+    path=request.url.path
+    limit=512*1024 if path=='/api/v1/benchmarks' else 8*1024**2 if path.startswith('/api/v1/benchmarks/') and '/artifacts/' in path else 16384
+    try:length=int(request.headers.get('content-length','0'))
+    except ValueError:return JSONResponse({'detail':'Invalid content length'},status_code=400)
+    if path.startswith('/api/') and length>limit:
+        return JSONResponse({'detail':'Request body exceeds endpoint bound'},status_code=413)
     response = await call_next(request)
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["X-Frame-Options"] = "DENY"
@@ -363,6 +381,11 @@ async def validation_error(request, error):
 async def health(request: Request):
     engine = request.app.state.engine
     return JSONResponse({"leader": engine.owns()}, status_code=200 if engine.owns() else 503)
+
+
+@app.get('/health/live',include_in_schema=False)
+async def live():
+    return {'alive':True}
 
 
 @app.get("/docs",include_in_schema=False)

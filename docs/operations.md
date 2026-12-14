@@ -1,84 +1,185 @@
-# Launching and stopping the local platform
+# Launching, benchmarking and stopping the local platform
 
-Run commands from the CloudOps repository. The local kubeconfig, kind-cloudops context and work/cluster-owner.json identify the dedicated cluster. Preserve existing nodes, volumes and unrelated containers; do not recreate a functioning cluster. See README for first installation.
+Run commands from the CloudOps repository. The repository owner record,
+`work/cloudops.kubeconfig` and explicit `kind-cloudops` context identify the
+dedicated cluster. The normal lifecycle preserves its node containers,
+volumes/PVCs and unrelated Docker workloads. It never recreates a functioning
+cluster.
 
-## Resume the existing core
+The source/runtime target is `cloudops-runtime:0.10.0`. A retained live
+installation can still report manager `0.9.4` until a deliberate fresh
+installation/deployment; normal `start` does not rebuild or silently replace
+healthy components.
 
-Start Docker Desktop with its Linux engine. Verify Docker is responding, then resume the three owned nodes if stopped:
+## Prerequisites and first installation
 
-```powershell
-.venv/Scripts/python.exe -c "from scripts import manage; manage.require_owner()"
-docker info
-docker start cloudops-control-plane cloudops-worker cloudops-worker2
-kubectl --kubeconfig work/cloudops.kubeconfig --context kind-cloudops wait nodes --all --for=condition=Ready --timeout=180s
-.venv/Scripts/python.exe -m scripts.reconcile_node_hosts
-.venv/Scripts/python.exe -m scripts.serve_local
-```
-
-The access process binds only 127.0.0.1, reconnects after selected pods are replaced, and leaves occupied ports untouched. In another terminal:
+Use the repository setup once on a clean checkout:
 
 ```powershell
-.venv/Scripts/python.exe -m scripts.open_dashboard
+.\scripts\Setup.ps1
 ```
 
-Access: dashboard http://127.0.0.1:18083/; sample http://127.0.0.1:18080/identity; custom router http://127.0.0.1:18081/identity; Prometheus http://127.0.0.1:18090/targets. The launcher avoids displaying administrator credentials. Manage independently opened tunnels in their own terminals; do not kill arbitrary listeners.
-
-## Optional services and reproducible development
-
-The existing cluster already contains the resource-capped Floci deployment and persistent volume. Resuming the three nodes resumes it too; no host AWS endpoint or credential is needed. Cloud Services → Pause integration stops optional delivery while SQLite retains the outbox and core recovery continues. To also free the emulator's RAM after pausing:
+The PowerShell lifecycle wrappers require `.venv\Scripts\python.exe` and give
+that setup path when it is absent. For an actually absent `cloudops` cluster,
+the explicit first-install path is:
 
 ```powershell
-kubectl --kubeconfig work/cloudops.kubeconfig --context kind-cloudops -n cloudops-services scale deployment/floci --replicas=0
-# Resume, wait for readiness, then Enable integration in the dashboard:
-kubectl --kubeconfig work/cloudops.kubeconfig --context kind-cloudops -n cloudops-services scale deployment/floci --replicas=1
-kubectl --kubeconfig work/cloudops.kubeconfig --context kind-cloudops -n cloudops-services rollout status deployment/floci --timeout=120s
+.\scripts\Start-CloudOps.ps1 --create
 ```
 
-For first installation on a verified core, or a deliberate rebuild after source changes:
+`--create` installs the pinned Python dependencies, runs `npm.cmd ci` and
+`npm.cmd run build` under `dashboard`, creates the three-node kind cluster,
+deploys core/monitoring/router/manager, verifies actual core health, and then
+attempts the resource-gated optional Floci deployment. It refuses to operate
+as a rebuild path when `cloudops` already exists. See [setup and Phase 10
+runs](setup.md) for benchmark-only dependencies and the full matrix.
+
+## Resume the existing installation
+
+The safe, repository-scoped sequence is:
 
 ```powershell
-.venv/Scripts/python.exe -m pip install -r requirements-dev.lock.txt
-Push-Location dashboard
-npm.cmd ci
-npm.cmd run build
-Pop-Location
-.venv/Scripts/python.exe -m scripts.deploy_floci
-.venv/Scripts/python.exe -m scripts.deploy_manager
-.venv/Scripts/python.exe -m scripts.serve_local
-# Separate terminal after access is ready:
-.venv/Scripts/python.exe -m scripts.open_dashboard
+.\.venv\Scripts\python.exe -X utf8 scripts\platform.py check
+.\scripts\Start-CloudOps.ps1
+.\.venv\Scripts\python.exe -X utf8 scripts\platform.py health
 ```
 
-Do not rebuild a functioning deployment merely to resume it. deploy_floci checks actual host/VM memory, loads only the pinned source-derived image, preserves core resources and reuses the PVC. The manager includes static React/Swagger assets and the guarded SDK; no new frontend/database/consumer container is required. The optional endpoint is exact in-cluster Floci DNS, credentials are literal dummy values and shared-profile/metadata/proxy/redirect fallback is disabled. For service-contract tests only, scripts own a temporary 127.0.0.1:18666 tunnel; do not use arbitrary AWS CLI/default Boto3 clients.
+`check` is read-only. `start` verifies Docker's Linux engine, calls the owner
+guard before existing node operations, validates the exact kind/cloudops labels
+on `cloudops-control-plane`, `cloudops-worker` and `cloudops-worker2`, starts
+only stopped owned nodes, waits for all nodes Ready, reconciles verified node
+IPs and launches the existing loopback-only access helper. It does not install
+benchmark extras, rebuild images, apply healthy manifests, scale workloads or
+touch unrelated containers such as n8n.
 
-Verification commands (bounded live tests deliberately mutate only CloudOps resources):
+Docker Desktop may remain running. If it is not responding on Windows, the
+platform command starts it hidden only from the official installed Docker
+Desktop path and waits for the Linux engine; it does not change Docker/WSL
+global settings. If Docker is in Windows-container mode, switch to Linux
+containers manually.
+
+The helper binds only `127.0.0.1` and owns only its child port-forwards. Its
+state records the actual helper PID even when a Windows `.venv` launcher PID
+differs. Unknown PIDs and occupied independently opened ports are left alone.
+
+Optional dashboard launch:
 
 ```powershell
-.venv/Scripts/python.exe -X utf8 -m pytest -q
-.venv/Scripts/python.exe -X utf8 -m scripts.verify_floci_contracts
-.venv/Scripts/python.exe -X utf8 -m scripts.verify_cloud_integration
-.venv/Scripts/python.exe -X utf8 -m scripts.verify_advanced
-.venv/Scripts/python.exe -X utf8 -m scripts.recovery_regression 9
-.venv/Scripts/python.exe -X utf8 -m scripts.verify_phase9_final
+.\scripts\Start-CloudOps.ps1 --dashboard
 ```
 
-The combined verify_phase9_integrated harness additionally requires two actual rendered-browser observations; its work/phase9-dashboard-*.ok checkpoints must be written only after viewing current scale-up/recovery, never synthesized. Standalone test ports 18082/18084/18085/18091/18666 must be free. Test contracts replace the Floci pod to prove persistence; they do not delete the volume. Do not run independent mutating test suites concurrently.
+The one-use authenticated launcher avoids displaying administrator credentials.
+Expected local URLs are dashboard/manager `http://127.0.0.1:18083/`, router
+`http://127.0.0.1:18081/`, sample `http://127.0.0.1:18080/` and Prometheus
+`http://127.0.0.1:18090/`. Metrics Server and Floci are checked in-cluster by
+`health`; they are not implied to have host tunnels.
 
-Watch disk space: local-path PVC requests are not hard quotas and S3 archive growth is not automatically capped. Logs retain seven days (emulator-configured event bound also applies). Outbox retries/dead letters and historic failed receipts remain inspectable. See floci-assessment.md and advanced.md for exact backup, ordering, deduplication and rollback limits. Reopen the dashboard with the launcher after manager replacement invalidates its previous session.
+## Optional Floci pause/resume
+
+Floci is optional and local-only. If its delivery layer is enabled and host
+memory needs to be reclaimed, pause delivery through the dashboard first, then
+scale only the owned optional deployment:
+
+```powershell
+kubectl --kubeconfig work/cloudops.kubeconfig --context kind-cloudops `
+  -n cloudops-services scale deployment/floci --replicas=0
+
+# After resuming, re-enable integration in the dashboard, then:
+kubectl --kubeconfig work/cloudops.kubeconfig --context kind-cloudops `
+  -n cloudops-services scale deployment/floci --replicas=1
+kubectl --kubeconfig work/cloudops.kubeconfig --context kind-cloudops `
+  -n cloudops-services rollout status deployment/floci --timeout=120s
+```
+
+The Floci PVC is retained. No host AWS endpoint, cloud credential, default
+AWS CLI or unallowlisted Boto3 client is used. Default kindnet egress is not
+claimed to be a firewall; the source-level endpoint guards remain fail-closed.
+
+## Sequential Phase 10 experiments
+
+Install benchmark-only pins once, after the normal `.venv` setup:
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -m pip install --requirement requirements-benchmark.lock.txt
+```
+
+Confirm a read-only platform health report before starting. Run one matrix
+family at a time; never run Locust, a second matrix process or another
+mutating verifier concurrently:
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -m scripts.benchmark_matrix --only scaling --repetitions 3
+.\.venv\Scripts\python.exe -X utf8 -m scripts.benchmark_matrix --only routing --repetitions 3
+.\.venv\Scripts\python.exe -X utf8 -m scripts.benchmark_matrix --only healing --repetitions 3
+.\.venv\Scripts\python.exe -X utf8 -m scripts.benchmark_matrix --only integrated --repetitions 3
+```
+
+The matrix lock, `work/benchmark-matrix.json`, per-run directory and raw
+Locust/telemetry artifacts support interruption and resume. Completed,
+cleanup-clean cells are skipped; failed, incomplete and censored attempts are
+retained. Do not remove `results/benchmarks` to make a matrix appear complete.
+The short pilot is only a harness smoke check:
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -m scripts.benchmark --scenario pilot --configuration fixed --repetition 1
+```
+
+It is not a comparison or Phase 10 acceptance gate. Exact schedules, valid
+metric definitions, three-repetition requirements and no-fabrication rules are
+in [benchmark methodology](benchmark-methodology.md). Export already-saved
+results without contacting Kubernetes:
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -m benchmarks.report --root results\benchmarks
+```
+
+If a run needs to stop, create the exact scoped flag and wait for the runner to
+exit before clearing it:
+
+```powershell
+New-Item work\benchmarks.stop -ItemType File -Force
+# after the runner has exited:
+Remove-Item -LiteralPath work\benchmarks.stop -Force
+```
 
 ## Stop without deleting data
 
-Stop active demonstration traffic and disarm its fault window through the dashboard; wait for normal readiness. Exit the access process with Ctrl-C, or create its scoped stop flag:
+Use the wrapper after stopping active demonstration traffic where possible:
 
 ```powershell
-New-Item work/local-access.stop -ItemType File -Force
+.\scripts\Stop-CloudOps.ps1
 ```
 
-Only tunnels created by that process are closed. Independently opened tunnels require Ctrl-C in their own terminals. To stop cluster workloads while retaining node files/PVCs:
+`stop` first attempts authenticated manager operations quietly: stop controlled
+traffic, disable the fault window and restore fixed two replicas. It then asks
+the verified access helper to exit through `work/local-access.stop`, and stops
+only running, label-verified owned node containers with `docker stop --time 30`.
+It never kills an arbitrary listener/PID, deletes a PVC, deletes the kind
+cluster or touches unrelated containers. The sanitized
+`work/platform-stop-recovery.json` record is retained.
+
+If the manager Secret/API is unavailable or any cleanup request fails, the
+command returns `ok: false` with a warning and does not claim that traffic or a
+fault window was disarmed. Resume the platform, inspect the record, and verify
+the manager state before new fault/benchmark work. A helper PID that cannot be
+proven owned is left untouched.
+
+For an emergency helper-only exit, the same scoped flag can be created
+manually; independently opened tunnels still require their own Ctrl+C:
 
 ```powershell
-.venv/Scripts/python.exe -c "from scripts import manage; manage.require_owner()"
-docker stop --time 30 cloudops-worker cloudops-worker2 cloudops-control-plane
+New-Item work\local-access.stop -ItemType File -Force
 ```
 
-Docker Desktop may remain running; unrelated containers are untouched. Resume using the instructions above. Cleanup.ps1 explicitly deletes the project cluster and is for intentional removal. Back up wanted records first. Development sleep inhibition is temporary and process-scoped; permanent Windows power settings are unchanged.
+`Cleanup.ps1` is intentionally destructive: it deletes the owned kind cluster
+and can remove local-path state. It is not part of normal stop, restart or
+benchmark reset. Back up wanted records first.
+
+## Sleep and lid boundary
+
+Long runs should use AC power with the laptop lid open, or a verified
+process-scoped keep-awake helper whose heartbeat is recorded in
+`work/phase10-keepawake.status`. This guard is conditional, temporary and must
+be released after the run. Do not change permanent Windows lid-close or
+`powercfg` settings. If sleep/suspend interrupts a run, retain it as
+interrupted and resume the matrix rather than treating it as valid evidence.

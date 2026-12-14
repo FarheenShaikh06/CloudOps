@@ -4,7 +4,21 @@ Updated 2026-12-14 PKT.
 
 ## Current checkpoint
 
-**Phases 1–9 are verified.** Phase 7 commit ccbc43d and Phase 8 commit 991f979 follow Phase 6 41edcd9; this Phase 9 milestone contains the final implementation/evidence. The full authorization is docs/phase7-9-request.md. Core/UI, resource and emulator contracts preceded optional integration. Stop before comprehensive Phase 10 benchmarks and academic deliverables.
+Phase 10–11 work started on 2026-12-14 PKT under docs/phase10-11-request.md, superseding the earlier Phase 9 stop. No new final-completion claim is made yet. Initial inspection found the existing three nodes and all project pods Ready, manager 0.9.4 and Floci still running, with a clean Git tree at Phase 9 commit 8d82c97. A new temporary sleep-inhibition process is active (work/phase10-keepawake.status/heartbeat); no permanent power setting was changed. Independent audits and benchmark implementation follow; shared mutations and benchmark runs remain centrally serialized.
+
+**Phases 1–9 are verified.** Phase 7 ccbc43d, Phase 8 991f979 and Phase 9 8d82c97 remain retained milestones. Current authorization continues through Phase 11 under docs/phase10-11-request.md. Academic report, slides and recording remain deferred.
+
+## Phase 10 — development checkpoint, not complete
+
+The existing manager/router now run cloudops-runtime:0.10.0. The original three kind nodes, sample image, monitoring and PVCs remain. Audit fixes durably repair interrupted scaling-mode transitions, distinguish native restart evidence from expiring faults, retain replica-history gaps, serialize backup/import/retry actions, paginate historical cloud backfill, fail closed on stale router data, add bounded liveness probes and enforce restricted Pod Security in the Floci namespace. Formal benchmarks have not yet started; no comparative improvement is claimed.
+
+Actual updated-core gates passed: 18 routing, 13 scaling, 40 monitoring and 7 TLS/RBAC checks. Fixed/custom/HPA ownership, actual custom and HPA two-to-four-to-two changes, dynamic routing and SQLite persistence after manager replacement passed. The latest Python suite passed 157 tests with one Windows symlink privilege skip and one existing dependency deprecation warning. Nine additional live storage/security checks passed, including actual Linux symlink escape refusal, readiness/liveness configuration, restricted namespace policy, authenticated artifact reads, exact CSV hashes and pilot persistence after manager replacement. See evidence/phase10-*-regression.json, phase10-development-unit-tests.xml and phase10-benchmark-storage.json.
+
+The host-only Locust harness saves every request, actual pod identity, workload stages, telemetry, conditions and incident/action/decision histories. A resumable exclusive matrix plans 63 sequential primary trials (9 scaling, 9 routing, 42 healing and 3 integrated) with three repetitions, bounded loads and retained unfavorable/failed attempts. Calculation, export, immutable API/SQLite/PVC artifact storage, Evaluation UI and optional outbox archival are implemented. One actual early 20-second smoke pilot measured 166 non-warmup requests, zero failures and p95 133.704 ms; it is excluded from comparative groups. Its ten actual artifacts were imported, read back and verified byte-for-byte in local S3 (phase10-pilot-import.json). The updated core retained that report/CSV after a manager replacement.
+
+Remaining gates include the actual repeated comparisons, integrated delivery/dashboard checkpoints, populated graphs/UI inspection, final regressions, full lifecycle restart/persistence and clean-checkout verification, all-row audit and final publication. The source-only audit draft enumerates 142 mandatory checklist items and explicitly retains pending work. Host lifecycle scripts are unit tested; a direct script check from another working directory passed, but live stop/start has not yet been exercised. The temporary sleep guard heartbeat remains active. No permanent power setting changed.
+
+Three coordinated sub-agents used available gpt-5.6-luna with max reasoning because the catalog had no literal “Luna Max 5.6” entry: infrastructure/lifecycle audit and scripts; engine/API audit and benchmark persistence; benchmark methodology, Evaluation UI and exporters. Primary review corrected helper PID/entry-point ownership, UI imports/null handling, censor labels, transition/recovery attribution and integration acceptance. Shared deployments, live tests and all experiments remain centrally serialized.
 
 ## Phase 9 — verified
 

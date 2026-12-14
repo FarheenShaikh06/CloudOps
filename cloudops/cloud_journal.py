@@ -54,17 +54,25 @@ class CloudJournal:
                     END""")
 
     def backfill(self):
-        """Archive actual pre-integration history without notifying old failures."""
-        if self.store.get("cloud_backfill_v1", False):
-            return
+        """Resume bounded pages of retained history; old records never notify."""
+        state=self.store.get('cloud_backfill_v2',{})
+        if state.get('done'):return
         with self.store.connection() as db:
+            if not state:
+                state={'bounds':{t:db.execute('SELECT coalesce(max(id),0) FROM '+t).fetchone()[0] for t in ('incidents','actions','decisions','events')},'cursors':{}}
             for table in ("incidents", "actions", "decisions", "events"):
-                rows = self.store.records(table,limit=100)["items"]
+                cursor=state['cursors'].get(table,0);bound=state['bounds'][table]
+                rows=[dict(r) for r in db.execute('SELECT * FROM '+table+' WHERE id>? AND id<=? ORDER BY id LIMIT 100',(cursor,bound))]
                 for row in rows:
-                    if table == "decisions" and row["actor"] == "cloudops-observer":
-                        continue
+                    for field in ('data','payload','inputs'):
+                        if field in row:row[field]=json.loads(row[field])
+                    if table=='decisions' and (row['actor']=='cloudops-observer' or row['current']==row['desired'] and not row['outcome'].startswith('failed')):continue
+                    if db.execute('SELECT 1 FROM cloud_outbox WHERE event_id=? OR event_id=? OR event_id LIKE ? LIMIT 1',
+                        (f'history:{table}:{row["id"]}',f'{table}:{row["id"]}',f'{table}:{row["id"]}:%')).fetchone():continue
                     self._enqueue(db, f"history:{table}:{row['id']}",table,row,False)
-            db.execute("INSERT INTO settings VALUES('cloud_backfill_v1','true') ON CONFLICT(key) DO UPDATE SET value='true'")
+                state['cursors'][table]=rows[-1]['id'] if rows else bound
+            state['done']=all(state['cursors'].get(t,0)>=bound for t,bound in state['bounds'].items())
+            db.execute("INSERT INTO settings VALUES('cloud_backfill_v2',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",(json.dumps(state),))
 
     @staticmethod
     def _enqueue(db, event_id, kind, record, notify):
@@ -126,6 +134,7 @@ class CloudJournal:
     def status(self):
         with self.store.connection() as db:
             return {"outbox":{r[0]:r[1] for r in db.execute("SELECT state,count(*) FROM cloud_outbox GROUP BY state")},
+                "backfill":self.store.get('cloud_backfill_v2',{}),
                 "processed":db.execute("SELECT count(*) FROM cloud_processed").fetchone()[0],
                 "receipts":[dict(r) for r in db.execute("SELECT * FROM cloud_receipts ORDER BY received_at DESC LIMIT 20")],
                 "notifications":[{**dict(r),"stages":json.loads(r["stages"])} for r in db.execute("SELECT event_id,created_at,stages FROM cloud_outbox WHERE json_extract(stages,'$.sns') IS NOT NULL ORDER BY created_at DESC LIMIT 20")],

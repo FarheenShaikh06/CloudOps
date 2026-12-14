@@ -209,12 +209,13 @@ export function CloudServices({ run, busy }) {
                   <td>{number(o.size, 0)}</td>
                   <td className="nowrap">{date(o.modified_at)}</td>
                   <td>
+                    {o.download_path && (!o.key.endsWith('.json') || o.size>131072) ? <a className="text-link" href={o.download_path} target="_blank" rel="noreferrer">Download artifact</a> :
                     <button
                       className="text-link"
                       onClick={() => inspect(o.key)}
                     >
                       Inspect archive
-                    </button>
+                    </button>}
                   </td>
                 </tr>
               ))}

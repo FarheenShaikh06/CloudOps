@@ -1,13 +1,20 @@
 # Consolidated architecture
 
-Phases 2–9 are verified; actual gates and evidence are tracked in PROJECT_STATUS.md. The central API, collectors, testing, advanced recovery and optional outbox worker share the existing singleton manager, Lease and SQLite. React and Swagger assets are served locally by that container. The original three-node core remains in place. Floci was added only after verified backend/UI, resource and service-contract gates. Formal benchmarks remain Phase 10.
+Phases 2–9 are verified; Phase 10 evaluation and Phase 11 finalization are in progress. Actual gates and evidence are tracked in PROJECT_STATUS.md. The central API, collectors, testing, advanced recovery and optional outbox worker share the existing singleton manager, Lease and SQLite. React and Swagger assets are served locally by that container. The original three-node core remains in place. Floci was added only after verified backend/UI, resource and service-contract gates.
 
 ```mermaid
 flowchart TD
   User[Local browser] --> UI[React dashboard - seven core pages plus Cloud Services]
   UI --> API[FastAPI API and static UI - shared manager]
   Traffic[Bounded HTTP traffic - running verification scripts] --> Proxy[Direct pod router - RR least-active adaptive]
-  Locust[Locust comparisons - future phase 10] --> Proxy
+  Locust[Sequential host Locust trials - real request CSV and telemetry JSONL] --> Proxy
+  Locust --> Results[Immutable measured reports and comparison exports]
+  Results -->|Authenticated bounded imports and SHA256 artifacts| API
+  Results --> Figures[Host matplotlib comparison graphs]
+  Figures -->|Actual PNG and SVG artifacts| API
+  API --> Benchmarks[Benchmark index and artifact storage on manager PVC]
+  Benchmarks --> DB
+  Benchmarks --> Outbox
   subgraph Laptop[Windows laptop - Docker Desktop Linux WSL2]
     subgraph Kind[Dedicated kind cloudops cluster - phase 2]
       CP[Control plane - Kubernetes API and kubelet]

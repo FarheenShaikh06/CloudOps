@@ -135,7 +135,7 @@ spec:
             claimName: cloudops-manager-data
       containers:
         - name: manager
-          image: cloudops-runtime:0.9.4
+          image: cloudops-runtime:0.10.0
           imagePullPolicy: Never
           command: [python, -m, cloudops.manager]
           ports:
@@ -192,6 +192,13 @@ spec:
               port: http
             periodSeconds: 3
             timeoutSeconds: 3
+          livenessProbe:
+            httpGet:
+              path: /health/live
+              port: http
+            timeoutSeconds: 3
+            periodSeconds: 10
+            failureThreshold: 6
 ---
 apiVersion: v1
 kind: Service

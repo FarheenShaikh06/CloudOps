@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "kind": "phase10-infra-readonly",
+  "observed_at": "2026-12-14T13:06:27.5616030Z",
+  "scope": {
+    "read_only": true,
+    "mutations": false,
+    "workload_generation": false,
+    "fault_injection": false,
+    "secret_values_collected": false,
+    "owner_check": "scripts.manage.require_owner() passed",
+    "commands": "scripts.manage.KUBE with repository kubeconfig and explicit kind-cloudops context"
+  },
+  "context": {
+    "kubeconfig": "work/cloudops.kubeconfig (path only; contents not recorded)",
+    "context": "kind-cloudops",
+    "client_version": "v1.34.1",
+    "server_version": "v1.34.11",
+    "kind_topology": "one control plane and two workers"
+  },
+  "cluster": {
+    "nodes": [
+      {"name": "cloudops-control-plane", "role": "control-plane", "ready": true, "memory_pressure": false, "disk_pressure": false, "pid_pressure": false, "kubelet": "v1.34.11", "allocatable_cpu": "12", "allocatable_memory": "3841240Ki"},
+      {"name": "cloudops-worker", "role": "workload", "ready": true, "memory_pressure": false, "disk_pressure": false, "pid_pressure": false, "kubelet": "v1.34.11", "allocatable_cpu": "12", "allocatable_memory": "3841240Ki"},
+      {"name": "cloudops-worker2", "role": "workload", "ready": true, "memory_pressure": false, "disk_pressure": false, "pid_pressure": false, "kubelet": "v1.34.11", "allocatable_cpu": "12", "allocatable_memory": "3841240Ki"}
+    ],
+    "ready_node_count": 3,
+    "control_plane_count": 1,
+    "workload_worker_count": 2
+  },
+  "namespaces": [
+    {"name": "cloudops", "pod_security_enforce": "restricted", "pod_security_enforce_version": "v1.34"},
+    {"name": "cloudops-management", "pod_security_enforce": "restricted", "pod_security_enforce_version": null},
+    {"name": "cloudops-monitoring", "pod_security_enforce": "restricted", "pod_security_enforce_version": null},
+    {"name": "cloudops-services", "pod_security_enforce": null, "pod_security_enforce_version": null}
+  ],
+  "deployments": [
+    {"namespace": "cloudops", "name": "cloudops-sample", "desired": 2, "ready": 2, "available": 2, "image": "cloudops-sample:0.1.0"},
+    {"namespace": "cloudops-management", "name": "cloudops-manager", "desired": 1, "ready": 1, "available": 1, "image": "cloudops-runtime:0.9.4"},
+    {"namespace": "cloudops-management", "name": "cloudops-router", "desired": 1, "ready": 1, "available": 1, "image": "cloudops-runtime:0.4.2"},
+    {"namespace": "cloudops-monitoring", "name": "prometheus", "desired": 1, "ready": 1, "available": 1, "image": "docker.io/prom/prometheus@sha256:d186bac2228c7c13e8e5f882c19239eaea083061282dc8e9586450fcea049bc9"},
+    {"namespace": "cloudops-monitoring", "name": "metrics-server", "desired": 1, "ready": 1, "available": 1, "image": "registry.k8s.io/metrics-server/metrics-server@sha256:4dbfba731a021437b4cab5ba2092569edbd898030c27d10c6ec85e03b63789f6"},
+    {"namespace": "cloudops-services", "name": "floci", "desired": 1, "ready": 1, "available": 1, "image": "cloudops-floci:2.6.0"}
+  ],
+  "pods": [
+    {"namespace": "cloudops", "name": "cloudops-sample-548f5c777-j5627", "phase": "Running", "ready": true, "restarts": 0, "node": "cloudops-worker2"},
+    {"namespace": "cloudops", "name": "cloudops-sample-548f5c777-vzv5x", "phase": "Running", "ready": true, "restarts": 0, "node": "cloudops-worker"},
+    {"namespace": "cloudops-management", "name": "cloudops-manager-5c4c4b454c-bvp8x", "phase": "Running", "ready": true, "restarts": 0, "node": "cloudops-worker"},
+    {"namespace": "cloudops-management", "name": "cloudops-router-74b4cdddfc-dg89s", "phase": "Running", "ready": true, "restarts": 1, "node": "cloudops-worker"},
+    {"namespace": "cloudops-monitoring", "name": "prometheus-5b6d446655-jw52d", "phase": "Running", "ready": true, "restarts": 0, "node": "cloudops-worker2"},
+    {"namespace": "cloudops-monitoring", "name": "metrics-server-6b8c8f5648-tjmvr", "phase": "Running", "ready": true, "restarts": 0, "node": "cloudops-worker2"},
+    {"namespace": "cloudops-services", "name": "floci-7fd94d5877-7vclc", "phase": "Running", "ready": true, "restarts": 0, "node": "cloudops-worker"}
+  ],
+  "endpoint_slices": {
+    "sample_service_ready_endpoints": 2,
+    "sample_service_ready_nodes": ["cloudops-worker", "cloudops-worker2"],
+    "all_project_service_endpoints_ready": true
+  },
+  "monitoring": {
+    "prometheus_ready_http": 200,
+    "active_targets": 7,
+    "target_jobs": {"cloudops-app": 2, "cloudops-router": 1, "kubelet-resource": 3, "prometheus": 1},
+    "target_health_up": {"cloudops-app": 2, "cloudops-router": 1, "kubelet-resource": 3, "prometheus": 1},
+    "up_vector_series": 7,
+    "up_vector_all_one": true,
+    "application_request_metric_series": 8,
+    "application_request_metric_sample": {"successful_200_series": 4, "validation_422_series": 2, "denied_403_series": 2},
+    "metrics_api": {
+      "nodes_items": 3,
+      "project_pod_items": 7,
+      "fresh_observation_window": "timestamps observed within the read-only snapshot at 2026-12-14T13:06Z",
+      "resource_api_kind": "metrics.k8s.io/v1beta1"
+    }
+  },
+  "http_checks": {
+    "sample": {"/health/live": 200, "/health/ready": 200, "/identity": 200, "/metrics": 200},
+    "router": {"/health/ready": 200, "/metrics": 200},
+    "manager": {"/health/ready": 200, "/health/live": 404, "/docs": 200, "/openapi.json": 200},
+    "prometheus": {"/-/ready": 200, "/api/v1/targets": 200},
+    "metrics_server": {"/readyz": 200},
+    "floci": {"/_floci/health": 200},
+    "manager_security": {"unauthenticated_public_api": 401, "unauthenticated_admin_api": 403, "disallowed_origin": 403}
+  },
+  "rbac_checks": {
+    "syntax": "kubectl auth can-i ... get pods --subresource=log",
+    "manager_in_cloudops": {"get_pods": "yes", "list_pods": "yes", "delete_pods": "yes", "get_pods_log": "yes", "get_secrets": "no", "patch_unrelated_deployment": "no", "patch_cloudops_sample_scale": "yes", "get_nodes": "yes"},
+    "router_in_cloudops": {"get_endpointslices": "yes", "list_endpointslices": "yes", "watch_endpointslices": "yes", "get_pods": "yes", "get_pods_log": "no", "get_secrets": "no"},
+    "observer_in_cloudops": {"get_pods": "yes", "list_endpointslices": "yes", "get_pods_log": "no", "delete_pods": "no", "patch_sample_scale": "no", "get_secrets": "no"},
+    "sample_service_account": {"get_pods": "no", "get_secrets": "no", "list_nodes": "no"},
+    "prometheus_service_account": {"list_pods": "yes", "watch_pods": "yes", "get_nodes": "yes", "get_pods_log": "no", "get_secrets": "no"},
+    "metrics_server_service_account": {"list_pods": "yes", "watch_pods": "yes", "get_nodes": "yes", "get_pods_log": "no", "get_secrets": "no"}
+  },
+  "hard_boundaries": {
+    "network_policies_in_cluster": 0,
+    "resource_quotas_in_cloudops_namespaces": 0,
+    "limit_ranges_in_cloudops_namespaces": 0,
+    "hpa_objects": 0,
+    "pvc_status": {"cloudops-manager-data": "Bound", "prometheus-data": "Bound", "floci-data": "Bound"},
+    "storage_class": "standard/local-path, reclaimPolicy=Delete",
+    "observed_router_restart_count": 1,
+    "recent_warning_events_exist": true
+  },
+  "source_findings": [
+    {"path": "infra/manager/resources.yaml:182-194", "finding": "manager has startup/readiness probes but no livenessProbe"},
+    {"path": "infra/router/resources.yaml:120-130", "finding": "router has startup/readiness probes but no livenessProbe"},
+    {"path": "infra/floci/resources.yaml:1-7", "finding": "cloudops-services namespace has no Pod Security enforce label"},
+    {"path": "scripts/Setup.ps1:2-5", "finding": "setup invokes global python rather than the repository .venv interpreter"},
+    {"path": "scripts/Deploy.ps1:3-8", "finding": "deployment invokes global python and covers only core create/build/deploy/verify"},
+    {"path": "docs/operations.md:37-50", "finding": "documented first-install sequence does not itself deploy monitoring or router"},
+    {"path": "cloudops/manager/service.py:336-370; cloudops/router/service.py:229-236", "finding": "manager/router expose readiness but no live endpoint; current live /health/live returns 404"},
+    {"path": "cloudops/manager/__main__.py:3; cloudops/router/__main__.py:3", "finding": "bounded API concurrency is configured (manager 32, router 64)"}
+  ],
+  "evidence_boundaries": [
+    "This artifact is a read-only live snapshot and does not certify scale transitions, faults, restart persistence, or performance benchmarks.",
+    "Historical phase evidence is retained separately, including failed attempts; no historical success was relabeled as this snapshot.",
+    "No secret, kubeconfig content, token, certificate body, pod UID, or private log was saved here.",
+    "No NetworkPolicy enforcement was observed; exact local SDK endpoint guards remain a source-level boundary and kindnet egress isolation is not claimed."
+  ]
+}

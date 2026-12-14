@@ -6,6 +6,7 @@ RUN pip install --no-cache-dir --timeout 90 --retries 3 -r requirements-runtime.
 COPY requirements-floci.lock.txt .
 RUN pip install --no-cache-dir --timeout 90 --retries 3 -r requirements-floci.lock.txt
 COPY cloudops ./cloudops
+COPY benchmarks/__init__.py benchmarks/analysis.py ./benchmarks/
 COPY dashboard/dist ./dashboard
 USER 10001:10001
 CMD ["python", "-m", "cloudops.router"]

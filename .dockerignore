@@ -9,3 +9,6 @@
 !dashboard/
 !dashboard/dist/
 !dashboard/dist/**
+!benchmarks/
+!benchmarks/__init__.py
+!benchmarks/analysis.py

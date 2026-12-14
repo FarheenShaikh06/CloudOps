@@ -1,0 +1,42 @@
+{
+  "observed_at": "2026-12-14T13:54:52.668470+00:00",
+  "passed": true,
+  "checks": [
+    {
+      "name": "cloudops-manager actual readiness and liveness probes configured",
+      "passed": true
+    },
+    {
+      "name": "cloudops-router actual readiness and liveness probes configured",
+      "passed": true
+    },
+    {
+      "name": "Floci namespace enforces restricted Pod Security",
+      "passed": true
+    },
+    {
+      "name": "Actual Linux symlink cannot escape artifact root",
+      "passed": true
+    },
+    {
+      "name": "Benchmark reads require administrator authentication",
+      "passed": true
+    },
+    {
+      "name": "Actual pilot report survives manager replacement",
+      "passed": true
+    },
+    {
+      "name": "Stored request CSV retains exact recorded SHA256",
+      "passed": true
+    },
+    {
+      "name": "Artifact response is safe attachment",
+      "passed": true
+    },
+    {
+      "name": "Invalid artifact extension rejected",
+      "passed": true
+    }
+  ]
+}

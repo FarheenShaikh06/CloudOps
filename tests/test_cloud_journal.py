@@ -57,3 +57,18 @@ def test_routine_scaling_observations_do_not_fill_the_archive(tmp_path):
     change=store.decision('cloudops-scaler','custom',2,3,'scale fixture',{})
     store.finish(change,'verified_ready')
     assert journal.pending()[0]['record']['desired']==3
+
+
+def test_backfill_paginates_all_retained_history_and_resumes_without_old_notifications(tmp_path):
+    path=tmp_path/'history.db';store=Store(path)
+    for index in range(250):store.event('pre-integration-fixture',{'index':index})
+    journal=CloudJournal(store);journal.backfill()
+    assert journal.status()['backfill']['cursors']['events']==100
+    reopened=CloudJournal(Store(path))
+    reopened.backfill();reopened.backfill()
+    assert reopened.status()['backfill']['done']
+    with store.connection() as db:
+        rows=db.execute("SELECT event_id,notify FROM cloud_outbox WHERE event_id LIKE 'history:events:%'").fetchall()
+    assert len(rows)==250 and all(row['notify']==0 for row in rows)
+    reopened.backfill()
+    assert reopened.status()['outbox']['pending']==250
