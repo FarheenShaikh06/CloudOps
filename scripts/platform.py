@@ -836,7 +836,8 @@ def _rbac_report() -> dict[str, Any]:
         ("observer_get_secrets", "get", "secrets", "cloudops", "system:serviceaccount:cloudops:cloudops-observer", "no", None),
         ("observer_delete_pods", "delete", "pods", "cloudops", "system:serviceaccount:cloudops:cloudops-observer", "no", None),
         ("manager_get_pod_logs", "get", "pods", "cloudops", "system:serviceaccount:cloudops-management:cloudops-manager", "yes", "log"),
-        ("manager_delete_pods", "delete", "pods", "cloudops", "system:serviceaccount:cloudops-management:cloudops-manager", "no", None),
+        ("manager_delete_workload_pods", "delete", "pods", "cloudops", "system:serviceaccount:cloudops-management:cloudops-manager", "yes", None),
+        ("manager_cannot_delete_system_pods", "delete", "pods", "kube-system", "system:serviceaccount:cloudops-management:cloudops-manager", "no", None),
     ]
     rows = []
     passed = True
@@ -846,8 +847,10 @@ def _rbac_report() -> dict[str, Any]:
             # Kubernetes' supported syntax is --subresource=log, not pods/log.
             args.append("--subresource=" + subresource)
         args.extend(["-n", namespace, "--as", subject])
-        observed = run_command(args, timeout=30, quiet=True).strip().lower()
-        ok = observed == expected
+        reply = subprocess.run([str(a) for a in args], cwd=manage.ROOT,
+                               capture_output=True, text=True, timeout=30)
+        observed = reply.stdout.strip().lower()
+        ok = observed == expected and reply.returncode == (0 if expected == 'yes' else 1)
         passed = passed and ok
         rows.append({"name": name, "expected": expected, "observed": observed, "passed": ok})
     return {"passed": passed, "checks": rows}

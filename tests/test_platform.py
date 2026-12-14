@@ -8,6 +8,22 @@ import pytest
 from scripts import platform as lifecycle
 
 
+def test_rbac_expected_denials_use_exit_one_without_becoming_command_errors(monkeypatch):
+    from types import SimpleNamespace
+    def reply(args,**kwargs):
+        deny='secrets' in args or ('delete' in args and ('cloudops-observer' in ' '.join(args) or 'kube-system' in args))
+        return SimpleNamespace(stdout='no\n' if deny else 'yes\n',returncode=1 if deny else 0)
+    monkeypatch.setattr(lifecycle.subprocess,'run',reply)
+    result=lifecycle._rbac_report()
+    assert result['passed'] and len(result['checks'])==6
+
+
+def test_rbac_transport_failure_is_never_mistaken_for_expected_denial(monkeypatch):
+    from types import SimpleNamespace
+    monkeypatch.setattr(lifecycle.subprocess,'run',lambda *a,**kw:SimpleNamespace(stdout='no',returncode=2))
+    assert not lifecycle._rbac_report()['passed']
+
+
 def _inspect_item(name, *, cluster="cloudops", role=None, running=False):
     return {
         "Name": "/" + name,

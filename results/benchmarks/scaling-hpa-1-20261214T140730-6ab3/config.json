@@ -1,0 +1,47 @@
+{
+  "host": "http://127.0.0.1:18085",
+  "path": "/work?delay_ms=200&cpu_ms=5",
+  "stages": [
+    {
+      "name": "warmup",
+      "seconds": 30,
+      "users": 1
+    },
+    {
+      "name": "normal",
+      "seconds": 30,
+      "users": 1
+    },
+    {
+      "name": "ramp",
+      "seconds": 30,
+      "users": 4
+    },
+    {
+      "name": "spike",
+      "seconds": 30,
+      "users": 12
+    },
+    {
+      "name": "heavy",
+      "seconds": 60,
+      "users": 12
+    },
+    {
+      "name": "decreasing",
+      "seconds": 30,
+      "users": 3
+    },
+    {
+      "name": "quiet",
+      "seconds": 150,
+      "users": 0
+    }
+  ],
+  "warmup_seconds": 30,
+  "wait_seconds": 0.05,
+  "seed": 20261215,
+  "requests_csv": "C:\\Users\\hp\\Documents\\Codex\\2026-12-13\\https-github-com-goharbor-harbor-https\\outputs\\CloudOps\\results\\benchmarks\\scaling-hpa-1-20261214T140730-6ab3\\requests.csv",
+  "started_json": "C:\\Users\\hp\\Documents\\Codex\\2026-12-13\\https-github-com-goharbor-harbor-https\\outputs\\CloudOps\\results\\benchmarks\\scaling-hpa-1-20261214T140730-6ab3\\started.json",
+  "finished_json": "C:\\Users\\hp\\Documents\\Codex\\2026-12-13\\https-github-com-goharbor-harbor-https\\outputs\\CloudOps\\results\\benchmarks\\scaling-hpa-1-20261214T140730-6ab3\\finished.json"
+}

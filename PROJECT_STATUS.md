@@ -1,6 +1,6 @@
 # CloudOps project status
 
-Updated 2026-12-14 PKT.
+Updated 2026-12-15 PKT.
 
 ## Current checkpoint
 
@@ -9,6 +9,10 @@ Phase 10–11 work started on 2026-12-14 PKT under docs/phase10-11-request.md, s
 **Phases 1–9 are verified.** Phase 7 ccbc43d, Phase 8 991f979 and Phase 9 8d82c97 remain retained milestones. Current authorization continues through Phase 11 under docs/phase10-11-request.md. Academic report, slides and recording remain deferred.
 
 ## Phase 10 — development checkpoint, not complete
+
+Resumed on 2026-12-15 PKT after a chat interruption. All nine scaling trials finished independently and remain retained (three each fixed/HPA/custom), with zero measured request failures in those trials. Mean per-run p95 was 417.459 ms fixed (sample SD 3.880), 429.557 ms HPA (45.227) and 412.348 ms custom (109.080); the substantial custom variability does not support a general superiority claim. HPA/custom each reached four observed replicas and returned to two. Routing, healing and integrated comparisons remain pending. The resumed read-only health gate passed with original node UIDs, all project deployments ready, seven scrape targets, resource metrics, HTTP access and actual RBAC allow/deny checks. An initial lifecycle check incorrectly raised on an expected `kubectl auth can-i` exit 1 and incorrectly expected the healer's workload-namespace pod delete permission to be denied; the checker now verifies that required permission and denies kube-system deletion. No RBAC permission was changed. Both failures remain in phase10-resume-health-initial.json, the corrected snapshot in phase10-resume-health.json, and all 15 lifecycle unit tests passed.
+
+The temporary guard was renewed with overlap before releasing the older guard; work/phase10-resume-keepawake-heartbeat.json is the active heartbeat. No permanent power setting changed. Follow-up sub-agent turns hit a service usage limit; their completed contributions remain, while the primary continues outstanding work without claiming those incomplete reviews passed.
 
 The existing manager/router now run cloudops-runtime:0.10.0. The original three kind nodes, sample image, monitoring and PVCs remain. Audit fixes durably repair interrupted scaling-mode transitions, distinguish native restart evidence from expiring faults, retain replica-history gaps, serialize backup/import/retry actions, paginate historical cloud backfill, fail closed on stale router data, add bounded liveness probes and enforce restricted Pod Security in the Floci namespace. Formal benchmarks have not yet started; no comparative improvement is claimed.
 

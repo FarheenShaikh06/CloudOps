@@ -18,6 +18,8 @@ Local cloud-native infrastructure management for CE408. Kubernetes and the custo
 - [Setup, benchmark extras and sequential Phase 10 matrix](docs/setup.md)
 - [Launching and stopping the local platform](docs/operations.md)
 - [Safe Windows lifecycle command details](docs/platform-lifecycle.md)
+- [Acknowledgements and project tools](docs/acknowledgements.md)
+- [Troubleshooting and observed failures](docs/troubleshooting.md)
 - [Advanced rollback, policies and resource analysis](docs/advanced.md)
 
 For the existing platform, start with [setup and lifecycle instructions](docs/setup.md), run the read-only health check, then use `.\scripts\Start-CloudOps.ps1 --dashboard`. React and Swagger assets run in the existing manager container; no CDN or frontend container is required. A normal start preserves the working cluster, node identities and PVCs.
