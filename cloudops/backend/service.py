@@ -15,6 +15,9 @@ from cloudops.manager.store import utcnow
 from .security import Security, Login, Ticket, authenticated
 from .testing import Testing, WindowConfig, FaultConfig
 from .workloads import Workloads, TrafficConfig
+from cloudops.integrations import Integrations
+from cloudops.manager.advanced import AdvancedPolicy
+from pydantic import Field
 
 
 class Envelope(BaseModel):
@@ -57,6 +60,7 @@ class Backend:
         self.testing, self.workloads = Testing(engine), Workloads(engine.store)
         self.cached, self.cached_at, self.cache_lock = None, 0, asyncio.Lock()
         self.router_instance = None
+        self.integrations = Integrations(engine)
 
     def gather(self):
         infrastructure = self.e.monitor.snapshot()
@@ -334,5 +338,116 @@ async def benchmarks():
 
 
 @api.get("/integrations", response_model=Envelope, tags=["Integrations"])
-async def integrations():
-    return envelope({"enabled": False, "state": "deferred", "reason": "Phase 9 follows verified backend/dashboard integration"})
+async def integrations(request: Request, category: Literal["all","incidents","actions","events","decisions","backups","benchmarks"] = "all",page_token:str|None=Query(default=None,max_length=2048)):
+    state = await asyncio.to_thread(request.app.state.backend.integrations.status,category,page_token)
+    return envelope(state, available=state["connected"], reason=state.get("error") or ("integration_disabled" if not state["enabled"] else None))
+
+
+class IntegrationConfig(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    enabled: bool
+    confirm: Literal[True]
+
+
+class ConfirmOperation(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    confirm: Literal[True]
+
+
+@api.put("/integrations/config", response_model=Envelope, tags=["Integrations"])
+async def integration_config(body: IntegrationConfig, request: Request):
+    engine = request.app.state.engine
+    if body.enabled and not request.app.state.backend.integrations.cloud:
+        raise HTTPException(409,"Local emulator endpoint is not configured")
+    async with engine.lock:
+        if not engine.owns():
+            raise HTTPException(409,"Controller lease unavailable")
+        engine.store.set("local_cloud_enabled",body.enabled)
+        engine.store.event("local_cloud_policy_changed",{"enabled":body.enabled})
+    return envelope({"enabled":body.enabled})
+
+
+@api.post("/integrations/backup", response_model=Envelope, tags=["Integrations"])
+async def integration_backup(body: ConfirmOperation, request: Request):
+    integration = request.app.state.backend.integrations
+    if not integration.enabled:
+        raise HTTPException(409,"Optional local cloud is disabled")
+    return envelope(await asyncio.to_thread(integration.backup))
+
+
+@api.post("/integrations/retry", response_model=Envelope, tags=["Integrations"])
+async def integration_retry(body: ConfirmOperation, request: Request):
+    return envelope({"requeued":request.app.state.backend.integrations.journal.retry_failed()})
+
+
+@api.get("/integrations/archive", response_model=Envelope, tags=["Integrations"])
+async def integration_archive(request: Request, key: str = Query(min_length=1,max_length=220)):
+    try:
+        return envelope(await asyncio.to_thread(request.app.state.backend.integrations.archive,key))
+    except Exception as error:
+        raise HTTPException(409,"Archive unavailable: "+type(error).__name__) from error
+
+
+def efficiency(pods):
+    rows=[]
+    for pod in pods:
+        usage,resources=pod["usage"],pod.get("resources",{})
+        cpu=usage.get("cpu_cores") if usage["available"] else None
+        memory=usage.get("memory_bytes") if usage["available"] else None
+        cpu_request,mem_request=resources.get("cpu_request_cores"),resources.get("memory_request_bytes")
+        cpu_limit,mem_limit=resources.get("cpu_limit_cores"),resources.get("memory_limit_bytes")
+        rows.append({"pod":pod["name"],"available":usage["available"],"cpu_cores":cpu,"memory_bytes":memory,**resources,
+            "cpu_request_utilization_percent":100*cpu/cpu_request if cpu is not None and cpu_request else None,
+            "memory_request_utilization_percent":100*memory/mem_request if memory is not None and mem_request else None,
+            "cpu_limit_headroom_cores":max(0,cpu_limit-cpu) if cpu is not None and cpu_limit else None,
+            "memory_limit_headroom_bytes":max(0,mem_limit-memory) if memory is not None and mem_limit else None})
+    return {"pods":rows,"scope":"Current application observations, not estimated savings",
+        "note":"Compare measured use with actual Kubernetes requests/limits. Idle headroom does not establish a safe resource reduction. All nodes share one physical host/VM."}
+
+
+@api.get("/advanced",response_model=Envelope,tags=["Advanced Management"])
+async def advanced(request:Request):
+    snapshot=await request.app.state.backend.snapshot()
+    return envelope({**request.app.state.engine.recovery.advanced.status(),
+        "efficiency":efficiency(snapshot["data"]["infrastructure"]["pods"])},available=snapshot["available"],reason=snapshot["reason"],at=snapshot["observed_at"])
+
+
+@api.put("/advanced/policy",response_model=Envelope,tags=["Advanced Management"])
+async def advanced_policy(body:AdvancedPolicy,request:Request):
+    engine=request.app.state.engine
+    async with engine.lock:
+        if not engine.owns():raise HTTPException(409,"Controller lease unavailable")
+        engine.store.set("advanced_policy",body.model_dump())
+        engine.store.event("advanced_policy_changed",body.model_dump())
+    return envelope(body.model_dump())
+
+
+class RestoreConfiguration(ConfirmOperation):
+    key: str = Field(min_length=1,max_length=220,pattern=r"^backups/[a-zA-Z0-9_.-]+\.json$")
+
+
+@api.post("/integrations/restore",response_model=Envelope,tags=["Integrations"])
+async def restore_configuration(body:RestoreConfiguration,request:Request):
+    backend=request.app.state.backend
+    engine=request.app.state.engine
+    try:
+        saved=(await asyncio.to_thread(backend.integrations.archive,body.key))["content"]["record"]
+        if saved.get("kind")!="cloudops_configuration" or saved.get("schema_version")!=1:raise ValueError("Unsupported configuration archive")
+        from cloudops.manager.recovery import DEP
+        dep=await asyncio.to_thread(engine.api.get,DEP)
+        if saved["sample"]["deployment_uid"]!=dep["metadata"]["uid"]:raise ValueError("Archive belongs to another deployment")
+        policy=ScalingPolicy.model_validate(saved["scaling_policy"])
+        strategy=Strategy.model_validate({"strategy":saved["routing_strategy"]})
+        advanced_policy=AdvancedPolicy.model_validate(saved.get("advanced_policy",{}))
+        if type(saved["healing_enabled"]) is not bool:raise ValueError("Invalid healing policy")
+        await engine.change_policy(policy)
+        await backend.strategy(strategy.strategy)
+        async with engine.lock:
+            if not engine.owns() or engine.policy!=policy:raise RuntimeError("Ownership/policy changed during restoration")
+            engine.store.set("healing_enabled",saved["healing_enabled"])
+            engine.store.set("advanced_policy",advanced_policy.model_dump())
+            engine.store.event("configuration_restore_verified",{"key":body.key,"scope":"scaling/routing/healing/advanced policies","deployment_uid":dep["metadata"]["uid"]})
+        return envelope({"restored":True,"key":body.key,"scope":"validated management policies; no secret or disk restoration"})
+    except Exception as error:
+        engine.store.event("configuration_restore_failed",{"key":body.key,"error":type(error).__name__})
+        raise HTTPException(409,"Configuration restoration failed: "+type(error).__name__) from error

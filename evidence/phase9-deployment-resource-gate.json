@@ -1,0 +1,8 @@
+{
+  "availableMiB": 754.3,
+  "requiredMiB": 384,
+  "sharedVmAvailableMiB": 1886.2,
+  "requiredVmMiB": 512,
+  "emulatorLimitMiB": 64,
+  "method": "Windows GlobalMemoryStatusEx; avoids spawning another PowerShell runtime"
+}

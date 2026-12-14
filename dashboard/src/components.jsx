@@ -6,6 +6,7 @@ import { number, alignObserved } from "./data.mjs";
 
 const paths = {
   cloud: "M7 18h11a4 4 0 0 0 .4-8A6 6 0 0 0 7 7a5.5 5.5 0 0 0 0 11Z",
+  integrations: "M7 18h11a4 4 0 0 0 .4-8A6 6 0 0 0 7 7a5.5 5.5 0 0 0 0 11Z",
   overview: "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
   infrastructure:
     "M8 3h8v6H8zM3 16h7v5H3zM14 16h7v5h-7zM12 9v4M6 13h12M6 13v3M18 13v3",
@@ -152,6 +153,7 @@ export function useRemote(path, interval = 10000, dependency = 0) {
             error: null,
             available: value.available,
             reason: value.reason,
+            observed_at: value.observed_at,
           });
       } catch (e) {
         if (active && e.name !== "AbortError")
@@ -270,13 +272,21 @@ export function Chart({
       host.current,
     );
     plot.current = instance;
+    let resizeFrame;
+    let lastWidth = Math.floor(host.current.clientWidth);
     const resize = new ResizeObserver(() => {
-      if (host.current)
-        instance.setSize({ width: host.current.clientWidth, height });
+      const width = Math.floor(host.current?.clientWidth || 0);
+      if (!width || width === lastWidth) return;
+      lastWidth = width;
+      cancelAnimationFrame(resizeFrame);
+      resizeFrame = requestAnimationFrame(() =>
+        instance.setSize({ width, height }),
+      );
     });
     resize.observe(host.current);
     return () => {
       resize.disconnect();
+      cancelAnimationFrame(resizeFrame);
       instance.destroy();
       plot.current = null;
     };

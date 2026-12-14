@@ -13,6 +13,7 @@ import {
 } from "./pages.jsx";
 import { time } from "./data.mjs";
 import "./styles.css";
+import { CloudServices } from "./cloudServices.jsx";
 
 const navigation = [
   ["overview", "Overview", "Cluster operations and live workload health"],
@@ -47,6 +48,11 @@ const navigation = [
     "Measured experiment results and comparison artifacts",
   ],
 ];
+navigation.push([
+  "integrations",
+  "Cloud Services",
+  "Local archival, notifications and event processing",
+]);
 const selectedPage = () =>
   navigation.some(([id]) => id === location.hash.slice(1))
     ? location.hash.slice(1)
@@ -235,6 +241,7 @@ function App() {
   const current = navigation.find(([id]) => id === page) || navigation[0];
   useEffect(() => {
     document.title = `CloudOps · ${current[1]}`;
+    window.scrollTo(0, 0);
   }, [page]);
   if (auth === null)
     return (
@@ -458,6 +465,8 @@ function App() {
                   refresh={refresh}
                   busy={busy || offline}
                 />
+              ) : page === "integrations" ? (
+                <CloudServices run={setConfirmation} busy={busy || offline} />
               ) : (
                 <Evaluation />
               )}
@@ -470,12 +479,14 @@ function App() {
               />
               {!data
                 ? "Awaiting cluster data"
-                : healthy
-                  ? "Application capacity ready"
-                  : "Workload readiness is changing"}
+                : offline
+                  ? "Current readiness unavailable"
+                  : healthy
+                    ? "Application capacity ready"
+                    : "Workload readiness is changing"}
             </span>
             <span>
-              Real observations only · UTC storage / PKT display · CloudOps v0.8
+              Real observations only · UTC storage / PKT display · CloudOps v0.9
             </span>
           </footer>
         </main>

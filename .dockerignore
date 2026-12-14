@@ -3,6 +3,7 @@
 !sample_app/
 !sample_app/*.py
 !requirements-runtime.lock.txt
+!requirements-floci.lock.txt
 !cloudops/
 !cloudops/**/*.py
 !dashboard/

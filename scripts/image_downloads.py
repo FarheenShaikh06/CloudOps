@@ -12,6 +12,7 @@ NODE_IMAGE = "kindest/node:v1.34.11@sha256:44e222ee2132dab25ff87301682f89eb82c78
 PYTHON_IMAGE = "python:3.12.10-slim-bookworm@sha256:fd95fa221297a88e1cf49c55ec1828edd7c5a428187e67b5d1805692d11588db"
 PROMETHEUS_IMAGE = "prom/prometheus:v3.17.0@sha256:d186bac2228c7c13e8e5f882c19239eaea083061282dc8e9586450fcea049bc9"
 METRICS_IMAGE = "registry.k8s.io/metrics-server/metrics-server:v0.9.1@sha256:4dbfba731a021437b4cab5ba2092569edbd898030c27d10c6ec85e03b63789f6"
+FLOCI_IMAGE = "floci/floci:2.6.0@sha256:a65fabf970a29acbb207df43153335c3b8eb6bd44bd524f2b7758ca3b7c51f2f"
 TRANSIENT = re.compile(r"timeout|timed out|unexpected EOF|connection reset|temporary failure|connection refused|TLS handshake", re.I)
 
 
@@ -28,7 +29,7 @@ def redact(message):
 
 
 def ensure_image(image, attempts=3):
-    if image not in (NODE_IMAGE, PYTHON_IMAGE, PROMETHEUS_IMAGE, METRICS_IMAGE):
+    if image not in (NODE_IMAGE, PYTHON_IMAGE, PROMETHEUS_IMAGE, METRICS_IMAGE, FLOCI_IMAGE):
         raise ValueError("Only explicitly pinned project images may be prefetched")
     entry = {"observedAt": datetime.now(timezone.utc).isoformat(), "image": image,
              "attempts": [], "passed": False}

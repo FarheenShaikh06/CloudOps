@@ -62,6 +62,14 @@ class Store:
         with self.connection() as db:
             return db.execute("INSERT INTO events(created_at,kind,payload) VALUES(?,?,?)", (utcnow(), kind, json.dumps(payload, allow_nan=False))).lastrowid
 
+    def critical_alert(self, incident_id, data, payload):
+        # Alert marker and event/outbox commit together, preventing a restart
+        # between them from emitting a second alert for the same incident.
+        data["critical_alert_at"]=utcnow()
+        with self.connection() as db:
+            db.execute("UPDATE incidents SET data=? WHERE id=?",(json.dumps(data,allow_nan=False),incident_id))
+            db.execute("INSERT INTO events(created_at,kind,payload) VALUES(?,?,?)",(utcnow(),"critical_alert",json.dumps(payload,allow_nan=False)))
+
     def decision(self, actor, mode, current, desired, reason, inputs, outcome="proposed"):
         with self.connection() as db:
             return db.execute("INSERT INTO decisions(created_at,actor,mode,current,desired,reason,inputs,outcome) VALUES(?,?,?,?,?,?,?,?)",

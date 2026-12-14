@@ -1,4 +1,5 @@
 # Tested Python 3.12 dependency versions; regenerate with scripts/lock_dependencies.py
+-r requirements-floci.lock.txt
 annotated-doc==0.0.7
 annotated-types==0.8.0
 anyio==4.16.0

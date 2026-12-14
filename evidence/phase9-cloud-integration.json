@@ -1,0 +1,1524 @@
+{
+  "at": "2026-12-13T20:10:24.334076+00:00",
+  "passed": true,
+  "checks": [
+    {
+      "name": "Actual Floci service APIs connected",
+      "passed": true,
+      "detail": {
+        "enabled": true,
+        "configured": true,
+        "label": "Locally emulated AWS-compatible services",
+        "endpoint": "http://floci.cloudops-services.svc.cluster.local:4566",
+        "last_success_at": "2026-12-13T20:10:25.188232+00:00",
+        "error": null,
+        "journal": {
+          "outbox": {
+            "delivered": 171
+          },
+          "processed": 1,
+          "receipts": [
+            {
+              "message_id": "a62e40b0-a12b-414b-8574-cc3463ebcb83",
+              "event_id": null,
+              "received_at": "2026-12-13T20:08:50.040349+00:00",
+              "state": "failed_awaiting_dlq",
+              "attempts": 3,
+              "error": "Unsupported notification schema"
+            },
+            {
+              "message_id": "57134743-e480-4c83-8f6a-3b5abe01db6d",
+              "event_id": "incidents:35:open",
+              "received_at": "2026-12-13T20:08:47.027176+00:00",
+              "state": "duplicate_ignored",
+              "attempts": 1,
+              "error": null
+            },
+            {
+              "message_id": "3ea7cf93-bcb9-4c6c-b114-0b01134f8360",
+              "event_id": "incidents:35:open",
+              "received_at": "2026-12-13T20:08:47.019073+00:00",
+              "state": "duplicate_ignored",
+              "attempts": 1,
+              "error": null
+            },
+            {
+              "message_id": "4bd69fe2-cf98-4197-bc7c-70f3dd4345f9",
+              "event_id": "incidents:35:open",
+              "received_at": "2026-12-13T20:08:40.996820+00:00",
+              "state": "processed",
+              "attempts": 1,
+              "error": null
+            }
+          ],
+          "failed": []
+        },
+        "consumer_role": "notifications only; core recovery remains authoritative",
+        "connected": true,
+        "state": "connected",
+        "observed_at": "2026-12-13T20:10:25.650806+00:00",
+        "services": {
+          "s3": {
+            "bucket": "cloudops-archives",
+            "objects": [
+              {
+                "key": "actions/actions-19-attempting.json",
+                "size": 401,
+                "modified_at": "2026-12-13T20:08:40+00:00"
+              },
+              {
+                "key": "actions/actions-19-submitted_waiting_verification.json",
+                "size": 334,
+                "modified_at": "2026-12-13T20:08:40+00:00"
+              },
+              {
+                "key": "actions/actions-19-verified_recovered.json",
+                "size": 329,
+                "modified_at": "2026-12-13T20:08:40+00:00"
+              },
+              {
+                "key": "actions/history-actions-1.json",
+                "size": 315,
+                "modified_at": "2026-12-13T20:06:54+00:00"
+              },
+              {
+                "key": "actions/history-actions-10.json",
+                "size": 318,
+                "modified_at": "2026-12-13T20:06:51+00:00"
+              },
+              {
+                "key": "actions/history-actions-11.json",
+                "size": 318,
+                "modified_at": "2026-12-13T20:06:51+00:00"
+              },
+              {
+                "key": "actions/history-actions-12.json",
+                "size": 350,
+                "modified_at": "2026-12-13T20:06:51+00:00"
+              },
+              {
+                "key": "actions/history-actions-13.json",
+                "size": 350,
+                "modified_at": "2026-12-13T20:06:51+00:00"
+              },
+              {
+                "key": "actions/history-actions-14.json",
+                "size": 318,
+                "modified_at": "2026-12-13T20:06:51+00:00"
+              },
+              {
+                "key": "actions/history-actions-15.json",
+                "size": 350,
+                "modified_at": "2026-12-13T20:06:51+00:00"
+              },
+              {
+                "key": "actions/history-actions-16.json",
+                "size": 350,
+                "modified_at": "2026-12-13T20:06:51+00:00"
+              },
+              {
+                "key": "actions/history-actions-17.json",
+                "size": 350,
+                "modified_at": "2026-12-13T20:06:51+00:00"
+              },
+              {
+                "key": "actions/history-actions-18.json",
+                "size": 350,
+                "modified_at": "2026-12-13T20:06:51+00:00"
+              },
+              {
+                "key": "actions/history-actions-2.json",
+                "size": 315,
+                "modified_at": "2026-12-13T20:06:54+00:00"
+              },
+              {
+                "key": "actions/history-actions-3.json",
+                "size": 402,
+                "modified_at": "2026-12-13T20:06:54+00:00"
+              },
+              {
+                "key": "actions/history-actions-4.json",
+                "size": 389,
+                "modified_at": "2026-12-13T20:06:54+00:00"
+              },
+              {
+                "key": "actions/history-actions-5.json",
+                "size": 287,
+                "modified_at": "2026-12-13T20:06:54+00:00"
+              },
+              {
+                "key": "actions/history-actions-6.json",
+                "size": 316,
+                "modified_at": "2026-12-13T20:06:54+00:00"
+              },
+              {
+                "key": "actions/history-actions-7.json",
+                "size": 359,
+                "modified_at": "2026-12-13T20:06:51+00:00"
+              },
+              {
+                "key": "actions/history-actions-8.json",
+                "size": 390,
+                "modified_at": "2026-12-13T20:06:51+00:00"
+              },
+              {
+                "key": "actions/history-actions-9.json",
+                "size": 288,
+                "modified_at": "2026-12-13T20:06:51+00:00"
+              },
+              {
+                "key": "backups/config-0656059d2a5d5663d85709acbda05c240fec0c4e3e25b0c28e49195ef3876d58.json",
+                "size": 1131,
+                "modified_at": "2026-12-13T20:08:40+00:00"
+              },
+              {
+                "key": "backups/config-fa9293d70d2944de5d824e6764dd4feb39faad9f51262934b7940baf57104cff.json",
+                "size": 1135,
+                "modified_at": "2026-12-13T20:07:14+00:00"
+              },
+              {
+                "key": "events/events-270.json",
+                "size": 220,
+                "modified_at": "2026-12-13T20:06:35+00:00"
+              },
+              {
+                "key": "events/events-271.json",
+                "size": 201,
+                "modified_at": "2026-12-13T20:07:26+00:00"
+              },
+              {
+                "key": "events/events-272.json",
+                "size": 477,
+                "modified_at": "2026-12-13T20:07:26+00:00"
+              },
+              {
+                "key": "events/events-273.json",
+                "size": 220,
+                "modified_at": "2026-12-13T20:07:26+00:00"
+              },
+              {
+                "key": "events/events-274.json",
+                "size": 201,
+                "modified_at": "2026-12-13T20:07:42+00:00"
+              },
+              {
+                "key": "events/events-275.json",
+                "size": 277,
+                "modified_at": "2026-12-13T20:08:40+00:00"
+              },
+              {
+                "key": "events/events-276.json",
+                "size": 321,
+                "modified_at": "2026-12-13T20:08:40+00:00"
+              },
+              {
+                "key": "events/events-277.json",
+                "size": 233,
+                "modified_at": "2026-12-13T20:08:40+00:00"
+              },
+              {
+                "key": "events/events-278.json",
+                "size": 288,
+                "modified_at": "2026-12-13T20:08:40+00:00"
+              },
+              {
+                "key": "events/events-279.json",
+                "size": 240,
+                "modified_at": "2026-12-13T20:09:30+00:00"
+              },
+              {
+                "key": "events/events-280.json",
+                "size": 202,
+                "modified_at": "2026-12-13T20:09:43+00:00"
+              },
+              {
+                "key": "events/events-281.json",
+                "size": 202,
+                "modified_at": "2026-12-13T20:09:43+00:00"
+              },
+              {
+                "key": "events/history-events-171.json",
+                "size": 237,
+                "modified_at": "2026-12-13T20:07:14+00:00"
+              },
+              {
+                "key": "events/history-events-172.json",
+                "size": 207,
+                "modified_at": "2026-12-13T20:07:13+00:00"
+              },
+              {
+                "key": "events/history-events-173.json",
+                "size": 482,
+                "modified_at": "2026-12-13T20:07:13+00:00"
+              },
+              {
+                "key": "events/history-events-174.json",
+                "size": 208,
+                "modified_at": "2026-12-13T20:07:13+00:00"
+              },
+              {
+                "key": "events/history-events-175.json",
+                "size": 488,
+                "modified_at": "2026-12-13T20:07:13+00:00"
+              }
+            ],
+            "truncated": true
+          },
+          "logs": {
+            "group": "cloudops-management",
+            "stream": "engine-events",
+            "events": [
+              {
+                "timestamp": 1797192433976,
+                "message": "{\"event_id\":\"history:events:172\",\"kind\":\"events\",\"record\":{\"created_at\":\"2026-12-13T18:46:12.518811+00:00\",\"id\":172,\"kind\":\"mode_transition_started\",\"payload\":{\"from\":\"fixed\",\"to\":\"hpa\"}},\"schema_version\":1}",
+                "ingestionTime": 1797192433979
+              },
+              {
+                "timestamp": 1797192434010,
+                "message": "{\"event_id\":\"history:events:171\",\"kind\":\"events\",\"record\":{\"created_at\":\"2026-12-13T18:46:12.499799+00:00\",\"id\":171,\"kind\":\"traffic_finished\",\"payload\":{\"id\":\"6261eb802a5b457cafbb90023e65697c\",\"responses\":{\"200\":52}}},\"schema_version\":1}",
+                "ingestionTime": 1797192434012
+              },
+              {
+                "timestamp": 1797192434042,
+                "message": "{\"event_id\":\"config:fa9293d70d2944de5d824e6764dd4feb39faad9f51262934b7940baf57104cff\",\"kind\":\"backups\",\"record\":{\"advanced_policy\":{},\"healing_enabled\":true,\"kind\":\"cloudops_configuration\",\"observed_at\":\"2026-12-13T20:06:35.272752+00:00\",\"routing_strategy\":\"adaptive\",\"sample\":{\"deployment_uid\":\"17592119-ebd6-49b7-8608-7783b5672078\",\"image\":\"cloudops-sample:0.1.0\",\"livenessProbe\":{\"failureThreshold\":3,\"httpGet\":{\"path\":\"/health/live\",\"port\":\"http\",\"scheme\":\"HTTP\"},\"periodSeconds\":5,\"successThreshold\":1,\"timeoutSeconds\":1},\"readinessProbe\":{\"failureThreshold\":2,\"httpGet\":{\"path\":\"/health/ready\",\"port\":\"http\",\"scheme\":\"HTTP\"},\"periodSeconds\":2,\"successThreshold\":1,\"timeoutSeconds\":1},\"replicas\":2,\"resources\":{\"limits\":{\"cpu\":\"500m\",\"memory\":\"128Mi\"},\"requests\":{\"cpu\":\"50m\",\"memory\":\"64Mi\"}}},\"scaling_policy\":{\"cpu_target_percent\":70.0,\"failure_target_fraction\":0.05,\"fixed_replicas\":2,\"latency_target_seconds\":0.3,\"max_replicas\":4,\"memory_target_fraction\":0.75,\"min_replicas\":2,\"mode\":\"fixed\",\"rps_per_pod\":4.0,\"scale_down_cooldown\":15,\"scale_up_cooldown\":10,\"stabilization_seconds\":20},\"schema_version\":1},\"schema_version\":1}",
+                "ingestionTime": 1797192434044
+              },
+              {
+                "timestamp": 1797192446109,
+                "message": "{\"event_id\":\"events:271\",\"kind\":\"events\",\"record\":{\"created_at\":\"2026-12-13T20:07:25.592016+00:00\",\"id\":271,\"kind\":\"mode_transition_started\",\"payload\":{\"from\":\"fixed\",\"to\":\"fixed\"}},\"schema_version\":1}",
+                "ingestionTime": 1797192446112
+              },
+              {
+                "timestamp": 1797192446142,
+                "message": "{\"event_id\":\"events:272\",\"kind\":\"events\",\"record\":{\"created_at\":\"2026-12-13T20:07:25.631332+00:00\",\"id\":272,\"kind\":\"mode_transition_verified\",\"payload\":{\"hpa_exists\":false,\"policy\":{\"cpu_target_percent\":70,\"failure_target_fraction\":0.05,\"fixed_replicas\":2,\"latency_target_seconds\":0.3,\"max_replicas\":4,\"memory_target_fraction\":0.75,\"min_replicas\":2,\"mode\":\"fixed\",\"rps_per_pod\":4,\"scale_down_cooldown\":30,\"scale_up_cooldown\":15,\"stabilization_seconds\":60}}},\"schema_version\":1}",
+                "ingestionTime": 1797192446145
+              },
+              {
+                "timestamp": 1797192446183,
+                "message": "{\"event_id\":\"events:273\",\"kind\":\"events\",\"record\":{\"created_at\":\"2026-12-13T20:07:25.652352+00:00\",\"id\":273,\"kind\":\"routing_strategy_changed\",\"payload\":{\"actor\":\"administrator\",\"strategy\":\"adaptive\"}},\"schema_version\":1}",
+                "ingestionTime": 1797192446185
+              },
+              {
+                "timestamp": 1797192462625,
+                "message": "{\"event_id\":\"events:274\",\"kind\":\"events\",\"record\":{\"created_at\":\"2026-12-13T20:07:41.120902+00:00\",\"id\":274,\"kind\":\"testing_window_armed\",\"payload\":{\"expires_at\":1797192761.116034}},\"schema_version\":1}",
+                "ingestionTime": 1797192462628
+              },
+              {
+                "timestamp": 1797192520520,
+                "message": "{\"event_id\":\"incidents:35:open\",\"kind\":\"incidents\",\"record\":{\"correlation\":\"health:8963dc2f-3ad9-4356-a173-588a9543d9cb\",\"data\":{\"action\":\"observe_native_or_workload_recovery\",\"actor\":\"observer\",\"affected_kind\":\"Pod\",\"deployment\":\"cloudops-sample\",\"deployment_uid\":\"17592119-ebd6-49b7-8608-7783b5672078\",\"detected_at\":\"2026-12-13T20:07:55.158694+00:00\",\"detection_seconds\":2.158705711364746,\"evidence\":{\"events\":[{\"count\":null,\"lastTimestamp\":null,\"message\":\"Successfully assigned cloudops/cloudops-sample-5bcf8b6986-5nlns to cloudops-worker\",\"reason\":\"Scheduled\"},{\"count\":1,\"lastTimestamp\":\"2026-12-13T20:07:26Z\",\"message\":\"Container image \\\"cloudops-sample:0.1.0\\\" already present on machine\",\"reason\":\"Pulled\"},{\"count\":1,\"lastTimestamp\":\"2026-12-13T20:07:26Z\",\"message\":\"Created container: sample\",\"reason\":\"Created\"},{\"count\":1,\"lastTimestamp\":\"2026-12-13T20:07:26Z\",\"message\":\"Started container sample\",\"reason\":\"Started\"},{\"count\":2,\"lastTimestamp\":\"2026-12-13T20:07:31Z\",\"message\":\"Startup probe failed: Get \\\"http://10.244.1.32:8000/health/live\\\": dial tcp 10.244.1.32:8000: connect: connection refused\",\"reason\":\"Unhealthy\"},{\"count\":3,\"lastTimestamp\":\"2026-12-13T20:07:53Z\",\"message\":\"Readiness probe failed: HTTP probe failed with statuscode: 503\",\"reason\":\"Unhealthy\"}],\"last_termination\":[],\"phase\":\"Running\",\"probe\":{\"live\":200,\"ready\":503},\"ready\":false,\"ready_transition\":[\"2026-12-13T20:07:53Z\"],\"restarts\":0,\"waiting\":[null]},\"healthy_observations\":0,\"last_evidence\":{\"events\":[{\"count\":null,\"lastTimestamp\":null,\"message\":\"Successfully assigned cloudops/cloudops-sample-5bcf8b6986-5nlns to cloudops-worker\",\"reason\":\"Scheduled\"},{\"count\":1,\"lastTimestamp\":\"2026-12-13T20:07:26Z\",\"message\":\"Container image \\\"cloudops-sample:0.1.0\\\" already present on machine\",\"reason\":\"Pulled\"},{\"count\":1,\"lastTimestamp\":\"2026-12-13T20:07:26Z\",\"message\":\"Created container: sample\",\"reason\":\"Created\"},{\"count\":1,\"lastTimestamp\":\"2026-12-13T20:07:26Z\",\"message\":\"Started container sample\",\"reason\":\"Started\"},{\"count\":2,\"lastTimestamp\":\"2026-12-13T20:07:31Z\",\"message\":\"Startup probe failed: Get \\\"http://10.244.1.32:8000/health/live\\\": dial tcp 10.244.1.32:8000: connect: connection refused\",\"reason\":\"Unhealthy\"},{\"count\":3,\"lastTimestamp\":\"2026-12-13T20:07:53Z\",\"message\":\"Readiness probe failed: HTTP probe failed with statuscode: 503\",\"reason\":\"Unhealthy\"}],\"last_termination\":[],\"phase\":\"Running\",\"probe\":{\"live\":200,\"ready\":503},\"ready\":false,\"ready_transition\":[\"2026-12-13T20:07:53Z\"],\"restarts\":0,\"waiting\":[null]},\"onset_at\":\"2026-12-13T20:07:53Z\",\"pod\":\"cloudops-sample-5bcf8b6986-5nlns\",\"pod_uid\":\"8963dc2f-3ad9-4356-a173-588a9543d9cb\",\"probable_cause\":\"Readiness failed while application liveness may remain healthy\",\"recovered_at\":null,\"recovery_seconds\":null,\"severity\":\"error\",\"type\":\"unready\"},\"id\":35,\"status\":\"open\"},\"schema_version\":1}",
+                "ingestionTime": 1797192520524
+              },
+              {
+                "timestamp": 1797192520595,
+                "message": "{\"event_id\":\"events:275\",\"kind\":\"events\",\"record\":{\"created_at\":\"2026-12-13T20:07:47.006503+00:00\",\"id\":275,\"kind\":\"traffic_started\",\"payload\":{\"config\":{\"concurrency\":4,\"duration_seconds\":120,\"profile\":\"increased\"},\"id\":\"ec1a1e4432f34f85a385daebbc6ccb3e\"}},\"schema_version\":1}",
+                "ingestionTime": 1797192520597
+              },
+              {
+                "timestamp": 1797192520620,
+                "message": "{\"event_id\":\"events:276\",\"kind\":\"events\",\"record\":{\"created_at\":\"2026-12-13T20:07:50.199997+00:00\",\"id\":276,\"kind\":\"operator_fault_applied\",\"payload\":{\"id\":\"a6adca34039245d2a25c7cd9c38b8421\",\"mode\":\"unhealthy\",\"pod\":\"cloudops-sample-5bcf8b6986-5nlns\",\"pod_uid\":\"8963dc2f-3ad9-4356-a173-588a9543d9cb\"}},\"schema_version\":1}",
+                "ingestionTime": 1797192520622
+              },
+              {
+                "timestamp": 1797192520646,
+                "message": "{\"event_id\":\"events:277\",\"kind\":\"events\",\"record\":{\"created_at\":\"2026-12-13T20:07:55.164806+00:00\",\"id\":277,\"kind\":\"incident_detected\",\"payload\":{\"id\":35,\"pod\":\"cloudops-sample-5bcf8b6986-5nlns\",\"type\":\"unready\"}},\"schema_version\":1}",
+                "ingestionTime": 1797192520649
+              },
+              {
+                "timestamp": 1797192520692,
+                "message": "{\"event_id\":\"actions:19:attempting\",\"kind\":\"actions\",\"record\":{\"action\":\"delete_unhealthy_pod\",\"actor\":\"cloudops-healer\",\"created_at\":\"2026-12-13T20:08:09.529875+00:00\",\"id\":19,\"incident_id\":35,\"outcome\":\"attempting\",\"payload\":{\"probe\":{\"live\":200,\"ready\":503},\"reason\":\"Readiness failed while application liveness may remain healthy\",\"uid\":\"8963dc2f-3ad9-4356-a173-588a9543d9cb\"}},\"schema_version\":1}",
+                "ingestionTime": 1797192520694
+              },
+              {
+                "timestamp": 1797192520794,
+                "message": "{\"event_id\":\"actions:19:submitted_waiting_verification\",\"kind\":\"actions\",\"record\":{\"action\":\"delete_unhealthy_pod\",\"actor\":\"cloudops-healer\",\"created_at\":\"2026-12-13T20:08:09.529875+00:00\",\"id\":19,\"incident_id\":35,\"outcome\":\"submitted_waiting_verification\",\"payload\":{\"uid\":\"8963dc2f-3ad9-4356-a173-588a9543d9cb\"}},\"schema_version\":1}",
+                "ingestionTime": 1797192520797
+              },
+              {
+                "timestamp": 1797192520868,
+                "message": "{\"event_id\":\"actions:19:verified_recovered\",\"kind\":\"actions\",\"record\":{\"action\":\"delete_unhealthy_pod\",\"actor\":\"cloudops-healer\",\"created_at\":\"2026-12-13T20:08:09.529875+00:00\",\"id\":19,\"incident_id\":35,\"outcome\":\"verified_recovered\",\"payload\":{\"healthy_observations\":2,\"ready_replicas\":2,\"router_eligible\":2}},\"schema_version\":1}",
+                "ingestionTime": 1797192520871
+              },
+              {
+                "timestamp": 1797192520895,
+                "message": "{\"event_id\":\"incidents:35:resolved:unready:error\",\"kind\":\"incidents\",\"record\":{\"correlation\":\"health:8963dc2f-3ad9-4356-a173-588a9543d9cb\",\"data\":{\"action\":\"delete_unhealthy_pod\",\"action_id\":19,\"actor\":\"cloudops-healer\",\"affected_kind\":\"Pod\",\"deployment\":\"cloudops-sample\",\"deployment_uid\":\"17592119-ebd6-49b7-8608-7783b5672078\",\"detected_at\":\"2026-12-13T20:07:55.158694+00:00\",\"detection_seconds\":2.158705711364746,\"evidence\":{\"events\":[{\"count\":null,\"lastTimestamp\":null,\"message\":\"Successfully assigned cloudops/cloudops-sample-5bcf8b6986-5nlns to cloudops-worker\",\"reason\":\"Scheduled\"},{\"count\":1,\"lastTimestamp\":\"2026-12-13T20:07:26Z\",\"message\":\"Container image \\\"cloudops-sample:0.1.0\\\" already present on machine\",\"reason\":\"Pulled\"},{\"count\":1,\"lastTimestamp\":\"2026-12-13T20:07:26Z\",\"message\":\"Created container: sample\",\"reason\":\"Created\"},{\"count\":1,\"lastTimestamp\":\"2026-12-13T20:07:26Z\",\"message\":\"Started container sample\",\"reason\":\"Started\"},{\"count\":2,\"lastTimestamp\":\"2026-12-13T20:07:31Z\",\"message\":\"Startup probe failed: Get \\\"http://10.244.1.32:8000/health/live\\\": dial tcp 10.244.1.32:8000: connect: connection refused\",\"reason\":\"Unhealthy\"},{\"count\":3,\"lastTimestamp\":\"2026-12-13T20:07:53Z\",\"message\":\"Readiness probe failed: HTTP probe failed with statuscode: 503\",\"reason\":\"Unhealthy\"}],\"last_termination\":[],\"phase\":\"Running\",\"probe\":{\"live\":200,\"ready\":503},\"ready\":false,\"ready_transition\":[\"2026-12-13T20:07:53Z\"],\"restarts\":0,\"waiting\":[null]},\"healthy_observations\":2,\"last_evidence\":{\"events\":[{\"count\":null,\"lastTimestamp\":null,\"message\":\"Successfully assigned cloudops/cloudops-sample-5bcf8b6986-5nlns to cloudops-worker\",\"reason\":\"Scheduled\"},{\"count\":1,\"lastTimestamp\":\"2026-12-13T20:07:26Z\",\"message\":\"Container image \\\"cloudops-sample:0.1.0\\\" already present on machine\",\"reason\":\"Pulled\"},{\"count\":1,\"lastTimestamp\":\"2026-12-13T20:07:26Z\",\"message\":\"Created container: sample\",\"reason\":\"Created\"},{\"count\":1,\"lastTimestamp\":\"2026-12-13T20:07:26Z\",\"message\":\"Started container sample\",\"reason\":\"Started\"},{\"count\":2,\"lastTimestamp\":\"2026-12-13T20:07:31Z\",\"message\":\"Startup probe failed: Get \\\"http://10.244.1.32:8000/health/live\\\": dial tcp 10.244.1.32:8000: connect: connection refused\",\"reason\":\"Unhealthy\"},{\"count\":10,\"lastTimestamp\":\"2026-12-13T20:08:08Z\",\"message\":\"Readiness probe failed: HTTP probe failed with statuscode: 503\",\"reason\":\"Unhealthy\"}],\"last_termination\":[],\"phase\":\"Running\",\"probe\":{\"live\":200,\"ready\":503},\"ready\":false,\"ready_transition\":[\"2026-12-13T20:07:53Z\"],\"restarts\":0,\"waiting\":[null]},\"onset_at\":\"2026-12-13T20:07:53Z\",\"pod\":\"cloudops-sample-5bcf8b6986-5nlns\",\"pod_uid\":\"8963dc2f-3ad9-4356-a173-588a9543d9cb\",\"probable_cause\":\"Readiness failed while application liveness may remain healthy\",\"recovered_at\":\"2026-12-13T20:08:21.995254+00:00\",\"recovery_actor\":\"cloudops_requested_deletion_then_kubernetes_replacement\",\"recovery_seconds\":26.825433254241943,\"severity\":\"error\",\"type\":\"unready\",\"verification\":{\"healthy_observations\":2,\"ready_replicas\":2,\"router_eligible\":2}},\"id\":35,\"status\":\"resolved\"},\"schema_version\":1}",
+                "ingestionTime": 1797192520898
+              },
+              {
+                "timestamp": 1797192520929,
+                "message": "{\"event_id\":\"events:278\",\"kind\":\"events\",\"record\":{\"created_at\":\"2026-12-13T20:08:22.006228+00:00\",\"id\":278,\"kind\":\"incident_recovery_verified\",\"payload\":{\"actor\":\"cloudops_requested_deletion_then_kubernetes_replacement\",\"id\":35,\"recovery_seconds\":26.825433254241943}},\"schema_version\":1}",
+                "ingestionTime": 1797192520933
+              },
+              {
+                "timestamp": 1797192520963,
+                "message": "{\"event_id\":\"config:0656059d2a5d5663d85709acbda05c240fec0c4e3e25b0c28e49195ef3876d58\",\"kind\":\"backups\",\"record\":{\"advanced_policy\":{},\"healing_enabled\":true,\"kind\":\"cloudops_configuration\",\"observed_at\":\"2026-12-13T20:08:40.392548+00:00\",\"routing_strategy\":\"adaptive\",\"sample\":{\"deployment_uid\":\"17592119-ebd6-49b7-8608-7783b5672078\",\"image\":\"cloudops-sample:0.1.0\",\"livenessProbe\":{\"failureThreshold\":3,\"httpGet\":{\"path\":\"/health/live\",\"port\":\"http\",\"scheme\":\"HTTP\"},\"periodSeconds\":5,\"successThreshold\":1,\"timeoutSeconds\":1},\"readinessProbe\":{\"failureThreshold\":2,\"httpGet\":{\"path\":\"/health/ready\",\"port\":\"http\",\"scheme\":\"HTTP\"},\"periodSeconds\":2,\"successThreshold\":1,\"timeoutSeconds\":1},\"replicas\":2,\"resources\":{\"limits\":{\"cpu\":\"500m\",\"memory\":\"128Mi\"},\"requests\":{\"cpu\":\"50m\",\"memory\":\"64Mi\"}}},\"scaling_policy\":{\"cpu_target_percent\":70,\"failure_target_fraction\":0.05,\"fixed_replicas\":2,\"latency_target_seconds\":0.3,\"max_replicas\":4,\"memory_target_fraction\":0.75,\"min_replicas\":2,\"mode\":\"fixed\",\"rps_per_pod\":4,\"scale_down_cooldown\":30,\"scale_up_cooldown\":15,\"stabilization_seconds\":60},\"schema_version\":1},\"schema_version\":1}",
+                "ingestionTime": 1797192520967
+              },
+              {
+                "timestamp": 1797192570483,
+                "message": "{\"event_id\":\"events:279\",\"kind\":\"events\",\"record\":{\"created_at\":\"2026-12-13T20:09:30.088616+00:00\",\"id\":279,\"kind\":\"traffic_finished\",\"payload\":{\"id\":\"ec1a1e4432f34f85a385daebbc6ccb3e\",\"responses\":{\"200\":1121,\"503\":25}}},\"schema_version\":1}",
+                "ingestionTime": 1797192570487
+              },
+              {
+                "timestamp": 1797192583924,
+                "message": "{\"event_id\":\"events:280\",\"kind\":\"events\",\"record\":{\"created_at\":\"2026-12-13T20:09:43.519638+00:00\",\"id\":280,\"kind\":\"testing_window_disabled\",\"payload\":{\"restored_original_env\":true}},\"schema_version\":1}",
+                "ingestionTime": 1797192583927
+              },
+              {
+                "timestamp": 1797192584003,
+                "message": "{\"event_id\":\"events:281\",\"kind\":\"events\",\"record\":{\"created_at\":\"2026-12-13T20:09:43.555001+00:00\",\"id\":281,\"kind\":\"testing_window_disabled\",\"payload\":{\"restored_original_env\":true}},\"schema_version\":1}",
+                "ingestionTime": 1797192584005
+              }
+            ]
+          },
+          "sns": {
+            "topic": "arn:aws:sns:us-east-1:000000000000:cloudops-incidents",
+            "attributes": {
+              "Policy": "{\"Version\":\"2008-10-17\",\"Id\":\"__default_policy_ID\",\"Statement\":[{\"Sid\":\"__default_statement_ID\",\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"*\"},\"Action\":[\"SNS:GetTopicAttributes\",\"SNS:SetTopicAttributes\",\"SNS:AddPermission\",\"SNS:RemovePermission\",\"SNS:DeleteTopic\",\"SNS:Subscribe\",\"SNS:ListSubscriptionsByTopic\",\"SNS:Publish\"],\"Resource\":\"arn:aws:sns:us-east-1:000000000000:cloudops-incidents\",\"Condition\":{\"StringEquals\":{\"AWS:SourceOwner\":\"000000000000\"}}}]}",
+              "TopicArn": "arn:aws:sns:us-east-1:000000000000:cloudops-incidents",
+              "EffectiveDeliveryPolicy": "",
+              "DisplayName": "",
+              "DeliveryPolicy": "",
+              "SubscriptionsConfirmed": "1",
+              "SubscriptionsPending": "0",
+              "SubscriptionsDeleted": "0",
+              "Owner": "000000000000"
+            }
+          },
+          "sqs": {
+            "queue": "http://floci.cloudops-services.svc.cluster.local:4566/000000000000/cloudops-incidents",
+            "attributes": {
+              "ApproximateNumberOfMessages": "0",
+              "ApproximateNumberOfMessagesNotVisible": "0",
+              "RedrivePolicy": "{\"deadLetterTargetArn\":\"arn:aws:sqs:us-east-1:000000000000:cloudops-incidents-dlq\",\"maxReceiveCount\":3}"
+            },
+            "dead_letter": {
+              "ApproximateNumberOfMessages": "0"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "History archival uses real records",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Archived object listed and retrieved",
+      "passed": true,
+      "detail": {
+        "key": "actions/actions-19-attempting.json",
+        "sha256": "61ac57058a51c33f77afcfe077e3a83171d9122240ee6a39ebfb051aaf6425d1",
+        "content": {
+          "event_id": "actions:19:attempting",
+          "kind": "actions",
+          "record": {
+            "action": "delete_unhealthy_pod",
+            "actor": "cloudops-healer",
+            "created_at": "2026-12-13T20:08:09.529875+00:00",
+            "id": 19,
+            "incident_id": 35,
+            "outcome": "attempting",
+            "payload": {
+              "probe": {
+                "live": 200,
+                "ready": 503
+              },
+              "reason": "Readiness failed while application liveness may remain healthy",
+              "uid": "8963dc2f-3ad9-4356-a173-588a9543d9cb"
+            }
+          },
+          "schema_version": 1
+        }
+      }
+    },
+    {
+      "name": "Actual engine events retrieved from Logs",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Actual configuration backup excludes credentials and env",
+      "passed": true,
+      "detail": {
+        "key": "backups/config-0656059d2a5d5663d85709acbda05c240fec0c4e3e25b0c28e49195ef3876d58.json",
+        "sha256": "e70fdecfa4e7198d8e9e83083a7715d9e216c692663d108e8144f44a72175a4d",
+        "content": {
+          "event_id": "config:0656059d2a5d5663d85709acbda05c240fec0c4e3e25b0c28e49195ef3876d58",
+          "kind": "backups",
+          "record": {
+            "advanced_policy": {},
+            "healing_enabled": true,
+            "kind": "cloudops_configuration",
+            "observed_at": "2026-12-13T20:08:40.392548+00:00",
+            "routing_strategy": "adaptive",
+            "sample": {
+              "deployment_uid": "17592119-ebd6-49b7-8608-7783b5672078",
+              "image": "cloudops-sample:0.1.0",
+              "livenessProbe": {
+                "failureThreshold": 3,
+                "httpGet": {
+                  "path": "/health/live",
+                  "port": "http",
+                  "scheme": "HTTP"
+                },
+                "periodSeconds": 5,
+                "successThreshold": 1,
+                "timeoutSeconds": 1
+              },
+              "readinessProbe": {
+                "failureThreshold": 2,
+                "httpGet": {
+                  "path": "/health/ready",
+                  "port": "http",
+                  "scheme": "HTTP"
+                },
+                "periodSeconds": 2,
+                "successThreshold": 1,
+                "timeoutSeconds": 1
+              },
+              "replicas": 2,
+              "resources": {
+                "limits": {
+                  "cpu": "500m",
+                  "memory": "128Mi"
+                },
+                "requests": {
+                  "cpu": "50m",
+                  "memory": "64Mi"
+                }
+              }
+            },
+            "scaling_policy": {
+              "cpu_target_percent": 70,
+              "failure_target_fraction": 0.05,
+              "fixed_replicas": 2,
+              "latency_target_seconds": 0.3,
+              "max_replicas": 4,
+              "memory_target_fraction": 0.75,
+              "min_replicas": 2,
+              "mode": "fixed",
+              "rps_per_pod": 4,
+              "scale_down_cooldown": 30,
+              "scale_up_cooldown": 15,
+              "stabilization_seconds": 60
+            },
+            "schema_version": 1
+          },
+          "schema_version": 1
+        }
+      }
+    },
+    {
+      "name": "Outage is explicit; core still owns Lease",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Authoritative recovery succeeds during emulator outage",
+      "passed": true,
+      "detail": {
+        "id": 36,
+        "correlation": "health:8571df64-c4d5-43de-b108-82ba0b256ff0",
+        "status": "resolved",
+        "data": {
+          "type": "unready",
+          "severity": "error",
+          "pod": "cloudops-sample-5bcf8b6986-mkwp2",
+          "pod_uid": "8571df64-c4d5-43de-b108-82ba0b256ff0",
+          "deployment": "cloudops-sample",
+          "deployment_uid": "17592119-ebd6-49b7-8608-7783b5672078",
+          "detected_at": "2026-12-13T20:11:03.799066+00:00",
+          "onset_at": "2026-12-13T20:11:02Z",
+          "detection_seconds": 1.7990758419036865,
+          "probable_cause": "Readiness failed while application liveness may remain healthy",
+          "evidence": {
+            "ready": false,
+            "restarts": 0,
+            "waiting": [
+              null
+            ],
+            "last_termination": [],
+            "probe": {
+              "live": 200,
+              "ready": 503
+            },
+            "phase": "Running",
+            "ready_transition": [
+              "2026-12-13T20:11:02Z"
+            ],
+            "events": [
+              {
+                "reason": "Scheduled",
+                "message": "Successfully assigned cloudops/cloudops-sample-5bcf8b6986-mkwp2 to cloudops-worker2",
+                "lastTimestamp": null,
+                "count": null
+              },
+              {
+                "reason": "Pulled",
+                "message": "Container image \"cloudops-sample:0.1.0\" already present on machine",
+                "lastTimestamp": "2026-12-13T20:10:26Z",
+                "count": 1
+              },
+              {
+                "reason": "Created",
+                "message": "Created container: sample",
+                "lastTimestamp": "2026-12-13T20:10:26Z",
+                "count": 1
+              },
+              {
+                "reason": "Started",
+                "message": "Started container sample",
+                "lastTimestamp": "2026-12-13T20:10:26Z",
+                "count": 1
+              },
+              {
+                "reason": "Unhealthy",
+                "message": "Startup probe failed: Get \"http://10.244.2.22:8000/health/live\": dial tcp 10.244.2.22:8000: connect: connection refused",
+                "lastTimestamp": "2026-12-13T20:10:27Z",
+                "count": 1
+              },
+              {
+                "reason": "Unhealthy",
+                "message": "Readiness probe failed: HTTP probe failed with statuscode: 503",
+                "lastTimestamp": "2026-12-13T20:11:02Z",
+                "count": 3
+              }
+            ]
+          },
+          "last_evidence": {
+            "ready": false,
+            "restarts": 0,
+            "waiting": [
+              null
+            ],
+            "last_termination": [],
+            "probe": {
+              "live": 200,
+              "ready": 503
+            },
+            "phase": "Running",
+            "ready_transition": [
+              "2026-12-13T20:11:02Z"
+            ],
+            "events": [
+              {
+                "reason": "Scheduled",
+                "message": "Successfully assigned cloudops/cloudops-sample-5bcf8b6986-mkwp2 to cloudops-worker2",
+                "lastTimestamp": null,
+                "count": null
+              },
+              {
+                "reason": "Pulled",
+                "message": "Container image \"cloudops-sample:0.1.0\" already present on machine",
+                "lastTimestamp": "2026-12-13T20:10:26Z",
+                "count": 1
+              },
+              {
+                "reason": "Created",
+                "message": "Created container: sample",
+                "lastTimestamp": "2026-12-13T20:10:26Z",
+                "count": 1
+              },
+              {
+                "reason": "Started",
+                "message": "Started container sample",
+                "lastTimestamp": "2026-12-13T20:10:26Z",
+                "count": 1
+              },
+              {
+                "reason": "Unhealthy",
+                "message": "Startup probe failed: Get \"http://10.244.2.22:8000/health/live\": dial tcp 10.244.2.22:8000: connect: connection refused",
+                "lastTimestamp": "2026-12-13T20:10:27Z",
+                "count": 1
+              },
+              {
+                "reason": "Unhealthy",
+                "message": "Readiness probe failed: HTTP probe failed with statuscode: 503",
+                "lastTimestamp": "2026-12-13T20:11:15Z",
+                "count": 9
+              }
+            ]
+          },
+          "action": "delete_unhealthy_pod",
+          "actor": "cloudops-healer",
+          "healthy_observations": 2,
+          "recovered_at": "2026-12-13T20:11:29.949154+00:00",
+          "recovery_seconds": 26.13667583465576,
+          "affected_kind": "Pod",
+          "action_id": 20,
+          "recovery_actor": "cloudops_requested_deletion_then_kubernetes_replacement",
+          "verification": {
+            "ready_replicas": 2,
+            "router_eligible": 2,
+            "healthy_observations": 2
+          }
+        }
+      }
+    },
+    {
+      "name": "Actual traffic continues while cloud layer is down",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Core incidents remain persistent while outbox waits",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Real incident SNS to SQS delivery processed after outage",
+      "passed": true,
+      "detail": {
+        "message_id": "cfb04988-9ee3-4ad0-9811-429e8803da4d",
+        "event_id": "incidents:36:open",
+        "received_at": "2026-12-13T20:11:59.302468+00:00",
+        "state": "processed",
+        "attempts": 1,
+        "error": null
+      }
+    },
+    {
+      "name": "Actual incident archived to S3",
+      "passed": true,
+      "detail": {
+        "key": "incidents/incidents-36-open.json",
+        "sha256": "e33710636ba161a9694568404d088fcf2a99c32c7f4fa8e78ab123c722766919",
+        "content": {
+          "event_id": "incidents:36:open",
+          "kind": "incidents",
+          "record": {
+            "correlation": "health:8571df64-c4d5-43de-b108-82ba0b256ff0",
+            "data": {
+              "action": "observe_native_or_workload_recovery",
+              "actor": "observer",
+              "affected_kind": "Pod",
+              "deployment": "cloudops-sample",
+              "deployment_uid": "17592119-ebd6-49b7-8608-7783b5672078",
+              "detected_at": "2026-12-13T20:11:03.799066+00:00",
+              "detection_seconds": 1.7990758419036865,
+              "evidence": {
+                "events": [
+                  {
+                    "count": null,
+                    "lastTimestamp": null,
+                    "message": "Successfully assigned cloudops/cloudops-sample-5bcf8b6986-mkwp2 to cloudops-worker2",
+                    "reason": "Scheduled"
+                  },
+                  {
+                    "count": 1,
+                    "lastTimestamp": "2026-12-13T20:10:26Z",
+                    "message": "Container image \"cloudops-sample:0.1.0\" already present on machine",
+                    "reason": "Pulled"
+                  },
+                  {
+                    "count": 1,
+                    "lastTimestamp": "2026-12-13T20:10:26Z",
+                    "message": "Created container: sample",
+                    "reason": "Created"
+                  },
+                  {
+                    "count": 1,
+                    "lastTimestamp": "2026-12-13T20:10:26Z",
+                    "message": "Started container sample",
+                    "reason": "Started"
+                  },
+                  {
+                    "count": 1,
+                    "lastTimestamp": "2026-12-13T20:10:27Z",
+                    "message": "Startup probe failed: Get \"http://10.244.2.22:8000/health/live\": dial tcp 10.244.2.22:8000: connect: connection refused",
+                    "reason": "Unhealthy"
+                  },
+                  {
+                    "count": 3,
+                    "lastTimestamp": "2026-12-13T20:11:02Z",
+                    "message": "Readiness probe failed: HTTP probe failed with statuscode: 503",
+                    "reason": "Unhealthy"
+                  }
+                ],
+                "last_termination": [],
+                "phase": "Running",
+                "probe": {
+                  "live": 200,
+                  "ready": 503
+                },
+                "ready": false,
+                "ready_transition": [
+                  "2026-12-13T20:11:02Z"
+                ],
+                "restarts": 0,
+                "waiting": [
+                  null
+                ]
+              },
+              "healthy_observations": 0,
+              "last_evidence": {
+                "events": [
+                  {
+                    "count": null,
+                    "lastTimestamp": null,
+                    "message": "Successfully assigned cloudops/cloudops-sample-5bcf8b6986-mkwp2 to cloudops-worker2",
+                    "reason": "Scheduled"
+                  },
+                  {
+                    "count": 1,
+                    "lastTimestamp": "2026-12-13T20:10:26Z",
+                    "message": "Container image \"cloudops-sample:0.1.0\" already present on machine",
+                    "reason": "Pulled"
+                  },
+                  {
+                    "count": 1,
+                    "lastTimestamp": "2026-12-13T20:10:26Z",
+                    "message": "Created container: sample",
+                    "reason": "Created"
+                  },
+                  {
+                    "count": 1,
+                    "lastTimestamp": "2026-12-13T20:10:26Z",
+                    "message": "Started container sample",
+                    "reason": "Started"
+                  },
+                  {
+                    "count": 1,
+                    "lastTimestamp": "2026-12-13T20:10:27Z",
+                    "message": "Startup probe failed: Get \"http://10.244.2.22:8000/health/live\": dial tcp 10.244.2.22:8000: connect: connection refused",
+                    "reason": "Unhealthy"
+                  },
+                  {
+                    "count": 3,
+                    "lastTimestamp": "2026-12-13T20:11:02Z",
+                    "message": "Readiness probe failed: HTTP probe failed with statuscode: 503",
+                    "reason": "Unhealthy"
+                  }
+                ],
+                "last_termination": [],
+                "phase": "Running",
+                "probe": {
+                  "live": 200,
+                  "ready": 503
+                },
+                "ready": false,
+                "ready_transition": [
+                  "2026-12-13T20:11:02Z"
+                ],
+                "restarts": 0,
+                "waiting": [
+                  null
+                ]
+              },
+              "onset_at": "2026-12-13T20:11:02Z",
+              "pod": "cloudops-sample-5bcf8b6986-mkwp2",
+              "pod_uid": "8571df64-c4d5-43de-b108-82ba0b256ff0",
+              "probable_cause": "Readiness failed while application liveness may remain healthy",
+              "recovered_at": null,
+              "recovery_seconds": null,
+              "severity": "error",
+              "type": "unready"
+            },
+            "id": 36,
+            "status": "open"
+          },
+          "schema_version": 1
+        }
+      }
+    },
+    {
+      "name": "Actual incident retrieved from CloudWatch Logs",
+      "passed": true,
+      "detail": [
+        {
+          "logStreamName": "engine-events",
+          "timestamp": 1797192718819,
+          "message": "{\"event_id\":\"incidents:36:open\",\"kind\":\"incidents\",\"record\":{\"correlation\":\"health:8571df64-c4d5-43de-b108-82ba0b256ff0\",\"data\":{\"action\":\"observe_native_or_workload_recovery\",\"actor\":\"observer\",\"affected_kind\":\"Pod\",\"deployment\":\"cloudops-sample\",\"deployment_uid\":\"17592119-ebd6-49b7-8608-7783b5672078\",\"detected_at\":\"2026-12-13T20:11:03.799066+00:00\",\"detection_seconds\":1.7990758419036865,\"evidence\":{\"events\":[{\"count\":null,\"lastTimestamp\":null,\"message\":\"Successfully assigned cloudops/cloudops-sample-5bcf8b6986-mkwp2 to cloudops-worker2\",\"reason\":\"Scheduled\"},{\"count\":1,\"lastTimestamp\":\"2026-12-13T20:10:26Z\",\"message\":\"Container image \\\"cloudops-sample:0.1.0\\\" already present on machine\",\"reason\":\"Pulled\"},{\"count\":1,\"lastTimestamp\":\"2026-12-13T20:10:26Z\",\"message\":\"Created container: sample\",\"reason\":\"Created\"},{\"count\":1,\"lastTimestamp\":\"2026-12-13T20:10:26Z\",\"message\":\"Started container sample\",\"reason\":\"Started\"},{\"count\":1,\"lastTimestamp\":\"2026-12-13T20:10:27Z\",\"message\":\"Startup probe failed: Get \\\"http://10.244.2.22:8000/health/live\\\": dial tcp 10.244.2.22:8000: connect: connection refused\",\"reason\":\"Unhealthy\"},{\"count\":3,\"lastTimestamp\":\"2026-12-13T20:11:02Z\",\"message\":\"Readiness probe failed: HTTP probe failed with statuscode: 503\",\"reason\":\"Unhealthy\"}],\"last_termination\":[],\"phase\":\"Running\",\"probe\":{\"live\":200,\"ready\":503},\"ready\":false,\"ready_transition\":[\"2026-12-13T20:11:02Z\"],\"restarts\":0,\"waiting\":[null]},\"healthy_observations\":0,\"last_evidence\":{\"events\":[{\"count\":null,\"lastTimestamp\":null,\"message\":\"Successfully assigned cloudops/cloudops-sample-5bcf8b6986-mkwp2 to cloudops-worker2\",\"reason\":\"Scheduled\"},{\"count\":1,\"lastTimestamp\":\"2026-12-13T20:10:26Z\",\"message\":\"Container image \\\"cloudops-sample:0.1.0\\\" already present on machine\",\"reason\":\"Pulled\"},{\"count\":1,\"lastTimestamp\":\"2026-12-13T20:10:26Z\",\"message\":\"Created container: sample\",\"reason\":\"Created\"},{\"count\":1,\"lastTimestamp\":\"2026-12-13T20:10:26Z\",\"message\":\"Started container sample\",\"reason\":\"Started\"},{\"count\":1,\"lastTimestamp\":\"2026-12-13T20:10:27Z\",\"message\":\"Startup probe failed: Get \\\"http://10.244.2.22:8000/health/live\\\": dial tcp 10.244.2.22:8000: connect: connection refused\",\"reason\":\"Unhealthy\"},{\"count\":3,\"lastTimestamp\":\"2026-12-13T20:11:02Z\",\"message\":\"Readiness probe failed: HTTP probe failed with statuscode: 503\",\"reason\":\"Unhealthy\"}],\"last_termination\":[],\"phase\":\"Running\",\"probe\":{\"live\":200,\"ready\":503},\"ready\":false,\"ready_transition\":[\"2026-12-13T20:11:02Z\"],\"restarts\":0,\"waiting\":[null]},\"onset_at\":\"2026-12-13T20:11:02Z\",\"pod\":\"cloudops-sample-5bcf8b6986-mkwp2\",\"pod_uid\":\"8571df64-c4d5-43de-b108-82ba0b256ff0\",\"probable_cause\":\"Readiness failed while application liveness may remain healthy\",\"recovered_at\":null,\"recovery_seconds\":null,\"severity\":\"error\",\"type\":\"unready\"},\"id\":36,\"status\":\"open\"},\"schema_version\":1}",
+          "ingestionTime": 1797192718821,
+          "eventId": "ad30357a-2757-4657-b0bc-3859d3c372b4"
+        }
+      ]
+    },
+    {
+      "name": "Duplicate notification has no second processing or remediation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Malformed event retries then reaches DLQ without remediation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Application and core monitoring remain functional",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "incident": {
+    "id": 36,
+    "correlation": "health:8571df64-c4d5-43de-b108-82ba0b256ff0",
+    "status": "resolved",
+    "data": {
+      "type": "unready",
+      "severity": "error",
+      "pod": "cloudops-sample-5bcf8b6986-mkwp2",
+      "pod_uid": "8571df64-c4d5-43de-b108-82ba0b256ff0",
+      "deployment": "cloudops-sample",
+      "deployment_uid": "17592119-ebd6-49b7-8608-7783b5672078",
+      "detected_at": "2026-12-13T20:11:03.799066+00:00",
+      "onset_at": "2026-12-13T20:11:02Z",
+      "detection_seconds": 1.7990758419036865,
+      "probable_cause": "Readiness failed while application liveness may remain healthy",
+      "evidence": {
+        "ready": false,
+        "restarts": 0,
+        "waiting": [
+          null
+        ],
+        "last_termination": [],
+        "probe": {
+          "live": 200,
+          "ready": 503
+        },
+        "phase": "Running",
+        "ready_transition": [
+          "2026-12-13T20:11:02Z"
+        ],
+        "events": [
+          {
+            "reason": "Scheduled",
+            "message": "Successfully assigned cloudops/cloudops-sample-5bcf8b6986-mkwp2 to cloudops-worker2",
+            "lastTimestamp": null,
+            "count": null
+          },
+          {
+            "reason": "Pulled",
+            "message": "Container image \"cloudops-sample:0.1.0\" already present on machine",
+            "lastTimestamp": "2026-12-13T20:10:26Z",
+            "count": 1
+          },
+          {
+            "reason": "Created",
+            "message": "Created container: sample",
+            "lastTimestamp": "2026-12-13T20:10:26Z",
+            "count": 1
+          },
+          {
+            "reason": "Started",
+            "message": "Started container sample",
+            "lastTimestamp": "2026-12-13T20:10:26Z",
+            "count": 1
+          },
+          {
+            "reason": "Unhealthy",
+            "message": "Startup probe failed: Get \"http://10.244.2.22:8000/health/live\": dial tcp 10.244.2.22:8000: connect: connection refused",
+            "lastTimestamp": "2026-12-13T20:10:27Z",
+            "count": 1
+          },
+          {
+            "reason": "Unhealthy",
+            "message": "Readiness probe failed: HTTP probe failed with statuscode: 503",
+            "lastTimestamp": "2026-12-13T20:11:02Z",
+            "count": 3
+          }
+        ]
+      },
+      "last_evidence": {
+        "ready": false,
+        "restarts": 0,
+        "waiting": [
+          null
+        ],
+        "last_termination": [],
+        "probe": {
+          "live": 200,
+          "ready": 503
+        },
+        "phase": "Running",
+        "ready_transition": [
+          "2026-12-13T20:11:02Z"
+        ],
+        "events": [
+          {
+            "reason": "Scheduled",
+            "message": "Successfully assigned cloudops/cloudops-sample-5bcf8b6986-mkwp2 to cloudops-worker2",
+            "lastTimestamp": null,
+            "count": null
+          },
+          {
+            "reason": "Pulled",
+            "message": "Container image \"cloudops-sample:0.1.0\" already present on machine",
+            "lastTimestamp": "2026-12-13T20:10:26Z",
+            "count": 1
+          },
+          {
+            "reason": "Created",
+            "message": "Created container: sample",
+            "lastTimestamp": "2026-12-13T20:10:26Z",
+            "count": 1
+          },
+          {
+            "reason": "Started",
+            "message": "Started container sample",
+            "lastTimestamp": "2026-12-13T20:10:26Z",
+            "count": 1
+          },
+          {
+            "reason": "Unhealthy",
+            "message": "Startup probe failed: Get \"http://10.244.2.22:8000/health/live\": dial tcp 10.244.2.22:8000: connect: connection refused",
+            "lastTimestamp": "2026-12-13T20:10:27Z",
+            "count": 1
+          },
+          {
+            "reason": "Unhealthy",
+            "message": "Readiness probe failed: HTTP probe failed with statuscode: 503",
+            "lastTimestamp": "2026-12-13T20:11:15Z",
+            "count": 9
+          }
+        ]
+      },
+      "action": "delete_unhealthy_pod",
+      "actor": "cloudops-healer",
+      "healthy_observations": 2,
+      "recovered_at": "2026-12-13T20:11:29.949154+00:00",
+      "recovery_seconds": 26.13667583465576,
+      "affected_kind": "Pod",
+      "action_id": 20,
+      "recovery_actor": "cloudops_requested_deletion_then_kubernetes_replacement",
+      "verification": {
+        "ready_replicas": 2,
+        "router_eligible": 2,
+        "healthy_observations": 2
+      }
+    }
+  },
+  "final_integration": {
+    "enabled": true,
+    "configured": true,
+    "label": "Locally emulated AWS-compatible services",
+    "endpoint": "http://floci.cloudops-services.svc.cluster.local:4566",
+    "last_success_at": "2026-12-13T20:13:17.944473+00:00",
+    "error": null,
+    "journal": {
+      "outbox": {
+        "delivered": 187
+      },
+      "processed": 2,
+      "receipts": [
+        {
+          "message_id": "359b9224-4bfa-4963-bfb1-6d6df4bdabbd",
+          "event_id": null,
+          "received_at": "2026-12-13T20:12:05.339029+00:00",
+          "state": "failed_awaiting_dlq",
+          "attempts": 3,
+          "error": "Unsupported notification schema"
+        },
+        {
+          "message_id": "925291eb-b056-4126-b541-38fda62c5199",
+          "event_id": "incidents:36:open",
+          "received_at": "2026-12-13T20:12:02.328917+00:00",
+          "state": "duplicate_ignored",
+          "attempts": 1,
+          "error": null
+        },
+        {
+          "message_id": "97448038-61a1-4f2e-9526-d6e2a3531cf5",
+          "event_id": "incidents:36:open",
+          "received_at": "2026-12-13T20:12:02.320143+00:00",
+          "state": "duplicate_ignored",
+          "attempts": 1,
+          "error": null
+        },
+        {
+          "message_id": "cfb04988-9ee3-4ad0-9811-429e8803da4d",
+          "event_id": "incidents:36:open",
+          "received_at": "2026-12-13T20:11:59.302468+00:00",
+          "state": "processed",
+          "attempts": 1,
+          "error": null
+        },
+        {
+          "message_id": "a62e40b0-a12b-414b-8574-cc3463ebcb83",
+          "event_id": null,
+          "received_at": "2026-12-13T20:08:50.040349+00:00",
+          "state": "failed_awaiting_dlq",
+          "attempts": 3,
+          "error": "Unsupported notification schema"
+        },
+        {
+          "message_id": "57134743-e480-4c83-8f6a-3b5abe01db6d",
+          "event_id": "incidents:35:open",
+          "received_at": "2026-12-13T20:08:47.027176+00:00",
+          "state": "duplicate_ignored",
+          "attempts": 1,
+          "error": null
+        },
+        {
+          "message_id": "3ea7cf93-bcb9-4c6c-b114-0b01134f8360",
+          "event_id": "incidents:35:open",
+          "received_at": "2026-12-13T20:08:47.019073+00:00",
+          "state": "duplicate_ignored",
+          "attempts": 1,
+          "error": null
+        },
+        {
+          "message_id": "4bd69fe2-cf98-4197-bc7c-70f3dd4345f9",
+          "event_id": "incidents:35:open",
+          "received_at": "2026-12-13T20:08:40.996820+00:00",
+          "state": "processed",
+          "attempts": 1,
+          "error": null
+        }
+      ],
+      "failed": []
+    },
+    "consumer_role": "notifications only; core recovery remains authoritative",
+    "connected": true,
+    "state": "connected",
+    "observed_at": "2026-12-13T20:13:20.720471+00:00",
+    "services": {
+      "s3": {
+        "bucket": "cloudops-archives",
+        "objects": [
+          {
+            "key": "actions/actions-19-attempting.json",
+            "size": 401,
+            "modified_at": "2026-12-13T20:08:40+00:00"
+          },
+          {
+            "key": "actions/actions-19-submitted_waiting_verification.json",
+            "size": 334,
+            "modified_at": "2026-12-13T20:08:40+00:00"
+          },
+          {
+            "key": "actions/actions-19-verified_recovered.json",
+            "size": 329,
+            "modified_at": "2026-12-13T20:08:40+00:00"
+          },
+          {
+            "key": "actions/actions-20-attempting.json",
+            "size": 401,
+            "modified_at": "2026-12-13T20:11:59+00:00"
+          },
+          {
+            "key": "actions/actions-20-submitted_waiting_verification.json",
+            "size": 334,
+            "modified_at": "2026-12-13T20:11:59+00:00"
+          },
+          {
+            "key": "actions/actions-20-verified_recovered.json",
+            "size": 329,
+            "modified_at": "2026-12-13T20:11:59+00:00"
+          },
+          {
+            "key": "actions/history-actions-1.json",
+            "size": 315,
+            "modified_at": "2026-12-13T20:06:54+00:00"
+          },
+          {
+            "key": "actions/history-actions-10.json",
+            "size": 318,
+            "modified_at": "2026-12-13T20:06:51+00:00"
+          },
+          {
+            "key": "actions/history-actions-11.json",
+            "size": 318,
+            "modified_at": "2026-12-13T20:06:51+00:00"
+          },
+          {
+            "key": "actions/history-actions-12.json",
+            "size": 350,
+            "modified_at": "2026-12-13T20:06:51+00:00"
+          },
+          {
+            "key": "actions/history-actions-13.json",
+            "size": 350,
+            "modified_at": "2026-12-13T20:06:51+00:00"
+          },
+          {
+            "key": "actions/history-actions-14.json",
+            "size": 318,
+            "modified_at": "2026-12-13T20:06:51+00:00"
+          },
+          {
+            "key": "actions/history-actions-15.json",
+            "size": 350,
+            "modified_at": "2026-12-13T20:06:51+00:00"
+          },
+          {
+            "key": "actions/history-actions-16.json",
+            "size": 350,
+            "modified_at": "2026-12-13T20:06:51+00:00"
+          },
+          {
+            "key": "actions/history-actions-17.json",
+            "size": 350,
+            "modified_at": "2026-12-13T20:06:51+00:00"
+          },
+          {
+            "key": "actions/history-actions-18.json",
+            "size": 350,
+            "modified_at": "2026-12-13T20:06:51+00:00"
+          },
+          {
+            "key": "actions/history-actions-2.json",
+            "size": 315,
+            "modified_at": "2026-12-13T20:06:54+00:00"
+          },
+          {
+            "key": "actions/history-actions-3.json",
+            "size": 402,
+            "modified_at": "2026-12-13T20:06:54+00:00"
+          },
+          {
+            "key": "actions/history-actions-4.json",
+            "size": 389,
+            "modified_at": "2026-12-13T20:06:54+00:00"
+          },
+          {
+            "key": "actions/history-actions-5.json",
+            "size": 287,
+            "modified_at": "2026-12-13T20:06:54+00:00"
+          },
+          {
+            "key": "actions/history-actions-6.json",
+            "size": 316,
+            "modified_at": "2026-12-13T20:06:54+00:00"
+          },
+          {
+            "key": "actions/history-actions-7.json",
+            "size": 359,
+            "modified_at": "2026-12-13T20:06:51+00:00"
+          },
+          {
+            "key": "actions/history-actions-8.json",
+            "size": 390,
+            "modified_at": "2026-12-13T20:06:51+00:00"
+          },
+          {
+            "key": "actions/history-actions-9.json",
+            "size": 288,
+            "modified_at": "2026-12-13T20:06:51+00:00"
+          },
+          {
+            "key": "backups/config-0656059d2a5d5663d85709acbda05c240fec0c4e3e25b0c28e49195ef3876d58.json",
+            "size": 1131,
+            "modified_at": "2026-12-13T20:08:40+00:00"
+          },
+          {
+            "key": "backups/config-fa9293d70d2944de5d824e6764dd4feb39faad9f51262934b7940baf57104cff.json",
+            "size": 1135,
+            "modified_at": "2026-12-13T20:07:14+00:00"
+          },
+          {
+            "key": "events/events-270.json",
+            "size": 220,
+            "modified_at": "2026-12-13T20:06:35+00:00"
+          },
+          {
+            "key": "events/events-271.json",
+            "size": 201,
+            "modified_at": "2026-12-13T20:07:26+00:00"
+          },
+          {
+            "key": "events/events-272.json",
+            "size": 477,
+            "modified_at": "2026-12-13T20:07:26+00:00"
+          },
+          {
+            "key": "events/events-273.json",
+            "size": 220,
+            "modified_at": "2026-12-13T20:07:26+00:00"
+          },
+          {
+            "key": "events/events-274.json",
+            "size": 201,
+            "modified_at": "2026-12-13T20:07:42+00:00"
+          },
+          {
+            "key": "events/events-275.json",
+            "size": 277,
+            "modified_at": "2026-12-13T20:08:40+00:00"
+          },
+          {
+            "key": "events/events-276.json",
+            "size": 321,
+            "modified_at": "2026-12-13T20:08:40+00:00"
+          },
+          {
+            "key": "events/events-277.json",
+            "size": 233,
+            "modified_at": "2026-12-13T20:08:40+00:00"
+          },
+          {
+            "key": "events/events-278.json",
+            "size": 288,
+            "modified_at": "2026-12-13T20:08:40+00:00"
+          },
+          {
+            "key": "events/events-279.json",
+            "size": 240,
+            "modified_at": "2026-12-13T20:09:30+00:00"
+          },
+          {
+            "key": "events/events-280.json",
+            "size": 202,
+            "modified_at": "2026-12-13T20:09:43+00:00"
+          },
+          {
+            "key": "events/events-281.json",
+            "size": 202,
+            "modified_at": "2026-12-13T20:09:43+00:00"
+          },
+          {
+            "key": "events/events-282.json",
+            "size": 201,
+            "modified_at": "2026-12-13T20:10:28+00:00"
+          },
+          {
+            "key": "events/events-283.json",
+            "size": 477,
+            "modified_at": "2026-12-13T20:10:28+00:00"
+          }
+        ],
+        "truncated": true
+      },
+      "logs": {
+        "group": "cloudops-management",
+        "stream": "engine-events",
+        "events": [
+          {
+            "timestamp": 1797192520963,
+            "message": "{\"event_id\":\"config:0656059d2a5d5663d85709acbda05c240fec0c4e3e25b0c28e49195ef3876d58\",\"kind\":\"backups\",\"record\":{\"advanced_policy\":{},\"healing_enabled\":true,\"kind\":\"cloudops_configuration\",\"observed_at\":\"2026-12-13T20:08:40.392548+00:00\",\"routing_strategy\":\"adaptive\",\"sample\":{\"deployment_uid\":\"17592119-ebd6-49b7-8608-7783b5672078\",\"image\":\"cloudops-sample:0.1.0\",\"livenessProbe\":{\"failureThreshold\":3,\"httpGet\":{\"path\":\"/health/live\",\"port\":\"http\",\"scheme\":\"HTTP\"},\"periodSeconds\":5,\"successThreshold\":1,\"timeoutSeconds\":1},\"readinessProbe\":{\"failureThreshold\":2,\"httpGet\":{\"path\":\"/health/ready\",\"port\":\"http\",\"scheme\":\"HTTP\"},\"periodSeconds\":2,\"successThreshold\":1,\"timeoutSeconds\":1},\"replicas\":2,\"resources\":{\"limits\":{\"cpu\":\"500m\",\"memory\":\"128Mi\"},\"requests\":{\"cpu\":\"50m\",\"memory\":\"64Mi\"}}},\"scaling_policy\":{\"cpu_target_percent\":70,\"failure_target_fraction\":0.05,\"fixed_replicas\":2,\"latency_target_seconds\":0.3,\"max_replicas\":4,\"memory_target_fraction\":0.75,\"min_replicas\":2,\"mode\":\"fixed\",\"rps_per_pod\":4,\"scale_down_cooldown\":30,\"scale_up_cooldown\":15,\"stabilization_seconds\":60},\"schema_version\":1},\"schema_version\":1}",
+            "ingestionTime": 1797192520967
+          },
+          {
+            "timestamp": 1797192570483,
+            "message": "{\"event_id\":\"events:279\",\"kind\":\"events\",\"record\":{\"created_at\":\"2026-12-13T20:09:30.088616+00:00\",\"id\":279,\"kind\":\"traffic_finished\",\"payload\":{\"id\":\"ec1a1e4432f34f85a385daebbc6ccb3e\",\"responses\":{\"200\":1121,\"503\":25}}},\"schema_version\":1}",
+            "ingestionTime": 1797192570487
+          },
+          {
+            "timestamp": 1797192583924,
+            "message": "{\"event_id\":\"events:280\",\"kind\":\"events\",\"record\":{\"created_at\":\"2026-12-13T20:09:43.519638+00:00\",\"id\":280,\"kind\":\"testing_window_disabled\",\"payload\":{\"restored_original_env\":true}},\"schema_version\":1}",
+            "ingestionTime": 1797192583927
+          },
+          {
+            "timestamp": 1797192584003,
+            "message": "{\"event_id\":\"events:281\",\"kind\":\"events\",\"record\":{\"created_at\":\"2026-12-13T20:09:43.555001+00:00\",\"id\":281,\"kind\":\"testing_window_disabled\",\"payload\":{\"restored_original_env\":true}},\"schema_version\":1}",
+            "ingestionTime": 1797192584005
+          },
+          {
+            "timestamp": 1797192628218,
+            "message": "{\"event_id\":\"events:282\",\"kind\":\"events\",\"record\":{\"created_at\":\"2026-12-13T20:10:25.699160+00:00\",\"id\":282,\"kind\":\"mode_transition_started\",\"payload\":{\"from\":\"fixed\",\"to\":\"fixed\"}},\"schema_version\":1}",
+            "ingestionTime": 1797192628221
+          },
+          {
+            "timestamp": 1797192628244,
+            "message": "{\"event_id\":\"events:283\",\"kind\":\"events\",\"record\":{\"created_at\":\"2026-12-13T20:10:25.724117+00:00\",\"id\":283,\"kind\":\"mode_transition_verified\",\"payload\":{\"hpa_exists\":false,\"policy\":{\"cpu_target_percent\":70,\"failure_target_fraction\":0.05,\"fixed_replicas\":2,\"latency_target_seconds\":0.3,\"max_replicas\":4,\"memory_target_fraction\":0.75,\"min_replicas\":2,\"mode\":\"fixed\",\"rps_per_pod\":4,\"scale_down_cooldown\":30,\"scale_up_cooldown\":15,\"stabilization_seconds\":60}}},\"schema_version\":1}",
+            "ingestionTime": 1797192628246
+          },
+          {
+            "timestamp": 1797192628267,
+            "message": "{\"event_id\":\"events:284\",\"kind\":\"events\",\"record\":{\"created_at\":\"2026-12-13T20:10:25.748277+00:00\",\"id\":284,\"kind\":\"routing_strategy_changed\",\"payload\":{\"actor\":\"administrator\",\"strategy\":\"adaptive\"}},\"schema_version\":1}",
+            "ingestionTime": 1797192628269
+          },
+          {
+            "timestamp": 1797192637979,
+            "message": "{\"event_id\":\"events:285\",\"kind\":\"events\",\"record\":{\"created_at\":\"2026-12-13T20:10:35.869668+00:00\",\"id\":285,\"kind\":\"testing_window_armed\",\"payload\":{\"expires_at\":1797192935.8626842}},\"schema_version\":1}",
+            "ingestionTime": 1797192637981
+          },
+          {
+            "timestamp": 1797192718819,
+            "message": "{\"event_id\":\"incidents:36:open\",\"kind\":\"incidents\",\"record\":{\"correlation\":\"health:8571df64-c4d5-43de-b108-82ba0b256ff0\",\"data\":{\"action\":\"observe_native_or_workload_recovery\",\"actor\":\"observer\",\"affected_kind\":\"Pod\",\"deployment\":\"cloudops-sample\",\"deployment_uid\":\"17592119-ebd6-49b7-8608-7783b5672078\",\"detected_at\":\"2026-12-13T20:11:03.799066+00:00\",\"detection_seconds\":1.7990758419036865,\"evidence\":{\"events\":[{\"count\":null,\"lastTimestamp\":null,\"message\":\"Successfully assigned cloudops/cloudops-sample-5bcf8b6986-mkwp2 to cloudops-worker2\",\"reason\":\"Scheduled\"},{\"count\":1,\"lastTimestamp\":\"2026-12-13T20:10:26Z\",\"message\":\"Container image \\\"cloudops-sample:0.1.0\\\" already present on machine\",\"reason\":\"Pulled\"},{\"count\":1,\"lastTimestamp\":\"2026-12-13T20:10:26Z\",\"message\":\"Created container: sample\",\"reason\":\"Created\"},{\"count\":1,\"lastTimestamp\":\"2026-12-13T20:10:26Z\",\"message\":\"Started container sample\",\"reason\":\"Started\"},{\"count\":1,\"lastTimestamp\":\"2026-12-13T20:10:27Z\",\"message\":\"Startup probe failed: Get \\\"http://10.244.2.22:8000/health/live\\\": dial tcp 10.244.2.22:8000: connect: connection refused\",\"reason\":\"Unhealthy\"},{\"count\":3,\"lastTimestamp\":\"2026-12-13T20:11:02Z\",\"message\":\"Readiness probe failed: HTTP probe failed with statuscode: 503\",\"reason\":\"Unhealthy\"}],\"last_termination\":[],\"phase\":\"Running\",\"probe\":{\"live\":200,\"ready\":503},\"ready\":false,\"ready_transition\":[\"2026-12-13T20:11:02Z\"],\"restarts\":0,\"waiting\":[null]},\"healthy_observations\":0,\"last_evidence\":{\"events\":[{\"count\":null,\"lastTimestamp\":null,\"message\":\"Successfully assigned cloudops/cloudops-sample-5bcf8b6986-mkwp2 to cloudops-worker2\",\"reason\":\"Scheduled\"},{\"count\":1,\"lastTimestamp\":\"2026-12-13T20:10:26Z\",\"message\":\"Container image \\\"cloudops-sample:0.1.0\\\" already present on machine\",\"reason\":\"Pulled\"},{\"count\":1,\"lastTimestamp\":\"2026-12-13T20:10:26Z\",\"message\":\"Created container: sample\",\"reason\":\"Created\"},{\"count\":1,\"lastTimestamp\":\"2026-12-13T20:10:26Z\",\"message\":\"Started container sample\",\"reason\":\"Started\"},{\"count\":1,\"lastTimestamp\":\"2026-12-13T20:10:27Z\",\"message\":\"Startup probe failed: Get \\\"http://10.244.2.22:8000/health/live\\\": dial tcp 10.244.2.22:8000: connect: connection refused\",\"reason\":\"Unhealthy\"},{\"count\":3,\"lastTimestamp\":\"2026-12-13T20:11:02Z\",\"message\":\"Readiness probe failed: HTTP probe failed with statuscode: 503\",\"reason\":\"Unhealthy\"}],\"last_termination\":[],\"phase\":\"Running\",\"probe\":{\"live\":200,\"ready\":503},\"ready\":false,\"ready_transition\":[\"2026-12-13T20:11:02Z\"],\"restarts\":0,\"waiting\":[null]},\"onset_at\":\"2026-12-13T20:11:02Z\",\"pod\":\"cloudops-sample-5bcf8b6986-mkwp2\",\"pod_uid\":\"8571df64-c4d5-43de-b108-82ba0b256ff0\",\"probable_cause\":\"Readiness failed while application liveness may remain healthy\",\"recovered_at\":null,\"recovery_seconds\":null,\"severity\":\"error\",\"type\":\"unready\"},\"id\":36,\"status\":\"open\"},\"schema_version\":1}",
+            "ingestionTime": 1797192718821
+          },
+          {
+            "timestamp": 1797192719038,
+            "message": "{\"event_id\":\"events:286\",\"kind\":\"events\",\"record\":{\"created_at\":\"2026-12-13T20:10:56.830513+00:00\",\"id\":286,\"kind\":\"traffic_started\",\"payload\":{\"config\":{\"concurrency\":4,\"duration_seconds\":120,\"profile\":\"increased\"},\"id\":\"3f9ec931f83444ad87d1134a63fb8819\"}},\"schema_version\":1}",
+            "ingestionTime": 1797192719040
+          },
+          {
+            "timestamp": 1797192719138,
+            "message": "{\"event_id\":\"events:287\",\"kind\":\"events\",\"record\":{\"created_at\":\"2026-12-13T20:11:00.226416+00:00\",\"id\":287,\"kind\":\"operator_fault_applied\",\"payload\":{\"id\":\"d337860514c1433b9cdc5b0bebd1cc9d\",\"mode\":\"unhealthy\",\"pod\":\"cloudops-sample-5bcf8b6986-mkwp2\",\"pod_uid\":\"8571df64-c4d5-43de-b108-82ba0b256ff0\"}},\"schema_version\":1}",
+            "ingestionTime": 1797192719141
+          },
+          {
+            "timestamp": 1797192719161,
+            "message": "{\"event_id\":\"events:288\",\"kind\":\"events\",\"record\":{\"created_at\":\"2026-12-13T20:11:03.806705+00:00\",\"id\":288,\"kind\":\"incident_detected\",\"payload\":{\"id\":36,\"pod\":\"cloudops-sample-5bcf8b6986-mkwp2\",\"type\":\"unready\"}},\"schema_version\":1}",
+            "ingestionTime": 1797192719163
+          },
+          {
+            "timestamp": 1797192719189,
+            "message": "{\"event_id\":\"actions:20:attempting\",\"kind\":\"actions\",\"record\":{\"action\":\"delete_unhealthy_pod\",\"actor\":\"cloudops-healer\",\"created_at\":\"2026-12-13T20:11:17.603357+00:00\",\"id\":20,\"incident_id\":36,\"outcome\":\"attempting\",\"payload\":{\"probe\":{\"live\":200,\"ready\":503},\"reason\":\"Readiness failed while application liveness may remain healthy\",\"uid\":\"8571df64-c4d5-43de-b108-82ba0b256ff0\"}},\"schema_version\":1}",
+            "ingestionTime": 1797192719191
+          },
+          {
+            "timestamp": 1797192719212,
+            "message": "{\"event_id\":\"actions:20:submitted_waiting_verification\",\"kind\":\"actions\",\"record\":{\"action\":\"delete_unhealthy_pod\",\"actor\":\"cloudops-healer\",\"created_at\":\"2026-12-13T20:11:17.603357+00:00\",\"id\":20,\"incident_id\":36,\"outcome\":\"submitted_waiting_verification\",\"payload\":{\"uid\":\"8571df64-c4d5-43de-b108-82ba0b256ff0\"}},\"schema_version\":1}",
+            "ingestionTime": 1797192719214
+          },
+          {
+            "timestamp": 1797192719232,
+            "message": "{\"event_id\":\"actions:20:verified_recovered\",\"kind\":\"actions\",\"record\":{\"action\":\"delete_unhealthy_pod\",\"actor\":\"cloudops-healer\",\"created_at\":\"2026-12-13T20:11:17.603357+00:00\",\"id\":20,\"incident_id\":36,\"outcome\":\"verified_recovered\",\"payload\":{\"healthy_observations\":2,\"ready_replicas\":2,\"router_eligible\":2}},\"schema_version\":1}",
+            "ingestionTime": 1797192719234
+          },
+          {
+            "timestamp": 1797192719259,
+            "message": "{\"event_id\":\"incidents:36:resolved:unready:error\",\"kind\":\"incidents\",\"record\":{\"correlation\":\"health:8571df64-c4d5-43de-b108-82ba0b256ff0\",\"data\":{\"action\":\"delete_unhealthy_pod\",\"action_id\":20,\"actor\":\"cloudops-healer\",\"affected_kind\":\"Pod\",\"deployment\":\"cloudops-sample\",\"deployment_uid\":\"17592119-ebd6-49b7-8608-7783b5672078\",\"detected_at\":\"2026-12-13T20:11:03.799066+00:00\",\"detection_seconds\":1.7990758419036865,\"evidence\":{\"events\":[{\"count\":null,\"lastTimestamp\":null,\"message\":\"Successfully assigned cloudops/cloudops-sample-5bcf8b6986-mkwp2 to cloudops-worker2\",\"reason\":\"Scheduled\"},{\"count\":1,\"lastTimestamp\":\"2026-12-13T20:10:26Z\",\"message\":\"Container image \\\"cloudops-sample:0.1.0\\\" already present on machine\",\"reason\":\"Pulled\"},{\"count\":1,\"lastTimestamp\":\"2026-12-13T20:10:26Z\",\"message\":\"Created container: sample\",\"reason\":\"Created\"},{\"count\":1,\"lastTimestamp\":\"2026-12-13T20:10:26Z\",\"message\":\"Started container sample\",\"reason\":\"Started\"},{\"count\":1,\"lastTimestamp\":\"2026-12-13T20:10:27Z\",\"message\":\"Startup probe failed: Get \\\"http://10.244.2.22:8000/health/live\\\": dial tcp 10.244.2.22:8000: connect: connection refused\",\"reason\":\"Unhealthy\"},{\"count\":3,\"lastTimestamp\":\"2026-12-13T20:11:02Z\",\"message\":\"Readiness probe failed: HTTP probe failed with statuscode: 503\",\"reason\":\"Unhealthy\"}],\"last_termination\":[],\"phase\":\"Running\",\"probe\":{\"live\":200,\"ready\":503},\"ready\":false,\"ready_transition\":[\"2026-12-13T20:11:02Z\"],\"restarts\":0,\"waiting\":[null]},\"healthy_observations\":2,\"last_evidence\":{\"events\":[{\"count\":null,\"lastTimestamp\":null,\"message\":\"Successfully assigned cloudops/cloudops-sample-5bcf8b6986-mkwp2 to cloudops-worker2\",\"reason\":\"Scheduled\"},{\"count\":1,\"lastTimestamp\":\"2026-12-13T20:10:26Z\",\"message\":\"Container image \\\"cloudops-sample:0.1.0\\\" already present on machine\",\"reason\":\"Pulled\"},{\"count\":1,\"lastTimestamp\":\"2026-12-13T20:10:26Z\",\"message\":\"Created container: sample\",\"reason\":\"Created\"},{\"count\":1,\"lastTimestamp\":\"2026-12-13T20:10:26Z\",\"message\":\"Started container sample\",\"reason\":\"Started\"},{\"count\":1,\"lastTimestamp\":\"2026-12-13T20:10:27Z\",\"message\":\"Startup probe failed: Get \\\"http://10.244.2.22:8000/health/live\\\": dial tcp 10.244.2.22:8000: connect: connection refused\",\"reason\":\"Unhealthy\"},{\"count\":9,\"lastTimestamp\":\"2026-12-13T20:11:15Z\",\"message\":\"Readiness probe failed: HTTP probe failed with statuscode: 503\",\"reason\":\"Unhealthy\"}],\"last_termination\":[],\"phase\":\"Running\",\"probe\":{\"live\":200,\"ready\":503},\"ready\":false,\"ready_transition\":[\"2026-12-13T20:11:02Z\"],\"restarts\":0,\"waiting\":[null]},\"onset_at\":\"2026-12-13T20:11:02Z\",\"pod\":\"cloudops-sample-5bcf8b6986-mkwp2\",\"pod_uid\":\"8571df64-c4d5-43de-b108-82ba0b256ff0\",\"probable_cause\":\"Readiness failed while application liveness may remain healthy\",\"recovered_at\":\"2026-12-13T20:11:29.949154+00:00\",\"recovery_actor\":\"cloudops_requested_deletion_then_kubernetes_replacement\",\"recovery_seconds\":26.13667583465576,\"severity\":\"error\",\"type\":\"unready\",\"verification\":{\"healthy_observations\":2,\"ready_replicas\":2,\"router_eligible\":2}},\"id\":36,\"status\":\"resolved\"},\"schema_version\":1}",
+            "ingestionTime": 1797192719261
+          },
+          {
+            "timestamp": 1797192719281,
+            "message": "{\"event_id\":\"events:289\",\"kind\":\"events\",\"record\":{\"created_at\":\"2026-12-13T20:11:29.961086+00:00\",\"id\":289,\"kind\":\"incident_recovery_verified\",\"payload\":{\"actor\":\"cloudops_requested_deletion_then_kubernetes_replacement\",\"id\":36,\"recovery_seconds\":26.13667583465576}},\"schema_version\":1}",
+            "ingestionTime": 1797192719282
+          },
+          {
+            "timestamp": 1797192764332,
+            "message": "{\"event_id\":\"events:290\",\"kind\":\"events\",\"record\":{\"created_at\":\"2026-12-13T20:12:42.697183+00:00\",\"id\":290,\"kind\":\"traffic_finished\",\"payload\":{\"id\":\"3f9ec931f83444ad87d1134a63fb8819\",\"responses\":{\"200\":1135,\"503\":2}}},\"schema_version\":1}",
+            "ingestionTime": 1797192764396
+          },
+          {
+            "timestamp": 1797192779608,
+            "message": "{\"event_id\":\"events:291\",\"kind\":\"events\",\"record\":{\"created_at\":\"2026-12-13T20:12:58.866936+00:00\",\"id\":291,\"kind\":\"testing_window_disabled\",\"payload\":{\"restored_original_env\":true}},\"schema_version\":1}",
+            "ingestionTime": 1797192779622
+          },
+          {
+            "timestamp": 1797192779668,
+            "message": "{\"event_id\":\"events:292\",\"kind\":\"events\",\"record\":{\"created_at\":\"2026-12-13T20:12:59.021026+00:00\",\"id\":292,\"kind\":\"testing_window_disabled\",\"payload\":{\"restored_original_env\":true}},\"schema_version\":1}",
+            "ingestionTime": 1797192779672
+          }
+        ]
+      },
+      "sns": {
+        "topic": "arn:aws:sns:us-east-1:000000000000:cloudops-incidents",
+        "attributes": {
+          "Policy": "{\"Version\":\"2008-10-17\",\"Id\":\"__default_policy_ID\",\"Statement\":[{\"Sid\":\"__default_statement_ID\",\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"*\"},\"Action\":[\"SNS:GetTopicAttributes\",\"SNS:SetTopicAttributes\",\"SNS:AddPermission\",\"SNS:RemovePermission\",\"SNS:DeleteTopic\",\"SNS:Subscribe\",\"SNS:ListSubscriptionsByTopic\",\"SNS:Publish\"],\"Resource\":\"arn:aws:sns:us-east-1:000000000000:cloudops-incidents\",\"Condition\":{\"StringEquals\":{\"AWS:SourceOwner\":\"000000000000\"}}}]}",
+          "TopicArn": "arn:aws:sns:us-east-1:000000000000:cloudops-incidents",
+          "EffectiveDeliveryPolicy": "",
+          "DisplayName": "",
+          "DeliveryPolicy": "",
+          "SubscriptionsConfirmed": "1",
+          "SubscriptionsPending": "0",
+          "SubscriptionsDeleted": "0",
+          "Owner": "000000000000"
+        }
+      },
+      "sqs": {
+        "queue": "http://floci.cloudops-services.svc.cluster.local:4566/000000000000/cloudops-incidents",
+        "attributes": {
+          "ApproximateNumberOfMessages": "0",
+          "ApproximateNumberOfMessagesNotVisible": "0",
+          "RedrivePolicy": "{\"deadLetterTargetArn\":\"arn:aws:sqs:us-east-1:000000000000:cloudops-incidents-dlq\",\"maxReceiveCount\":3}"
+        },
+        "dead_letter": {
+          "ApproximateNumberOfMessages": "0"
+        }
+      }
+    }
+  },
+  "actual_jobs": [
+    {
+      "id": "d337860514c1433b9cdc5b0bebd1cc9d",
+      "kind": "fault",
+      "status": "applied",
+      "started_at": "2026-12-13T20:11:00.172538+00:00",
+      "pod": "cloudops-sample-5bcf8b6986-mkwp2",
+      "pod_uid": "8571df64-c4d5-43de-b108-82ba0b256ff0",
+      "mode": "unhealthy",
+      "duration_seconds": 30,
+      "applied_at": "2026-12-13T20:11:00.225992+00:00"
+    },
+    {
+      "id": "3f9ec931f83444ad87d1134a63fb8819",
+      "kind": "traffic",
+      "status": "stopped",
+      "started_at": "2026-12-13T20:10:56.821026+00:00",
+      "config": {
+        "profile": "increased",
+        "duration_seconds": 120,
+        "concurrency": 4
+      },
+      "responses": {
+        "200": 1135,
+        "503": 2
+      },
+      "pod_distribution": {
+        "cloudops-sample-5bcf8b6986-mkwp2": 18,
+        "cloudops-sample-5bcf8b6986-npngm": 694,
+        "cloudops-sample-5bcf8b6986-gxnhj": 425
+      },
+      "successful_pod_distribution": {
+        "cloudops-sample-5bcf8b6986-mkwp2": 16,
+        "cloudops-sample-5bcf8b6986-npngm": 694,
+        "cloudops-sample-5bcf8b6986-gxnhj": 425
+      },
+      "completed": 1137,
+      "elapsed_seconds": 100.41036931500003,
+      "average_client_latency_seconds": 0.33094246300178015,
+      "ended_at": "2026-12-13T20:12:41.919965+00:00"
+    },
+    {
+      "id": "a6adca34039245d2a25c7cd9c38b8421",
+      "kind": "fault",
+      "status": "applied",
+      "started_at": "2026-12-13T20:07:50.168202+00:00",
+      "pod": "cloudops-sample-5bcf8b6986-5nlns",
+      "pod_uid": "8963dc2f-3ad9-4356-a173-588a9543d9cb",
+      "mode": "unhealthy",
+      "duration_seconds": 30,
+      "applied_at": "2026-12-13T20:07:50.199371+00:00"
+    },
+    {
+      "id": "ec1a1e4432f34f85a385daebbc6ccb3e",
+      "kind": "traffic",
+      "status": "stopped",
+      "started_at": "2026-12-13T20:07:47.000649+00:00",
+      "config": {
+        "profile": "increased",
+        "duration_seconds": 120,
+        "concurrency": 4
+      },
+      "responses": {
+        "200": 1121,
+        "503": 25
+      },
+      "pod_distribution": {
+        "cloudops-sample-5bcf8b6986-5nlns": 39,
+        "cloudops-sample-5bcf8b6986-txwvq": 653,
+        "cloudops-sample-5bcf8b6986-njffr": 454
+      },
+      "successful_pod_distribution": {
+        "cloudops-sample-5bcf8b6986-5nlns": 14,
+        "cloudops-sample-5bcf8b6986-txwvq": 653,
+        "cloudops-sample-5bcf8b6986-njffr": 454
+      },
+      "completed": 1146,
+      "elapsed_seconds": 98.97498393599926,
+      "average_client_latency_seconds": 0.3221439479103795,
+      "ended_at": "2026-12-13T20:09:30.083169+00:00"
+    },
+    {
+      "id": "4da3eb6d36d546428ef3eaac02bd74ff",
+      "kind": "traffic",
+      "status": "completed",
+      "started_at": "2026-12-13T19:33:22.342535+00:00",
+      "config": {
+        "profile": "normal",
+        "duration_seconds": 5,
+        "concurrency": 2
+      },
+      "responses": {
+        "200": 42
+      },
+      "pod_distribution": {
+        "cloudops-sample-548f5c777-95jsb": 21,
+        "cloudops-sample-548f5c777-gklns": 21
+      },
+      "successful_pod_distribution": {
+        "cloudops-sample-548f5c777-95jsb": 21,
+        "cloudops-sample-548f5c777-gklns": 21
+      },
+      "completed": 42,
+      "elapsed_seconds": 6.113427850999869,
+      "average_client_latency_seconds": 0.21922486000002686,
+      "ended_at": "2026-12-13T19:33:29.849734+00:00"
+    }
+  ]
+}

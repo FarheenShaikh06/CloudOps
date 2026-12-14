@@ -28,14 +28,28 @@ def main(output_path=None):
         raw = manage.kube("get", "hpa", "cloudops-sample", "-n", "cloudops", "--ignore-not-found", "-o", "json", quiet=True)
         return json.loads(raw) if raw.strip() else None
 
+    def read(client, path, **kwargs):
+        # A transient port-forward/HTTP connection close is not an assertion
+        # result. Retry only observations, never ambiguous infrastructure writes.
+        for attempt in range(3):
+            try:
+                response = client.get(path, **kwargs)
+                response.raise_for_status()
+                return response.json()
+            except httpx.TransportError as error:
+                report.setdefault("observation_transport_errors", []).append({
+                    "at": datetime.now(timezone.utc).isoformat(), "path": path,
+                    "error": type(error).__name__, "attempt": attempt+1})
+                if attempt == 2:
+                    raise
+                time.sleep(1)
+
     try:
-        with tunnel("service/cloudops-manager", port=18082, remote=8081) as manager_url, tunnel() as router_url:
+        with tunnel("service/cloudops-manager", port=18082, remote=8081) as manager_url, tunnel(port=18085) as router_url:
             with httpx.Client(base_url=manager_url, headers=headers, trust_env=False, timeout=150) as manager, \
                  httpx.Client(base_url=router_url, headers=headers, trust_env=False, timeout=10) as router:
                 def state():
-                    response = manager.get("/admin/state", params={"limit": 500})
-                    response.raise_for_status()
-                    return response.json()
+                    return read(manager, "/admin/state", params={"limit": 500})
 
                 def mode(name, **kwargs):
                     payload = {"mode": name, "fixed_replicas": 2, "min_replicas": 2, "max_replicas": 4,
@@ -49,7 +63,7 @@ def main(output_path=None):
                     while time.monotonic() < deadline:
                         s = state()
                         dep = json.loads(manage.kube("get", "deployment", "cloudops-sample", "-n", "cloudops", "-o", "json", quiet=True))
-                        backends = router.get("/admin/state").json()
+                        backends = read(router, "/admin/state")
                         ready = [b["name"] for b in backends["backends"] if b["eligible"]]
                         entry = {"at": datetime.now(timezone.utc).isoformat(), "mode": s["policy"]["mode"], "replicas": dep["spec"]["replicas"],
                                  "ready": dep.get("status", {}).get("readyReplicas", 0), "router_backends": ready,

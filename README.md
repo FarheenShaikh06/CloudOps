@@ -2,7 +2,7 @@
 
 Local cloud-native infrastructure management for CE408. Kubernetes and the custom management engine are the core; Floci is an optional AWS-compatible service layer after the core is stable. No real cloud resources or accounts are used.
 
-**Development status:** Phases 1–8 are verified, including the central API and seven-page React dashboard. Phase 8 passed 72 Python and two frontend unit tests, 15 production checks, rendered-browser controls and routing/scaling/monitoring/TLS regressions. See [PROJECT_STATUS.md](PROJECT_STATUS.md). Phase 9 optional Floci services follow resource/contract gates. Comprehensive benchmarks and academic deliverables remain deferred.
+**Development status:** Phases 1–9 are verified: central API, React dashboard, optional locally tested Floci S3/Logs/SNS/SQS, advanced diagnosis/critical policies, guarded verified-template rollback and actual resource efficiency. Phase 9 passed 107 Python tests, two frontend tests, live contracts/integration/advanced/combined gates, earlier core regressions and 21 final audits. See [PROJECT_STATUS.md](PROJECT_STATUS.md) for evidence and limits. Comprehensive Phase 10 benchmarks and academic deliverables remain deferred.
 
 - [Unified requirements](PROJECT_SPEC.md)
 - [Architecture diagram](docs/architecture.md)
@@ -16,6 +16,9 @@ Local cloud-native infrastructure management for CE408. Kubernetes and the custo
 - [Central backend API, authentication and bounded testing](docs/backend.md)
 - [React dashboard and browser verification](docs/dashboard.md)
 - [Launching and stopping the local platform](docs/operations.md)
+- [Advanced rollback, policies and resource analysis](docs/advanced.md)
+
+For the existing complete platform, start with [resume/stop instructions](docs/operations.md), then open the authenticated dashboard through `.venv/Scripts/python.exe -m scripts.open_dashboard` at <http://127.0.0.1:18083/>. React and Swagger assets run in the existing manager container; no CDN or frontend container is required. The historical phase-specific setup below is for first installation, not a reason to recreate the working cluster.
 
 ## Phase 2 setup and verification
 
@@ -82,10 +85,10 @@ kubectl --kubeconfig work/cloudops.kubeconfig --context kind-cloudops -n cloudop
 
 Open <http://127.0.0.1:18081/identity> or `/work?delay_ms=100&cpu_ms=10` for actual selected-pod responses. The router discovers ready EndpointSlices and selects individual pod IPs using round robin, least active requests or measured adaptive scores. Prometheus collects its real arrival, completion, latency and per-pod distribution metrics.
 
-The manager queries those metrics plus Kubernetes CPU/memory/health and runs one selected scaling mode: fixed, native CPU HPA or custom multi-metric. A Lease and action lock coordinate bounded scaling and healing. SQLite retains policies, decisions, events, incidents and action outcomes on a local PVC. Internal administration requires a generated token held in a Kubernetes Secret; the Phase 7 general backend and React dashboard are not implemented yet.
+The manager queries those metrics plus Kubernetes CPU/memory/health and runs one selected scaling mode: fixed, native CPU HPA or custom multi-metric. A Lease and action lock coordinate bounded scaling, healing and opt-in verified-template rollback. SQLite retains policies, decisions, events, incidents and action outcomes. The central authenticated FastAPI API and eight-page React dashboard reuse this manager and database. Browser sessions/CSRF and distinct bounded fault credentials protect controls.
 
 Verification scripts: `verify_router.py`, `verify_scaling.py`, `verify_recovery.py`, `verify_integrated.py`, and `monitoring_regression.py 6`. They perform actual project-scoped operations, not dry runs. Fault verification temporarily enables authenticated 30-second test controls, restores disabled controls afterward, and returns fixed two replicas. Consult each module's documentation before running fault/load tests.
 
 ## Later phases
 
-The general management API, React dashboard, automated rollback and Locust comparisons retain all requirements in PROJECT_SPEC.md. SQLite persistence was introduced with the Phase 5/6 engines and will be reused by the later backend. Floci is disabled; its documented support requires live contract tests before integration. No benchmark improvement claims are made from functional acceptance traffic.
+The original requirements remain in PROJECT_SPEC.md. Optional Floci passed actual pinned service contracts, persistence, idempotency, poison-message and outage-isolation checks. Core recovery commits to SQLite before asynchronous archival/notifications; the queue consumer never remediates. It can be paused without disabling the core. Exact local endpoints and dummy credentials prevent SDK fallback; default kindnet has no verified egress firewall. Configuration restore covers management policies, not Secrets or disk/PVC data. Log tails are bounded and full AWS compatibility is not claimed. Locust comparisons, real benchmark CSV/JSON/graphs and their archive/viewer wiring remain Phase 10. No benchmark improvements are claimed from functional traffic.

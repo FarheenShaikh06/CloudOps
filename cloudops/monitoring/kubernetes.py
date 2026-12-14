@@ -150,7 +150,9 @@ class InfrastructureMonitor:
                          memory_percent_of_limit=100 * usage["memory_bytes"] / mem_limit if usage["available"] and mem_limit else None)
             result["pods"].append({"name": name, "uid": pod["metadata"]["uid"], "node": pod["spec"].get("nodeName"),
                 "phase": pod["status"]["phase"], "ready": any(c["type"] == "Ready" and c["status"] == "True" for c in pod["status"].get("conditions", [])),
-                "restart_count": sum(c["restartCount"] for c in pod["status"].get("containerStatuses", [])), "usage": usage})
+                "restart_count": sum(c["restartCount"] for c in pod["status"].get("containerStatuses", [])), "usage": usage,
+                "resources":{"cpu_request_cores":cpu_req,"memory_request_bytes":sum(quantity(r["memory"]) for r in requests) if all("memory" in r for r in requests) else None,
+                    "cpu_limit_cores":sum(quantity(r["cpu"],cpu=True) for r in limits) if all("cpu" in r for r in limits) else None,"memory_limit_bytes":mem_limit}})
         dep = data["deployment"]
         if dep:
             result["deployment"] = {"name": dep["metadata"]["name"], "uid": dep["metadata"]["uid"], "generation": dep["metadata"]["generation"],

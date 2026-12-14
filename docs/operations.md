@@ -23,6 +23,49 @@ The access process binds only 127.0.0.1, reconnects after selected pods are repl
 
 Access: dashboard http://127.0.0.1:18083/; sample http://127.0.0.1:18080/identity; custom router http://127.0.0.1:18081/identity; Prometheus http://127.0.0.1:18090/targets. The launcher avoids displaying administrator credentials. Manage independently opened tunnels in their own terminals; do not kill arbitrary listeners.
 
+## Optional services and reproducible development
+
+The existing cluster already contains the resource-capped Floci deployment and persistent volume. Resuming the three nodes resumes it too; no host AWS endpoint or credential is needed. Cloud Services → Pause integration stops optional delivery while SQLite retains the outbox and core recovery continues. To also free the emulator's RAM after pausing:
+
+```powershell
+kubectl --kubeconfig work/cloudops.kubeconfig --context kind-cloudops -n cloudops-services scale deployment/floci --replicas=0
+# Resume, wait for readiness, then Enable integration in the dashboard:
+kubectl --kubeconfig work/cloudops.kubeconfig --context kind-cloudops -n cloudops-services scale deployment/floci --replicas=1
+kubectl --kubeconfig work/cloudops.kubeconfig --context kind-cloudops -n cloudops-services rollout status deployment/floci --timeout=120s
+```
+
+For first installation on a verified core, or a deliberate rebuild after source changes:
+
+```powershell
+.venv/Scripts/python.exe -m pip install -r requirements-dev.lock.txt
+Push-Location dashboard
+npm.cmd ci
+npm.cmd run build
+Pop-Location
+.venv/Scripts/python.exe -m scripts.deploy_floci
+.venv/Scripts/python.exe -m scripts.deploy_manager
+.venv/Scripts/python.exe -m scripts.serve_local
+# Separate terminal after access is ready:
+.venv/Scripts/python.exe -m scripts.open_dashboard
+```
+
+Do not rebuild a functioning deployment merely to resume it. deploy_floci checks actual host/VM memory, loads only the pinned source-derived image, preserves core resources and reuses the PVC. The manager includes static React/Swagger assets and the guarded SDK; no new frontend/database/consumer container is required. The optional endpoint is exact in-cluster Floci DNS, credentials are literal dummy values and shared-profile/metadata/proxy/redirect fallback is disabled. For service-contract tests only, scripts own a temporary 127.0.0.1:18666 tunnel; do not use arbitrary AWS CLI/default Boto3 clients.
+
+Verification commands (bounded live tests deliberately mutate only CloudOps resources):
+
+```powershell
+.venv/Scripts/python.exe -X utf8 -m pytest -q
+.venv/Scripts/python.exe -X utf8 -m scripts.verify_floci_contracts
+.venv/Scripts/python.exe -X utf8 -m scripts.verify_cloud_integration
+.venv/Scripts/python.exe -X utf8 -m scripts.verify_advanced
+.venv/Scripts/python.exe -X utf8 -m scripts.recovery_regression 9
+.venv/Scripts/python.exe -X utf8 -m scripts.verify_phase9_final
+```
+
+The combined verify_phase9_integrated harness additionally requires two actual rendered-browser observations; its work/phase9-dashboard-*.ok checkpoints must be written only after viewing current scale-up/recovery, never synthesized. Standalone test ports 18082/18084/18085/18091/18666 must be free. Test contracts replace the Floci pod to prove persistence; they do not delete the volume. Do not run independent mutating test suites concurrently.
+
+Watch disk space: local-path PVC requests are not hard quotas and S3 archive growth is not automatically capped. Logs retain seven days (emulator-configured event bound also applies). Outbox retries/dead letters and historic failed receipts remain inspectable. See floci-assessment.md and advanced.md for exact backup, ordering, deduplication and rollback limits. Reopen the dashboard with the launcher after manager replacement invalidates its previous session.
+
 ## Stop without deleting data
 
 Stop active demonstration traffic and disarm its fault window through the dashboard; wait for normal readiness. Exit the access process with Ctrl-C, or create its scoped stop flag:

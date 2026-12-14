@@ -39,7 +39,7 @@ def main(output_path=None, manager_url=None, prometheus_url="http://127.0.0.1:18
             raise RuntimeError(name)
 
     try:
-        with tunnel() as url, httpx.Client(base_url=url, trust_env=False, timeout=10, headers=headers) as client:
+        with tunnel(port=18085) as url, httpx.Client(base_url=url, trust_env=False, timeout=10, headers=headers) as client:
             def state():
                 response = client.get("/admin/state")
                 response.raise_for_status()

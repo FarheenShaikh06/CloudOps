@@ -36,4 +36,4 @@ def closure(roots):
 if __name__ == "__main__":
     runtime = ["fastapi", "uvicorn", "prometheus-client"]
     (ROOT / "requirements.lock.txt").write_text(closure(runtime))
-    (ROOT / "requirements-dev.lock.txt").write_text(closure(runtime + ["httpx", "pytest", "PyYAML"]))
+    (ROOT / "requirements-dev.lock.txt").write_text(closure(runtime + ["httpx", "pytest", "PyYAML", "boto3"]), encoding="utf-8")

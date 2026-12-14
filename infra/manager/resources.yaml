@@ -46,6 +46,9 @@ rules:
   - apiGroups: [metrics.k8s.io]
     resources: [pods]
     verbs: [get, list]
+  - apiGroups: [""]
+    resources: [pods/log]
+    verbs: [get]
   - apiGroups: [autoscaling]
     resources: [horizontalpodautoscalers]
     verbs: [get, list, create, delete]
@@ -132,13 +135,21 @@ spec:
             claimName: cloudops-manager-data
       containers:
         - name: manager
-          image: cloudops-runtime:0.8.0
+          image: cloudops-runtime:0.9.4
           imagePullPolicy: Never
           command: [python, -m, cloudops.manager]
           ports:
             - name: http
               containerPort: 8081
           env:
+            - name: CLOUDOPS_FLOCI_ENDPOINT
+              value: http://floci.cloudops-services.svc.cluster.local:4566
+            - name: AWS_EC2_METADATA_DISABLED
+              value: "true"
+            - name: AWS_CONFIG_FILE
+              value: /dev/null
+            - name: AWS_SHARED_CREDENTIALS_FILE
+              value: /dev/null
             - name: CLOUDOPS_FAULT_TOKEN
               valueFrom:
                 secretKeyRef:

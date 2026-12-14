@@ -1,0 +1,152 @@
+- complementary:
+  - link "CloudOps overview":
+    - /url: "#overview"
+    - text: CloudOps
+    - generic: INFRASTRUCTURE PLATFORM
+  - generic: K
+  - strong: Local Kubernetes
+  - generic: kind / cloudops
+  - generic: LOCAL
+  - generic: MANAGEMENT
+  - navigation:
+    - link "Overview":
+      - /url: "#overview"
+      - generic: Overview
+    - link "Infrastructure":
+      - /url: "#infrastructure"
+      - generic: Infrastructure
+    - link "Auto-Scaling":
+      - /url: "#scaling"
+      - generic: Auto-Scaling
+    - link "Load Balancing":
+      - /url: "#routing"
+      - generic: Load Balancing
+    - link "Incidents & Recovery":
+      - /url: "#incidents"
+      - generic: Incidents & Recovery
+    - link "Testing & Simulation":
+      - /url: "#testing"
+      - generic: Testing & Simulation
+    - link "Performance Evaluation":
+      - /url: "#evaluation"
+      - generic: Performance Evaluation
+    - link "Cloud Services":
+      - /url: "#integrations"
+      - generic: Cloud Services
+  - generic: Entirely local infrastructure
+  - generic: One physical host · scoped operations
+  - link "API documentation":
+    - /url: /docs
+    - text: API documentation
+- banner:
+  - text: Management
+  - generic: /
+  - strong: Overview
+  - generic: Partial data
+  - generic: A
+  - strong: Administrator
+  - generic: Local session
+  - button "Sign out":
+- main:
+  - generic: CLOUDOPS / LOCAL MANAGEMENT
+  - heading "Overview" [level=1]
+  - paragraph: Cluster operations and live workload health
+  - generic: Observed 4s ago · 05:11:34 PKT
+  - button "Refresh":
+    - text: Refresh
+  - alert:
+    - strong: Some observations are unavailable
+    - generic: Source data is incomplete. Known values remain visible with their observation time.
+    - button "Retry"
+  - generic: Worker nodes
+  - strong: 2 / 2
+  - generic: Ready · shared local VM
+  - generic: Application pods
+  - strong: 3 / 3
+  - generic: Ready / desired replicas
+  - generic: Incoming traffic
+  - strong:
+    - text: "10.76"
+    - emphasis: req/s
+  - generic: Proxy arrivals · 30-second rate
+  - generic: Active incidents
+  - strong: "0"
+  - generic: No active recorded incidents
+  - generic: Application CPU
+  - strong: —
+  - generic: Application memory
+  - strong: —
+  - generic: Average latency
+  - strong: 337 ms
+  - generic: p95 latency
+  - strong: 491.9 ms
+  - generic: Proxy success rate
+  - strong: 99.8%
+  - generic: Active requests
+  - strong: "6"
+  - heading "Traffic & replicas" [level=2]
+  - paragraph: Actual observations · last 15 minutes
+  - generic: Incoming traffic
+  - generic: req/s
+  - 'img "Incoming traffic: 181 actual observations over 15 minutes"':
+    - table:
+      - rowgroup:
+        - 'row "Time : --"':
+          - rowheader "Time :":
+            - generic: Time
+            - text: ":"
+          - cell "--"
+        - 'row "Incoming traffic : Unavailable"':
+          - rowheader "Incoming traffic :":
+            - generic: Incoming traffic
+            - text: ":"
+          - cell "Unavailable"
+        - 'row "Ready replicas · observed : --"':
+          - rowheader "Ready replicas · observed :":
+            - generic: Ready replicas · observed
+            - text: ":"
+          - cell "--"
+  - heading "Response latency" [level=2]
+  - paragraph: No recent requests produce unavailable latency, not zero
+  - generic: Average response latency
+  - generic: ms
+  - 'img "Average response latency: 181 actual observations over 15 minutes"'
+  - heading "Application resources" [level=2]
+  - paragraph: CPU and memory measured from the running workload
+  - generic: CPU usage
+  - generic: mCPU
+  - 'img "CPU usage: 181 actual observations over 15 minutes"'
+  - generic: Working memory
+  - generic: MiB
+  - 'img "Working memory: 181 actual observations over 15 minutes"'
+  - heading "Management activity" [level=2]
+  - paragraph: Recent recorded engine events
+  - link "View incidents":
+    - /url: "#incidents"
+    - text: View incidents
+  - strong: Mode Transition Verified
+  - generic: CloudOps management engine
+  - time: 05:11:15
+  - strong: Mode Transition Started
+  - generic: CloudOps management engine
+  - time: 05:11:15
+  - strong: Traffic Started
+  - generic: CloudOps management engine
+  - time: 05:11:14
+  - strong: Routing Strategy Changed
+  - generic: administrator
+  - time: 05:11:14
+  - strong: Testing Window Armed
+  - generic: CloudOps management engine
+  - time: 05:11:00
+  - strong: Mode Transition Verified
+  - generic: CloudOps management engine
+  - time: 05:10:30
+  - text: Scaling
+  - strong: CloudOps custom
+  - text: Routing
+  - strong: Adaptive
+  - text: Recovery
+  - strong: CloudOps-assisted
+  - generic: Application capacity ready
+  - generic: Real observations only · UTC storage / PKT display · CloudOps v0.9

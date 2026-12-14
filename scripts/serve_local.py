@@ -9,6 +9,7 @@ import socket
 import subprocess
 import sys
 import time
+import httpx
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -33,7 +34,7 @@ def main():
     manage.require_owner()
     stop = manage.WORK/"local-access.stop"
     stop.unlink(missing_ok=True)
-    processes, occupied = {}, set()
+    processes, occupied, failures = {}, set(), {}
     try:
         while not stop.exists():
             for port, namespace, service, remote in SERVICES:
@@ -41,10 +42,26 @@ def main():
                     continue
                 process = processes.get(port)
                 if process and process.poll() is None:
-                    continue
+                    try:
+                        path = "/-/ready" if port == 18090 else "/health/ready"
+                        response = httpx.get(f"http://127.0.0.1:{port}"+path,trust_env=False,timeout=2)
+                        if response.status_code == 200:
+                            failures[port] = 0
+                            continue
+                    except httpx.HTTPError:
+                        pass
+                    failures[port] = failures.get(port,0)+1
+                    if failures[port] < 3:
+                        continue
+                    process.terminate()
+                    process.wait(timeout=5)
+                    failures[port] = 0
                 if not free(port):
-                    occupied.add(port)
-                    print(f"Port {port} already occupied; left untouched", flush=True)
+                    if port not in processes:
+                        occupied.add(port)
+                        print(f"Port {port} already occupied; left untouched", flush=True)
+                    # Our previous listener can have sockets in TIME_WAIT.
+                    # Retry without ever terminating an unrelated listener.
                     continue
                 processes[port] = subprocess.Popen([*manage.KUBE, "port-forward", "-n", namespace,
                     "service/"+service, f"{port}:{remote}", "--address", "127.0.0.1"],

@@ -9,6 +9,7 @@ import httpx
 
 from cloudops.monitoring.kubernetes import resource_sample, quantity
 from .store import utcnow
+from .advanced import Advanced,retain_specific_diagnosis,template_digest
 
 BASE = "/api/v1/namespaces/cloudops"
 DEP = "/apis/apps/v1/namespaces/cloudops/deployments/cloudops-sample"
@@ -58,6 +59,9 @@ def diagnose(pod, probe, previous, now):
     transitions = [c.get("lastTransitionTime") for c in pod.get("status", {}).get("conditions", []) if c["type"] == "Ready" and c["status"] != "True"]
     evidence = {"ready": ready(pod), "restarts": restarts, "waiting": waiting, "last_termination": recent,
                 "probe": probe, "phase": pod.get("status", {}).get("phase"), "ready_transition": transitions}
+    configuration_errors={"ErrImageNeverPull","ImagePullBackOff","ErrImagePull","CreateContainerConfigError","InvalidImageName","RunContainerError"}
+    if configuration_errors.intersection(waiting):
+        return "configuration_failure", "Kubernetes container configuration failure: "+", ".join(sorted(configuration_errors.intersection(waiting))), evidence, transitions[-1] if transitions else None
     if "CrashLoopBackOff" in waiting or (recent and restarts >= 3 and restarts > previous.get("restarts", 0)):
         return "repeated_failure", "Kubelet reports repeated container failures/backoff", evidence, recent[-1].get("finishedAt") if recent else None
     if recent and restarts > previous.get("restarts", 0):
@@ -70,14 +74,14 @@ def diagnose(pod, probe, previous, now):
     return None, None, evidence, None
 
 
-def budget_allowed(actions, now, incident_id):
+def budget_allowed(actions, now, incident_id, policy=None):
     recent = [a for a in actions if a["actor"] == "cloudops-healer" and a["action"] == "delete_unhealthy_pod"]
     own = [a for a in recent if a["incident_id"] == incident_id]
-    if len(own) >= 2:
-        return False, "Per-incident two-attempt budget exhausted"
-    if len([a for a in recent if now-(seconds(a["created_at"]) or 0) < 600]) >= 4:
-        return False, "Deployment four-attempt/ten-minute budget exhausted"
-    if recent and now-max(seconds(a["created_at"]) or 0 for a in recent) < 30:
+    if len(own) >= getattr(policy,"heal_attempts_per_incident",2):
+        return False, f"Per-incident {getattr(policy,'heal_attempts_per_incident',2)}-attempt budget exhausted"
+    if len([a for a in recent if now-(seconds(a["created_at"]) or 0) < 600]) >= getattr(policy,"heal_attempts_per_deployment",4):
+        return False, f"Deployment {getattr(policy,'heal_attempts_per_deployment',4)}-attempt/ten-minute budget exhausted"
+    if recent and now-max(seconds(a["created_at"]) or 0 for a in recent) < getattr(policy,"heal_cooldown_seconds",30):
         return False, "Deployment recovery cooldown"
     if own and now-max(seconds(a["created_at"]) or 0 for a in own) < 60:
         return False, "Failed-action retry backoff"
@@ -90,6 +94,7 @@ class Recovery:
         self.http = httpx.Client(trust_env=False, timeout=1.5, limits=httpx.Limits(max_connections=8))
         self.error = None
         self.last_prune = 0
+        self.advanced = Advanced(engine)
 
     def probe(self, pod):
         ip = pod.get("status", {}).get("podIP")
@@ -140,7 +145,7 @@ class Recovery:
         async with e.lock:
             if not e.owns() or e.store.get("transitioning", False) or not e.store.get("healing_enabled", True):
                 return
-            allowed, why = budget_allowed(e.store.history("actions", 500), time.time(), incident["id"])
+            allowed, why = budget_allowed(e.store.history("actions", 500), time.time(), incident["id"],self.advanced.policy)
             if not allowed:
                 data["suppressed_reason"] = why
                 e.store.update_incident(incident["id"], data, incident["status"])
@@ -212,8 +217,7 @@ class Recovery:
                 item = next(i for i in self.e.store.active_incidents() if i["id"] == identifier)
                 data = item["data"]
                 data["last_evidence"] = evidence
-                if kind in {"repeated_failure", "unresponsive"}:
-                    data.update(type=kind, probable_cause=cause)
+                retain_specific_diagnosis(data,kind,cause,onset)
                 self.e.store.update_incident(identifier, data, item["status"])
             sample = metrics.get(name, {})
             for resource in ("cpu", "memory"):
@@ -242,6 +246,7 @@ class Recovery:
             self.e.store.set("pod:"+uid, previous)
         eligible = [b for b in router["backends"] if b["eligible"]]
         full = workload_recovered(dep, pods, router)
+        self.advanced.observe(dep,pods,probes,full)
         degraded = self.e.store.get("deployment_degraded_since")
         if full:
             self.e.store.set("deployment_degraded_since", None)
@@ -275,30 +280,36 @@ class Recovery:
                     data["latest_fraction_of_limit"] = sample[0]
             else:
                 healthy = full and (pod is None or (ready(pod) and probes[data["pod_uid"]] == {"live": 200, "ready": 200}))
+            if data.get("rollback_action_id"):
+                healthy = healthy and template_digest(dep["spec"]["template"])==data.get("rollback_to_digest")
             data["healthy_observations"] = data.get("healthy_observations", 0)+1 if healthy else 0
             elapsed = now-(seconds(data["detected_at"]) or now)
             if data["healthy_observations"] >= 2:
-                actor = "cloudops_requested_deletion_then_kubernetes_replacement" if data.get("action_id") else (
-                    "kubernetes_native_restart_or_replacement" if not pressure and (pod is None or data["type"] in {"container_crash", "unresponsive", "repeated_failure"}) else "workload_cleared_observed")
+                actor = "cloudops_rollback_then_kubernetes_rollout" if data.get("rollback_action_id") else "cloudops_requested_deletion_then_kubernetes_replacement" if data.get("action_id") else (
+                    "kubernetes_native_restart_or_replacement" if not pressure and (pod is None or data["type"] in {"container_crash", "unresponsive", "repeated_failure","configuration_failure"}) else "workload_cleared_observed")
                 data.update(recovered_at=utcnow(), recovery_seconds=elapsed, recovery_actor=actor,
                     verification={"ready_replicas": len([p for p in pods if ready(p)]), "router_eligible": len(eligible), "healthy_observations": data["healthy_observations"]})
+                if data.get("rollback_action_id"):
+                    data["verification"].update(verified_template_digest=template_digest(dep["spec"]["template"]),deployment_generation=dep["metadata"]["generation"])
                 if data.get("action_id"):
                     self.e.store.finish_action(data["action_id"], "verified_recovered", data["verification"])
                 self.e.store.update_incident(incident["id"], data, "resolved")
                 self.e.store.event("incident_recovery_verified", {"id": incident["id"], "actor": actor, "recovery_seconds": elapsed})
                 continue
-            status = "unresolved" if elapsed >= 180 else incident["status"]
+            self.advanced.critical({**incident,"data":data},elapsed)
+            status = "unresolved" if elapsed >= self.advanced.policy.critical_after_seconds else incident["status"]
             if status == "unresolved":
-                data["escalation"] = "Recovery not verified within 180 seconds; bounded attempts only, operator review required"
+                data["escalation"] = f"Recovery not verified within {self.advanced.policy.critical_after_seconds} seconds; bounded attempts only, operator review required"
             self.e.store.update_incident(incident["id"], data, status)
             if not self.e.store.get("healing_enabled", True):
                 continue
             if pressure:
                 await self.pressure_action({**incident, "data": data})
-            elif pod and not ready(pod) and not data.get("action_id"):
+            elif pod and not ready(pod) and not data.get("action_id") and not self.advanced.rollout_pending(dep):
                 grace = 8 if data["type"] == "repeated_failure" else 12 if data["type"] == "unready" else 50 if data["type"] == "unresponsive" else 25
                 if elapsed >= grace:
                     await self.delete({**incident, "data": data}, pod)
+        await self.advanced.rollback(dep)
         if now-self.last_prune > 60:
             self.e.store.prune()
             self.last_prune = now

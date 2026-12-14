@@ -1,0 +1,9 @@
+{
+  "issues": [
+    "Docker multi-platform index export referenced absent ARM layers; switched to pinned AMD64 manifest.",
+    "Digest-only OCI export had no RepoTag registered by kind/CRI; deployment now uses a local alias created exclusively from the immutable pinned source, with Never pull policy.",
+    "Kubernetes service links injected FLOCI_PORT=tcp://service:4566; disabled service-link injection and set explicit FLOCI_PORT=4566.",
+    "Host memory gate initially refused deployment. Unneeded Vite and temporary browser were closed. A 64MiB cap and separate >=384MiB host / >=512MiB actual shared-VM headroom gate replace the initial 128MiB proposal."
+  ],
+  "initial_startup_log": "Dec 13, 2026 7:59:20 PM io.floci.aws.core.common.docker.ContainerDetector\nINFO: Container detection result: true\nConfiguration validation failed:\n\tjava.lang.IllegalArgumentException: SRCFG00039: The config property quarkus.http.port with the config value \"tcp://10.96.47.67:4566\" threw an Exception whilst being converted SRCFG00029: Expected an integer value, got \"tcp://10.96.47.67:4566\"\n\tjava.lang.IllegalArgumentException: SRCFG00039: The config property floci.port with the config value \"tcp://10.96.47.67:4566\" threw an Exception whilst being converted SRCFG00029: Expected an integer value, got \"tcp://10.96.47.67:4566\"\n"
+}

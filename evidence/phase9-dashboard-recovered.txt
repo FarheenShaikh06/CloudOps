@@ -1,0 +1,411 @@
+- complementary:
+  - link "CloudOps overview":
+    - /url: "#overview"
+    - text: CloudOps
+    - generic: INFRASTRUCTURE PLATFORM
+  - generic: K
+  - strong: Local Kubernetes
+  - generic: kind / cloudops
+  - generic: LOCAL
+  - generic: MANAGEMENT
+  - navigation:
+    - link "Overview":
+      - /url: "#overview"
+      - generic: Overview
+    - link "Infrastructure":
+      - /url: "#infrastructure"
+      - generic: Infrastructure
+    - link "Auto-Scaling":
+      - /url: "#scaling"
+      - generic: Auto-Scaling
+    - link "Load Balancing":
+      - /url: "#routing"
+      - generic: Load Balancing
+    - link "Incidents & Recovery":
+      - /url: "#incidents"
+      - generic: Incidents & Recovery
+    - link "Testing & Simulation":
+      - /url: "#testing"
+      - generic: Testing & Simulation
+    - link "Performance Evaluation":
+      - /url: "#evaluation"
+      - generic: Performance Evaluation
+    - link "Cloud Services":
+      - /url: "#integrations"
+      - generic: Cloud Services
+  - generic: Entirely local infrastructure
+  - generic: One physical host · scoped operations
+  - link "API documentation":
+    - /url: /docs
+    - text: API documentation
+- banner:
+  - text: Management
+  - generic: /
+  - strong: Incidents & Recovery
+  - generic: Connected
+  - generic: A
+  - strong: Administrator
+  - generic: Local session
+  - button "Sign out":
+- main:
+  - generic: CLOUDOPS / LOCAL MANAGEMENT
+  - heading "Incidents & Recovery" [level=1]
+  - paragraph: Failure evidence, bounded actions and verified outcomes
+  - generic: Observed 7s ago · 05:12:56 PKT
+  - button "Refresh":
+    - text: Refresh
+  - generic: CloudOps-assisted recovery
+  - generic: Kubernetes recovery remains active in both modes.
+  - button "Pause custom remediation"
+  - heading "Incident register" [level=2]
+  - paragraph: Persistent actual diagnoses and recovery outcomes
+  - generic: 41 matching records
+  - generic: Status
+  - combobox "Status":
+    - option "All statuses" [selected]
+    - option "Open"
+    - option "Unresolved"
+    - option "Resolved"
+  - generic: Severity
+  - combobox "Severity":
+    - option "All severities" [selected]
+    - option "Warning"
+    - option "Error"
+    - option "Critical"
+    - option "Info"
+  - generic: Incident type
+  - combobox "Incident type":
+    - option "All incident types" [selected]
+    - option "Unready"
+    - option "Cpu Pressure"
+    - option "Unhealthy Deployment"
+    - option "Configuration Failure"
+    - option "Unresponsive"
+    - option "Container Crash"
+    - option "Repeated Failure"
+    - option "Memory Pressure"
+  - table:
+    - rowgroup:
+      - row "Incident Severity Affected component Detected · PKT Status Recovery":
+        - columnheader "Incident"
+        - columnheader "Severity"
+        - columnheader "Affected component"
+        - columnheader "Detected · PKT"
+        - columnheader "Status"
+        - columnheader "Recovery"
+        - columnheader
+    - rowgroup:
+      - row "INC-0041 Unready Error cloudops-sample-5bcf8b6986-pfkz9 14 Dec, 05:11:53 Resolved 22.4 s Timeline":
+        - cell "INC-0041 Unready":
+          - strong: INC-0041
+          - generic: Unready
+        - cell "Error":
+          - generic: Error
+        - cell "cloudops-sample-5bcf8b6986-pfkz9"
+        - cell "14 Dec, 05:11:53"
+        - cell "Resolved":
+          - generic: Resolved
+        - cell "22.4 s"
+        - cell "Timeline":
+          - button "Timeline" [active]:
+            - text: Timeline
+      - row "INC-0040 Cpu Pressure Critical cloudops-sample-548f5c777-fbfw4 14 Dec, 04:35:39 Resolved 90.9 s Timeline":
+        - cell "INC-0040 Cpu Pressure":
+          - strong: INC-0040
+          - generic: Cpu Pressure
+        - cell "Critical":
+          - generic: Critical
+        - cell "cloudops-sample-548f5c777-fbfw4"
+        - cell "14 Dec, 04:35:39"
+        - cell "Resolved":
+          - generic: Resolved
+        - cell "90.9 s"
+        - cell "Timeline":
+          - button "Timeline":
+            - text: Timeline
+      - row "INC-0039 Cpu Pressure Critical cloudops-sample-548f5c777-hd9xn 14 Dec, 04:35:22 Resolved 91.6 s Timeline":
+        - cell "INC-0039 Cpu Pressure":
+          - strong: INC-0039
+          - generic: Cpu Pressure
+        - cell "Critical":
+          - generic: Critical
+        - cell "cloudops-sample-548f5c777-hd9xn"
+        - cell "14 Dec, 04:35:22"
+        - cell "Resolved":
+          - generic: Resolved
+        - cell "91.6 s"
+        - cell "Timeline":
+          - button "Timeline":
+            - text: Timeline
+      - row "INC-0038 Unhealthy Deployment Error cloudops-sample 14 Dec, 04:34:29 Resolved 7.4 s Timeline":
+        - cell "INC-0038 Unhealthy Deployment":
+          - strong: INC-0038
+          - generic: Unhealthy Deployment
+        - cell "Error":
+          - generic: Error
+        - cell "cloudops-sample"
+        - cell "14 Dec, 04:34:29"
+        - cell "Resolved":
+          - generic: Resolved
+        - cell "7.4 s"
+        - cell "Timeline":
+          - button "Timeline":
+            - text: Timeline
+      - row "INC-0037 Configuration Failure Error cloudops-sample-7d6c68d8d8-zq9dr 14 Dec, 04:33:57 Resolved 39.5 s Timeline":
+        - cell "INC-0037 Configuration Failure":
+          - strong: INC-0037
+          - generic: Configuration Failure
+        - cell "Error":
+          - generic: Error
+        - cell "cloudops-sample-7d6c68d8d8-zq9dr"
+        - cell "14 Dec, 04:33:57"
+        - cell "Resolved":
+          - generic: Resolved
+        - cell "39.5 s"
+        - cell "Timeline":
+          - button "Timeline":
+            - text: Timeline
+      - row "INC-0036 Unready Error cloudops-sample-5bcf8b6986-mkwp2 14 Dec, 01:11:03 Resolved 26.1 s Timeline":
+        - cell "INC-0036 Unready":
+          - strong: INC-0036
+          - generic: Unready
+        - cell "Error":
+          - generic: Error
+        - cell "cloudops-sample-5bcf8b6986-mkwp2"
+        - cell "14 Dec, 01:11:03"
+        - cell "Resolved":
+          - generic: Resolved
+        - cell "26.1 s"
+        - cell "Timeline":
+          - button "Timeline":
+            - text: Timeline
+      - row "INC-0035 Unready Error cloudops-sample-5bcf8b6986-5nlns 14 Dec, 01:07:55 Resolved 26.8 s Timeline":
+        - cell "INC-0035 Unready":
+          - strong: INC-0035
+          - generic: Unready
+        - cell "Error":
+          - generic: Error
+        - cell "cloudops-sample-5bcf8b6986-5nlns"
+        - cell "14 Dec, 01:07:55"
+        - cell "Resolved":
+          - generic: Resolved
+        - cell "26.8 s"
+        - cell "Timeline":
+          - button "Timeline":
+            - text: Timeline
+      - row "INC-0034 Cpu Pressure Warning cloudops-sample-548f5c777-gklns 14 Dec, 00:38:33 Resolved 47 s Timeline":
+        - cell "INC-0034 Cpu Pressure":
+          - strong: INC-0034
+          - generic: Cpu Pressure
+        - cell "Warning":
+          - generic: Warning
+        - cell "cloudops-sample-548f5c777-gklns"
+        - cell "14 Dec, 00:38:33"
+        - cell "Resolved":
+          - generic: Resolved
+        - cell "47 s"
+        - cell "Timeline":
+          - button "Timeline":
+            - text: Timeline
+      - row "INC-0033 Cpu Pressure Warning cloudops-sample-548f5c777-95jsb 14 Dec, 00:38:15 Resolved 64.3 s Timeline":
+        - cell "INC-0033 Cpu Pressure":
+          - strong: INC-0033
+          - generic: Cpu Pressure
+        - cell "Warning":
+          - generic: Warning
+        - cell "cloudops-sample-548f5c777-95jsb"
+        - cell "14 Dec, 00:38:15"
+        - cell "Resolved":
+          - generic: Resolved
+        - cell "64.3 s"
+        - cell "Timeline":
+          - button "Timeline":
+            - text: Timeline
+      - row "INC-0032 Unresponsive Error cloudops-sample-5bcf8b6986-z5jvv 14 Dec, 00:29:35 Resolved 19.6 s Timeline":
+        - cell "INC-0032 Unresponsive":
+          - strong: INC-0032
+          - generic: Unresponsive
+        - cell "Error":
+          - generic: Error
+        - cell "cloudops-sample-5bcf8b6986-z5jvv"
+        - cell "14 Dec, 00:29:35"
+        - cell "Resolved":
+          - generic: Resolved
+        - cell "19.6 s"
+        - cell "Timeline":
+          - button "Timeline":
+            - text: Timeline
+      - row "INC-0031 Unresponsive Error cloudops-sample-5bcf8b6986-z5jvv 14 Dec, 00:29:12 Resolved 14 s Timeline":
+        - cell "INC-0031 Unresponsive":
+          - strong: INC-0031
+          - generic: Unresponsive
+        - cell "Error":
+          - generic: Error
+        - cell "cloudops-sample-5bcf8b6986-z5jvv"
+        - cell "14 Dec, 00:29:12"
+        - cell "Resolved":
+          - generic: Resolved
+        - cell "14 s"
+        - cell "Timeline":
+          - button "Timeline":
+            - text: Timeline
+      - row "INC-0030 Cpu Pressure Warning cloudops-sample-548f5c777-qql8l 13 Dec, 23:57:14 Resolved 32.1 s Timeline":
+        - cell "INC-0030 Cpu Pressure":
+          - strong: INC-0030
+          - generic: Cpu Pressure
+        - cell "Warning":
+          - generic: Warning
+        - cell "cloudops-sample-548f5c777-qql8l"
+        - cell "13 Dec, 23:57:14"
+        - cell "Resolved":
+          - generic: Resolved
+        - cell "32.1 s"
+        - cell "Timeline":
+          - button "Timeline":
+            - text: Timeline
+      - row "INC-0029 Cpu Pressure Warning cloudops-sample-548f5c777-wxzzs 13 Dec, 23:57:01 Resolved 44.6 s Timeline":
+        - cell "INC-0029 Cpu Pressure":
+          - strong: INC-0029
+          - generic: Cpu Pressure
+        - cell "Warning":
+          - generic: Warning
+        - cell "cloudops-sample-548f5c777-wxzzs"
+        - cell "13 Dec, 23:57:01"
+        - cell "Resolved":
+          - generic: Resolved
+        - cell "44.6 s"
+        - cell "Timeline":
+          - button "Timeline":
+            - text: Timeline
+      - row "INC-0028 Unresponsive Error cloudops-sample-5bcf8b6986-r5trq 13 Dec, 23:48:24 Resolved 25.9 s Timeline":
+        - cell "INC-0028 Unresponsive":
+          - strong: INC-0028
+          - generic: Unresponsive
+        - cell "Error":
+          - generic: Error
+        - cell "cloudops-sample-5bcf8b6986-r5trq"
+        - cell "13 Dec, 23:48:24"
+        - cell "Resolved":
+          - generic: Resolved
+        - cell "25.9 s"
+        - cell "Timeline":
+          - button "Timeline":
+            - text: Timeline
+      - row "INC-0027 Container Crash Error cloudops-sample-5bcf8b6986-frqnc 13 Dec, 23:47:56 Resolved 6.1 s Timeline":
+        - cell "INC-0027 Container Crash":
+          - strong: INC-0027
+          - generic: Container Crash
+        - cell "Error":
+          - generic: Error
+        - cell "cloudops-sample-5bcf8b6986-frqnc"
+        - cell "13 Dec, 23:47:56"
+        - cell "Resolved":
+          - generic: Resolved
+        - cell "6.1 s"
+        - cell "Timeline":
+          - button "Timeline":
+            - text: Timeline
+      - row "INC-0026 Container Crash Error cloudops-sample-548f5c777-bvwxq 13 Dec, 23:25:03 Resolved 3.1 s Timeline":
+        - cell "INC-0026 Container Crash":
+          - strong: INC-0026
+          - generic: Container Crash
+        - cell "Error":
+          - generic: Error
+        - cell "cloudops-sample-548f5c777-bvwxq"
+        - cell "13 Dec, 23:25:03"
+        - cell "Resolved":
+          - generic: Resolved
+        - cell "3.1 s"
+        - cell "Timeline":
+          - button "Timeline":
+            - text: Timeline
+      - row "INC-0025 Container Crash Error cloudops-sample-548f5c777-65l82 13 Dec, 23:25:03 Resolved 3.2 s Timeline":
+        - cell "INC-0025 Container Crash":
+          - strong: INC-0025
+          - generic: Container Crash
+        - cell "Error":
+          - generic: Error
+        - cell "cloudops-sample-548f5c777-65l82"
+        - cell "13 Dec, 23:25:03"
+        - cell "Resolved":
+          - generic: Resolved
+        - cell "3.2 s"
+        - cell "Timeline":
+          - button "Timeline":
+            - text: Timeline
+      - row "INC-0024 Unready Error cloudops-sample-bcdd854bc-75dwx 13 Dec, 18:52:37 Resolved 27.6 s Timeline":
+        - cell "INC-0024 Unready":
+          - strong: INC-0024
+          - generic: Unready
+        - cell "Error":
+          - generic: Error
+        - cell "cloudops-sample-bcdd854bc-75dwx"
+        - cell "13 Dec, 18:52:37"
+        - cell "Resolved":
+          - generic: Resolved
+        - cell "27.6 s"
+        - cell "Timeline":
+          - button "Timeline":
+            - text: Timeline
+      - row "INC-0023 Cpu Pressure Warning cloudops-sample-548f5c777-qwlrw 13 Dec, 18:46:07 Resolved 47.9 s Timeline":
+        - cell "INC-0023 Cpu Pressure":
+          - strong: INC-0023
+          - generic: Cpu Pressure
+        - cell "Warning":
+          - generic: Warning
+        - cell "cloudops-sample-548f5c777-qwlrw"
+        - cell "13 Dec, 18:46:07"
+        - cell "Resolved":
+          - generic: Resolved
+        - cell "47.9 s"
+        - cell "Timeline":
+          - button "Timeline":
+            - text: Timeline
+      - row "INC-0022 Cpu Pressure Warning cloudops-sample-548f5c777-qnsq7 13 Dec, 18:46:07 Resolved 48 s Timeline":
+        - cell "INC-0022 Cpu Pressure":
+          - strong: INC-0022
+          - generic: Cpu Pressure
+        - cell "Warning":
+          - generic: Warning
+        - cell "cloudops-sample-548f5c777-qnsq7"
+        - cell "13 Dec, 18:46:07"
+        - cell "Resolved":
+          - generic: Resolved
+        - cell "48 s"
+        - cell "Timeline":
+          - button "Timeline":
+            - text: Timeline
+  - generic: Showing 1–20 of 41
+  - button "Previous" [disabled]
+  - button "Next"
+  - heading "INC-0041 · Unready" [level=2]
+  - paragraph: cloudops-sample-5bcf8b6986-pfkz9
+  - button "Close incident timeline":
+  - heading "Chronological record" [level=3]
+  - time: 14 Dec, 05:11:51
+  - strong: Observed failure transition
+  - paragraph: Kubernetes-provided onset; absent if unknown
+  - time: 14 Dec, 05:11:53
+  - strong: Detected & diagnosed
+  - paragraph: Readiness failed while application liveness may remain healthy
+  - time: 14 Dec, 05:11:53
+  - strong: "Diagnosis: Unready"
+  - paragraph: Readiness failed while application liveness may remain healthy
+  - time: 14 Dec, 05:12:06
+  - strong: Delete Unhealthy Pod
+  - paragraph: cloudops-healer · verified_recovered
+  - time: 14 Dec, 05:12:16
+  - strong: Recovery verified
+  - paragraph: Cloudops Requested Deletion Then Kubernetes Replacement
+  - heading "Verification & attribution" [level=3]
+  - term: Recovery owner
+  - definition: Cloudops Requested Deletion Then Kubernetes Replacement
+  - term: Detection delay
+  - definition: 2.7 seconds
+  - term: Recovery from detection
+  - definition: 22.39 seconds
+  - term: Probable cause
+  - definition: Readiness failed while application liveness may remain healthy
+  - generic "Observed failure evidence"
+  - generic: Application capacity ready
+  - generic: Real observations only · UTC storage / PKT display · CloudOps v0.9

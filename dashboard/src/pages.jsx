@@ -869,6 +869,7 @@ export function Incidents({ data, run, refresh, busy }) {
         .map((i) => i.data.type)
         .concat([
           "container_crash",
+          "configuration_failure",
           "unresponsive",
           "unready",
           "repeated_failure",
@@ -896,8 +897,27 @@ export function Incidents({ data, run, refresh, busy }) {
           title: "Detected & diagnosed",
           detail: selected.data.probable_cause,
         },
+        ...(selected.data.diagnoses || []).map((d) => ({
+          at: d.observed_at,
+          title: `Diagnosis: ${words(d.kind)}`,
+          detail: d.probable_cause,
+        })),
+        ...(selected.data.critical_alert_at
+          ? [
+              {
+                at: selected.data.critical_alert_at,
+                title: "Critical alert recorded",
+                detail:
+                  "Persistent escalation event queued for local notification delivery",
+              },
+            ]
+          : []),
         ...(actions.data?.items || [])
-          .filter((a) => a.incident_id === selected.id)
+          .filter(
+            (a) =>
+              a.incident_id === selected.id ||
+              a.id === selected.data.rollback_action_id,
+          )
           .map((a) => ({
             at: a.created_at,
             title: words(a.action),
@@ -1033,7 +1053,7 @@ export function Incidents({ data, run, refresh, busy }) {
                   <td>
                     <Badge
                       tone={
-                        i.data.severity === "critical"
+                        ["critical", "error"].includes(i.data.severity)
                           ? "danger"
                           : i.data.severity === "warning"
                             ? "warning"

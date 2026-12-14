@@ -57,6 +57,23 @@ class ControlAPI:
             raise MetricsUnavailable(f"Testing environment change failed: HTTP {response.status_code}")
         return response.json()
 
+    def rollback_template(self,template,deployment_uid,failed_digest):
+        from .recovery import DEP
+        from .advanced import template_digest
+        current=self.api.get(DEP)
+        if current["metadata"]["uid"]!=deployment_uid or template_digest(current["spec"]["template"])!=failed_digest:
+            raise ValueError("Rollback target UID/template changed")
+        containers=template.get("spec",{}).get("containers",[])
+        if template.get("metadata",{}).get("labels",{}).get("app")!="cloudops-sample" or len(containers)!=1 or containers[0].get("name")!="sample":
+            raise ValueError("Stored template is outside the sample workload")
+        headers={"Content-Type":"application/json-patch+json"}
+        if self.api.token_file:headers["Authorization"]="Bearer "+self.api.token_file.read_text().strip()
+        body=[{"op":"test","path":"/metadata/resourceVersion","value":current["metadata"]["resourceVersion"]},
+              {"op":"replace","path":"/spec/template","value":template}]
+        reply=self.api.client.patch(DEP,headers=headers,json=body)
+        if reply.status_code>=400:raise MetricsUnavailable(f"Guarded rollback failed: HTTP {reply.status_code}")
+        return reply.json()
+
     def delete_pod(self, candidate):
         from .recovery import owned_pods, ready, DEP, RS, BASE
         name = candidate["metadata"]["name"]

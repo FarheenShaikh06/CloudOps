@@ -24,6 +24,8 @@ from cloudops.backend.security import ORIGINS
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.exceptions import RequestValidationError
 from fastapi.staticfiles import StaticFiles
+from fastapi.openapi.docs import get_swagger_ui_html
+from fastapi.responses import RedirectResponse
 
 
 class Engine:
@@ -316,7 +318,7 @@ async def lifespan(app):
     backend = Backend(engine)
     app.state.backend = backend
     tasks = [asyncio.create_task(engine.lease_loop()), asyncio.create_task(engine.loop()), asyncio.create_task(engine.recovery.loop()),
-             asyncio.create_task(backend.loop()), asyncio.create_task(backend.testing.loop())]
+             asyncio.create_task(backend.loop()), asyncio.create_task(backend.testing.loop()), asyncio.create_task(backend.integrations.loop())]
     try:
         yield
     finally:
@@ -328,9 +330,10 @@ async def lifespan(app):
         engine.prom.close()
         engine.router.close()
         engine.recovery.http.close()
+        backend.integrations.close()
 
 
-app = FastAPI(title="CloudOps Management API", version="0.7.0", lifespan=lifespan,
+app = FastAPI(title="CloudOps Management API", version="0.9.4", lifespan=lifespan,docs_url=None,redoc_url=None,swagger_ui_oauth2_redirect_url=None,
               description="Local Kubernetes infrastructure, real telemetry and coordinated management. No public cloud resources.")
 app.add_middleware(CORSMiddleware, allow_origins=sorted(ORIGINS), allow_credentials=True,
     allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"], allow_headers=["Authorization", "Content-Type", "X-CloudOps-CSRF"])
@@ -360,6 +363,18 @@ async def validation_error(request, error):
 async def health(request: Request):
     engine = request.app.state.engine
     return JSONResponse({"leader": engine.owns()}, status_code=200 if engine.owns() else 503)
+
+
+@app.get("/docs",include_in_schema=False)
+async def local_documentation():
+    return get_swagger_ui_html(openapi_url="/openapi.json",title="CloudOps API documentation",
+        swagger_js_url="/docs-assets/swagger-ui-bundle.js",swagger_css_url="/docs-assets/swagger-ui.css",
+        swagger_favicon_url="/cloudops.svg",swagger_ui_parameters={"validatorUrl":None,"persistAuthorization":False})
+
+
+@app.get("/redoc",include_in_schema=False)
+async def legacy_documentation():
+    return RedirectResponse("/docs")
 
 
 @app.get("/admin/state")
@@ -402,5 +417,7 @@ async def policy(body: ScalingPolicy, request: Request, x_cloudops_token: str = 
 # Registered last so API, health and OpenAPI routes keep their own semantics.
 # The UI uses hash navigation; unknown API paths still return a genuine 404.
 dashboard_path = Path(__file__).resolve().parents[2] / "dashboard"
+if (dashboard_path / "dist/index.html").is_file():
+    dashboard_path = dashboard_path / "dist"
 if (dashboard_path / "index.html").is_file():
     app.mount("/", StaticFiles(directory=dashboard_path, html=True), name="dashboard")

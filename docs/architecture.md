@@ -1,10 +1,10 @@
 # Consolidated architecture
 
-Phases 2–8 are verified. The central FastAPI API, collectors, bounded testing and recovery run in the same singleton manager, sharing its action lock, Lease and persistent SQLite. Actual API traffic triggered scaling, dynamic discovery, fault detection, recovery and return to two replicas. React static assets run in the existing manager container, with no extra frontend service; Phase 9 Floci follows verified core UI integration/resource/contract gates. Formal benchmarks remain Phase 10. Evidence is recorded in PROJECT_STATUS.md.
+Phases 2–9 are verified; actual gates and evidence are tracked in PROJECT_STATUS.md. The central API, collectors, testing, advanced recovery and optional outbox worker share the existing singleton manager, Lease and SQLite. React and Swagger assets are served locally by that container. The original three-node core remains in place. Floci was added only after verified backend/UI, resource and service-contract gates. Formal benchmarks remain Phase 10.
 
 ```mermaid
 flowchart TD
-  User[Local browser] --> UI[React dashboard - phase 8 verified]
+  User[Local browser] --> UI[React dashboard - seven core pages plus Cloud Services]
   UI --> API[FastAPI API and static UI - shared manager]
   Traffic[Bounded HTTP traffic - running verification scripts] --> Proxy[Direct pod router - RR least-active adaptive]
   Locust[Locust comparisons - future phase 10] --> Proxy
@@ -32,6 +32,8 @@ flowchart TD
       API --> Engine[Singleton Python manager - Lease and shared action lock]
       Engine --> Scaling[Multi-metric scaler - fixed or HPA or custom]
       Engine --> Healing[Recovery - detect diagnose observe or act verify record]
+      Healing --> Advanced[Verified-revision rollback and bounded critical policies]
+      Advanced -->|UID digest resourceVersion checked template restore| CP
       Engine -->|Scoped scale and remediation| CP
       HPA[Native CPU HPA - only when selected] -->|Exclusive scaling ownership| CP
       MS --> HPA
@@ -44,25 +46,28 @@ flowchart TD
     Collectors[Python monitoring modules - phase 3 verified] -->|Queries and freshness checks| Prom
     Collectors -->|Verified API and Metrics API reads| CP
     Engine --> Collectors
-    DB --> Outbox[Transactional outbox and idempotent worker - optional later]
-    subgraph Optional[Optional local Floci - only after core verification]
+    DB --> Outbox[Transactional outbox and staged delivery - optional thread]
+    CP -->|Scoped bounded actual pod log tails| Outbox
+    subgraph Optional[Optional Floci 2.6.0 - dedicated namespace and PVC]
       S3[S3 exports and backups]
       Logs[CloudWatch Logs]
       SNS[SNS local notifications]
       SQS[SQS asynchronous incidents and DLQ]
       SNS --> SQS
+      SQS --> Consumer[Idempotent notification consumer - no remediation executor]
+      Consumer -->|Processed receipts| DB
     end
     Outbox -. Validated local Boto3 dummy credentials .-> S3
     Outbox -.-> Logs
     Outbox -.-> SNS
-    SQS -.-> Outbox
+    API -->|Actual archives logs queues and acknowledgements| Optional
   end
 ```
 
-The diagram represents two initial application replicas; scaling adds/removes replicas dynamically. Control-plane scheduling is excluded for sample pods. All three nodes share one host and VM. Only loopback port forwards expose services. Future engine/router service accounts use scoped RBAC; the sample has none. Fixed, HPA and custom modes are mutually exclusive. Native kubelet/Deployment recovery remains active in every mode and is recorded separately from custom actions. Prometheus is the core telemetry source; Floci Logs adds logging and does not replace it.
+The diagram represents two baseline application replicas; scaling adds/removes replicas dynamically. Sample scheduling excludes the control plane. All nodes share one host/VM. Only loopback forwards expose services. Engine/router service accounts use scoped RBAC; the sample has none. Fixed/HPA/custom modes are exclusive. Native recovery remains active and is attributed separately. Prometheus remains the core telemetry source.
 
 The monitoring modules run in the router/manager and through host verification tools; no additional exporter is installed. At the two-replica baseline Prometheus has seven targets: two application pods, router, three verified kubelet resource endpoints and itself. Kubernetes API snapshots provide health, restarts and replica state without kube-state-metrics. See monitoring.md, routing.md, scaling.md and recovery.md for trust, limits and source freshness.
 
 Router resources are 48Mi/50m requested and 128Mi/400m limited. The manager requests 64Mi/50m and is limited to 192Mi/500m, with one 1Gi PVC. Scaling is conservatively bounded to 2–4 sample replicas because all three nodes share the same laptop/VM. Recovery adds a module, not another service. Core sample, monitor and node images are preserved.
 
-Floci placement will be a single dedicated in-cluster namespace/Service with persistent storage and resource caps after core stability, subject to actual free memory. A host-side loopback container may be used only for isolated compatibility tests, explicitly documented. No public cloud endpoint or account exists in the architecture.
+Floci uses one nonroot/read-only container in cloudops-services, no API token or Docker socket, requests 16Mi/20m and limits 64Mi/300m. Observed memory was about 42–47Mi. Its local-path PVC requests 256Mi, without a disk quota guarantee. Only four services are enabled. Boto3 uses an exact local endpoint, dummy credentials, no credential/profile/proxy/metadata fallback and final request/redirect guards. Default kindnet has no verified egress firewall; no such isolation is claimed. SQLite records core outcomes before optional delivery. Emulator failure cannot disable core recovery. Backups restore validated management settings, not Secrets or disk/PVC contents. See floci-assessment.md for measured contracts and limitations.

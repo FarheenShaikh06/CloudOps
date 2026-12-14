@@ -1,0 +1,7 @@
+{
+  "observedAt": "2026-12-14T00:15:12.171462+00:00",
+  "checks": [],
+  "passed": false,
+  "strategies": {},
+  "error": "Tunnel port 18081 conflict or target not ready"
+}

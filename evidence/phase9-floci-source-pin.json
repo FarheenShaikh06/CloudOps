@@ -1,0 +1,15 @@
+{
+  "source": "https://github.com/floci-io/floci/tree/2.6.0",
+  "image": "floci/floci:2.6.0@sha256:a65fabf970a29acbb207df43153335c3b8eb6bd44bd524f2b7758ca3b7c51f2f",
+  "enabled_services": [
+    "s3",
+    "sqs",
+    "sns",
+    "cloudwatchlogs"
+  ],
+  "storage_mode": "persistent",
+  "runtime_alias": "cloudops-floci:2.6.0",
+  "alias_policy": "Derived only from the immutable Linux/AMD64 source; runtime imagePullPolicy Never",
+  "requestMiB": 16,
+  "limitMiB": 64
+}
