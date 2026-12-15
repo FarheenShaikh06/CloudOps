@@ -212,3 +212,13 @@ without the corresponding three matched repetitions and retained raw artifacts. 
 native restart that recovers before custom action remains native recovery. If an
 existing strategy outperforms CloudOps, preserve that result and explain only what
 the recorded conditions support.
+
+Recovery comparisons use the detector's Kubernetes-onset-to-detection and
+detection-to-verified-recovery intervals, measured within the Linux cluster.
+The separate host-request-to-detection wall-clock estimate is affected by host/VM
+clock alignment. A pre-recovery probe recorded host-minus-server bounds of
+[-2.3353, -1.1673] seconds; retain evidence/phase10-clock-alignment.json and the
+original timestamps. Do not interpret the cross-clock estimate as a precise
+recovery speedup. Locust request latencies and its load stages use a monotonic
+clock. Raw benchmark artifacts have Git text conversion disabled to preserve
+their measured bytes and archival SHA-256 values across checkouts.

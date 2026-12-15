@@ -20,6 +20,8 @@ import {
   totalUsage,
   words,
   finite,
+  faultProgress,
+  trafficDuration,
 } from "./data.mjs";
 
 const modeNames = {
@@ -40,6 +42,8 @@ export function Overview({ data }) {
     nodes = infra.nodes,
     pods = infra.pods;
   const workers = nodes.filter((n) => n.roles.includes("worker"));
+  const nodesUnavailable = infra.errors.includes("nodes_unavailable");
+  const podsUnavailable = infra.errors.includes("pods_unavailable");
   const successes = metric(data, "successes"),
     failures = metric(data, "failures");
   const rate =
@@ -51,13 +55,13 @@ export function Overview({ data }) {
       <div className="stats-grid">
         <Stat
           label="Worker nodes"
-          value={`${workers.filter((n) => n.ready).length} / ${workers.length}`}
-          detail="Ready · shared local VM"
+          value={nodesUnavailable ? "Unavailable" : `${workers.filter((n) => n.ready).length} / ${workers.length}`}
+          detail={nodesUnavailable ? "Kubernetes node query failed" : "Ready · shared local VM"}
         />
         <Stat
           label="Application pods"
-          value={`${pods.filter((p) => p.ready).length} / ${dep?.desired ?? "—"}`}
-          detail="Ready / desired replicas"
+          value={podsUnavailable ? "Unavailable" : `${pods.filter((p) => p.ready).length} / ${dep?.desired ?? "—"}`}
+          detail={podsUnavailable ? "Kubernetes pod query failed" : "Ready / desired replicas"}
         />
         <Stat
           label="Incoming traffic"
@@ -212,6 +216,7 @@ export function Infrastructure({ data }) {
     [search, setSearch] = useState("");
   const { nodes, pods, deployment } = data.infrastructure;
   const control = nodes.find((n) => n.roles.includes("control-plane"));
+  const podsUnavailable = data.infrastructure.errors.includes("pods_unavailable");
   const workers = nodes.filter((n) => n !== control);
   const filtered = pods.filter((p) =>
     (p.name + " " + p.node).toLowerCase().includes(search.toLowerCase()),
@@ -220,7 +225,7 @@ export function Infrastructure({ data }) {
     <button
       className="node-card"
       key={node.name}
-      onClick={() => setSelected({ kind: "Node", ...node })}
+      onClick={() => setSelected({ kind: "Node", ...node, observedAt: data.infrastructure.observed_at })}
     >
       <div className="node-card-top">
         <span className="node-icon">
@@ -252,7 +257,7 @@ export function Infrastructure({ data }) {
             </span>
           ))}
         {!pods.some((p) => p.node === node.name) && (
-          <span className="muted">No application pods</span>
+          <span className="muted">{podsUnavailable ? "Pod placement unavailable" : "No application pods"}</span>
         )}
       </div>
     </button>
@@ -265,8 +270,11 @@ export function Infrastructure({ data }) {
         action={<Badge tone="blue">kind / cloudops</Badge>}
       >
         <div className="topology">
+          {!nodes.length && (
+            <Empty title="Node topology unavailable">Kubernetes returned no node observations.</Empty>
+          )}
           {control && <div className="control-node">{nodeCard(control)}</div>}
-          <div className="topology-connector" aria-hidden="true" />
+          {control && workers.length > 0 && <div className="topology-connector" aria-hidden="true" />}
           <div className="worker-nodes">{workers.map(nodeCard)}</div>
         </div>
       </Panel>
@@ -278,6 +286,7 @@ export function Infrastructure({ data }) {
             className="search"
             aria-label="Search pods"
             placeholder="Filter pods or workers…"
+            disabled={podsUnavailable}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
@@ -316,7 +325,7 @@ export function Infrastructure({ data }) {
                   <td>
                     <button
                       className="text-link"
-                      onClick={() => setSelected({ kind: "Pod", ...p })}
+                      onClick={() => setSelected({ kind: "Pod", ...p, observedAt: data.infrastructure.observed_at })}
                     >
                       Inspect <Icon name="arrow" size={13} />
                     </button>
@@ -325,7 +334,9 @@ export function Infrastructure({ data }) {
               ))}
             </tbody>
           </table>
-          {!filtered.length && <Empty title="No matching application pods" />}
+          {podsUnavailable ? (
+            <Empty title="Application pods unavailable">The Kubernetes pod query failed.</Empty>
+          ) : !filtered.length && <Empty title="No matching application pods" />}
         </div>
       </Panel>
       <Panel
@@ -370,6 +381,8 @@ export function Infrastructure({ data }) {
               </button>
             </div>
             <dl>
+              <dt>Snapshot · PKT</dt>
+              <dd>{date(selected.observedAt)} · reopen to refresh</dd>
               <dt>UID</dt>
               <dd className="mono break">{selected.uid}</dd>
               <dt>Readiness</dt>
@@ -446,9 +459,12 @@ export function Scaling({ data, run, refresh, busy }) {
   );
   const apply = (e) => {
     e.preventDefault();
+    const count = policy.mode === "fixed"
+      ? policy.fixed_replicas
+      : `${policy.min_replicas}–${policy.max_replicas}`;
     run({
       title: "Apply scaling policy?",
-      description: `Switch to ${modeNames[policy.mode]} with ${policy.min_replicas}–${policy.max_replicas} replicas. The engine serializes ownership and verifies requested changes.`,
+      description: `Apply ${modeNames[policy.mode]} with ${count} replicas. The engine serializes ownership and verifies requested changes.`,
       action: async () => {
         await api("/scaling", { method: "PUT", body: policy });
         setDirty(false);
@@ -592,7 +608,7 @@ export function Scaling({ data, run, refresh, busy }) {
       </div>
       <Panel
         title="Scaling decisions"
-        subtitle="Actual inputs, explanations and verification outcomes"
+        subtitle="Latest 20 recorded decisions, reasons and verification outcomes"
       >
         <div className="table-scroll">
           <table>
@@ -636,6 +652,10 @@ export function Scaling({ data, run, refresh, busy }) {
               ))}
             </tbody>
           </table>
+          {decisions.loading && <p className="panel-note">Loading scaling decisions…</p>}
+          {!decisions.error && decisions.data?.items.length === 0 && (
+            <Empty title="No scaling decisions recorded" />
+          )}
           {decisions.error && (
             <p role="alert" className="inline-error">
               {decisions.error}
@@ -665,8 +685,20 @@ export function Routing({ data, run, refresh, busy }) {
         </Empty>
       </Panel>
     );
+  const routerErrors = Object.keys(data.routing.errors || {});
   return (
     <>
+      {(data.routing.quiesced || routerErrors.length > 0) && (
+        <div className="notice" role="status">
+          {data.routing.quiesced && <span>New routing is temporarily paused.</span>}
+          {routerErrors.length > 0 && (
+            <span>
+              Router updates failed for {routerErrors.join(", ")}. Backend state may be stale.
+              Last discovery was {number(data.routing.discovery_age_seconds, 1)} s before this snapshot.
+            </span>
+          )}
+        </div>
+      )}
       <div className="stats-grid">
         <Stat
           label="Active strategy"
@@ -689,7 +721,7 @@ export function Routing({ data, run, refresh, busy }) {
         <Stat
           label="Processed attempts"
           value={number(total, 0)}
-          detail="Current backends · router process lifetime"
+          detail="Current backends · since last reset"
         />
       </div>
       <div className="two-column">
@@ -786,8 +818,8 @@ export function Routing({ data, run, refresh, busy }) {
             </Empty>
           )}
           <p className="panel-note">
-            Removed pod series remain in Prometheus history. Process-local
-            counters reset when the router restarts.
+            Removed pod series remain in Prometheus history. Current counters
+            reset when the router restarts or benchmark observations are reset.
           </p>
         </Panel>
       </div>
@@ -880,9 +912,14 @@ export function Incidents({ data, run, refresh, busy }) {
     ),
   ];
   useEffect(() => {
-    if (selected) {
-      const fresh = records.data?.items.find((i) => i.id === selected.id);
-      if (fresh) setSelected(fresh);
+    // A changed filter or page starts a new query. Retire any previous selection.
+    setSelected(null);
+  }, [status, type, severity, offset]);
+  useEffect(() => {
+    if (records.data) {
+      setSelected((previous) =>
+        previous ? records.data.items.find((row) => row.id === previous.id) ?? null : null,
+      );
     }
   }, [records.data]);
   const timeline = selected
@@ -1095,6 +1132,7 @@ export function Incidents({ data, run, refresh, busy }) {
               ))}
             </tbody>
           </table>
+          {records.loading && <p className="panel-note">Loading the incident register…</p>}
           {records.error ? (
             <p role="alert" className="inline-error">
               {records.error}
@@ -1107,9 +1145,9 @@ export function Incidents({ data, run, refresh, busy }) {
         </div>
         <div className="pagination">
           <small>
-            Showing {records.data?.items.length ? offset + 1 : 0}–
-            {offset + (records.data?.items.length || 0)} of{" "}
-            {number(records.data?.total, 0)}
+            {records.data
+              ? `Showing ${records.data.items.length ? offset + 1 : 0}–${records.data.items.length ? offset + records.data.items.length : 0} of ${number(records.data.total, 0)}`
+              : records.loading ? "Loading…" : "Count unavailable"}
           </small>
           <div>
             <button
@@ -1146,6 +1184,18 @@ export function Incidents({ data, run, refresh, busy }) {
           <div className="incident-details">
             <div>
               <h3>Chronological record</h3>
+              {actions.loading && <p className="panel-note">Loading recovery actions…</p>}
+              {actions.error && (
+                <p className="inline-error" role="alert">
+                  Action history could not refresh. This timeline may be incomplete. {actions.error}
+                </p>
+              )}
+              {actions.data && actions.data.total > actions.data.items.length && (
+                <p className="panel-note">
+                  The timeline checks the latest {actions.data.items.length} of {actions.data.total} actions
+                  across all incidents. Older actions may be absent.
+                </p>
+              )}
               <div className="timeline">
                 {timeline.map((e, i) => (
                   <div key={i}>
@@ -1201,6 +1251,8 @@ export function Testing({ data, run, refresh, busy }) {
   const tests = useRemote("/tests", 3000),
     [duration, setDuration] = useState(30),
     [pod, setPod] = useState("");
+  const seconds = trafficDuration(duration);
+  const canStart = !busy && seconds !== null && !!tests.data && !tests.error;
   const windowState = tests.data?.window || data.testing;
   const armed = windowState.state === "armed";
   const running = tests.data?.jobs.find(
@@ -1210,19 +1262,22 @@ export function Testing({ data, run, refresh, busy }) {
   useEffect(() => {
     if (!readyPods.some((p) => p.uid === pod)) setPod(readyPods[0]?.uid || "");
   }, [data.infrastructure.pods]);
-  const traffic = (profile, concurrency) =>
+  const traffic = (profile, concurrency) => {
+    // Replacement stops an active job first. Reject invalid input before either write.
+    if (!canStart) return;
     run({
       title: `Start ${profile} traffic?`,
-      description: `Send actual bounded requests through the custom router with ${concurrency} workers for ${duration} seconds.`,
+      description: `${running ? "Stop the active workload, then send" : "Send"} requests through the custom router with ${concurrency} workers for ${seconds} seconds.`,
       action: async () => {
         if (running) await api("/tests/traffic", { method: "DELETE" });
         await api("/tests/traffic", {
           method: "POST",
-          body: { profile, concurrency, duration_seconds: Number(duration) },
+          body: { profile, concurrency, duration_seconds: seconds },
         });
         await refresh();
       },
     });
+  };
   const fault = (mode) =>
     run({
       title:
@@ -1254,56 +1309,65 @@ export function Testing({ data, run, refresh, busy }) {
           title="Application traffic"
           subtitle="Requests go through the custom load balancer"
           action={
-            <Badge tone={running ? "blue" : "neutral"}>
-              {running ? "Running" : "Idle"}
+            <Badge tone={tests.error ? "warning" : running ? "blue" : "neutral"}>
+              {tests.error ? "Unavailable" : tests.loading ? "Loading" : running ? "Running" : "Idle"}
             </Badge>
           }
         >
           <div className="test-content">
             <Field
               label="Duration (seconds)"
-              hint="5–180 seconds; at most one workload at a time"
+              hint="5–180 seconds · one workload at a time"
             >
               <input
                 type="number"
                 min="5"
                 max="180"
+                step="1"
+                required
+                aria-invalid={seconds === null}
+                aria-describedby={seconds === null ? "duration-error" : undefined}
                 value={duration}
                 onChange={(e) => setDuration(e.target.value)}
               />
             </Field>
+            {seconds === null && (
+              <p id="duration-error" className="inline-error" role="alert">
+                Enter a whole number from 5 to 180 seconds.
+              </p>
+            )}
             <div className="workload-buttons">
               <button
                 className="button secondary"
-                disabled={busy}
+                disabled={!canStart}
                 onClick={() => traffic("normal", 2)}
               >
                 Normal traffic <small>2 workers</small>
               </button>
               <button
                 className="button secondary"
-                disabled={busy}
+                disabled={!canStart}
                 onClick={() => traffic("increased", 6)}
               >
                 Increase workload <small>6 workers</small>
               </button>
               <button
                 className="button secondary"
-                disabled={busy}
+                disabled={!canStart}
                 onClick={() => traffic("spike", 12)}
               >
                 Traffic spike <small>12 workers</small>
               </button>
               <button
                 className="button secondary"
-                disabled={busy || !running}
+                disabled={!canStart || !running}
                 onClick={() => traffic("normal", 2)}
               >
                 Reduce workload <small>Return to 2 workers</small>
               </button>
               <button
                 className="button secondary"
-                disabled={busy}
+                disabled={!canStart}
                 onClick={() => traffic("cpu", 4)}
               >
                 CPU workload <small>Bounded 150 ms work</small>
@@ -1444,7 +1508,7 @@ export function Testing({ data, run, refresh, busy }) {
       </div>
       <Panel
         title="Demonstration jobs"
-        subtitle="Actual workload responses and acknowledged fault operations"
+        subtitle="Up to 15 recent workload and fault jobs"
       >
         <div className="table-scroll">
           <table>
@@ -1485,7 +1549,7 @@ export function Testing({ data, run, refresh, busy }) {
                   <td>
                     {j.kind === "traffic"
                       ? `${number(j.completed, 0)} responses · ${number(j.elapsed_seconds)} s`
-                      : "Fault acknowledged; see incident verification"}
+                      : faultProgress(j)}
                   </td>
                   <td>
                     {j.kind === "traffic"

@@ -19,5 +19,10 @@ def test_resume_preserves_unfavorable_completed_results_and_retries_failed_harne
 def test_integrated_resume_requires_actual_combined_acceptance():
     actual={'scenario':'integrated','configuration':'adaptive','repetition':1,'status':'completed'}
     assert not completed([actual],('integrated','adaptive',1,None))
-    actual['validation']={'integrated':{'passed':True}}
+    actual['validation']={'integrated':{'protocol_passed':True,'passed':False}}
     assert completed([actual],('integrated','adaptive',1,None))
+
+
+def test_valid_healing_protocol_with_unfavorable_result_is_not_rerun_until_favorable():
+    actual={'scenario':'healing','configuration':'native_crash','repetition':1,'status':'completed','validation':{'healing':{'protocol_passed':True,'passed':False}}}
+    assert completed([actual],('healing','native',1,'crash'))

@@ -1,0 +1,22 @@
+{
+  "host": "http://127.0.0.1:18085",
+  "path": "/work?delay_ms=50&cpu_ms=50",
+  "stages": [
+    {
+      "name": "warmup",
+      "seconds": 30,
+      "users": 8
+    },
+    {
+      "name": "unequal_backends",
+      "seconds": 90,
+      "users": 8
+    }
+  ],
+  "warmup_seconds": 30,
+  "wait_seconds": 0.05,
+  "seed": 20261217,
+  "requests_csv": "C:\\Users\\hp\\Documents\\Codex\\2026-12-13\\https-github-com-goharbor-harbor-https\\outputs\\CloudOps\\results\\benchmarks\\routing-round_robin-3-20261214T195958-e17c\\requests.csv",
+  "started_json": "C:\\Users\\hp\\Documents\\Codex\\2026-12-13\\https-github-com-goharbor-harbor-https\\outputs\\CloudOps\\results\\benchmarks\\routing-round_robin-3-20261214T195958-e17c\\started.json",
+  "finished_json": "C:\\Users\\hp\\Documents\\Codex\\2026-12-13\\https-github-com-goharbor-harbor-https\\outputs\\CloudOps\\results\\benchmarks\\routing-round_robin-3-20261214T195958-e17c\\finished.json"
+}

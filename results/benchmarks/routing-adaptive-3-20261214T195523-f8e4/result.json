@@ -1,0 +1,1275 @@
+{
+  "schema_version": 1,
+  "id": "routing-adaptive-3-20261214T195523-f8e4",
+  "scenario": "routing",
+  "configuration": "adaptive",
+  "repetition": 3,
+  "started_at": "2026-12-14T19:56:04.673468+00:00",
+  "ended_at": "2026-12-14T19:58:12.432776+00:00",
+  "status": "completed",
+  "duration_seconds": 90,
+  "conditions": {
+    "protocol_version": "cloudops-laptop-v1",
+    "source_revision": "9790b5a610a481af9ceeef3f7b6290e2638c6fa2",
+    "harness_hashes": {
+      "scripts/benchmark.py": "d16c905686f4e406ed7b7e703d297efbf2ab15793b1ab4cfe111c0197dc85784",
+      "benchmarks/locustfile.py": "48494aee7bbd4f222e9c6ff1ba379d35eb9fda10f322a294b53c23e112ce4e8c",
+      "benchmarks/analysis.py": "6d49bcb7b197984afb04e24a839ced11f2803dd28e10830007f48026d7a60b6e"
+    },
+    "routing_reset": {
+      "reset_at": "2026-12-14T19:56:06.521660+00:00",
+      "pods": [
+        "334dfb11-9c21-4129-bf61-ef18bb0e936a",
+        "575d7d56-e528-4d69-ab97-3a63d28c35bc"
+      ],
+      "counter_policy": "Prometheus request counters and histograms retained; run timestamps define deltas"
+    },
+    "load": {
+      "host": "http://127.0.0.1:18085",
+      "path": "/work?delay_ms=50&cpu_ms=50",
+      "stages": [
+        {
+          "name": "warmup",
+          "seconds": 30,
+          "users": 8
+        },
+        {
+          "name": "unequal_backends",
+          "seconds": 90,
+          "users": 8
+        }
+      ],
+      "warmup_seconds": 30,
+      "wait_seconds": 0.05,
+      "seed": 20261217
+    },
+    "policy": {
+      "fixed_replicas": 2,
+      "min_replicas": 2,
+      "max_replicas": 4,
+      "cpu_target_percent": 70,
+      "rps_per_pod": 4.0,
+      "latency_target_seconds": 0.4,
+      "scale_up_cooldown": 10,
+      "scale_down_cooldown": 15,
+      "stabilization_seconds": 30
+    },
+    "environment": {
+      "observed_at": "2026-12-14T19:55:23.974400+00:00",
+      "disk_free_bytes": 16372105216,
+      "versions": {
+        "locust": "2.48.0",
+        "matplotlib": "3.11.2",
+        "httpx": "0.29.0",
+        "boto3": "1.44.23"
+      },
+      "host_available_bytes": 892178432,
+      "host_total_bytes": 8245342208
+    },
+    "initial_nodes": {
+      "cloudops-control-plane": "06de8457-abd1-4019-af91-76c68d2884e5",
+      "cloudops-worker": "aa4b9d1d-af9a-4286-a721-3586c6e1d66a",
+      "cloudops-worker2": "076dceaf-8a28-43bf-b9e5-b33c48df1abd"
+    },
+    "initial_deployment": {
+      "name": "cloudops-sample",
+      "uid": "17592119-ebd6-49b7-8608-7783b5672078",
+      "generation": 150,
+      "desired": 2,
+      "current": 2,
+      "ready": 2,
+      "available": 2
+    },
+    "initial_pods": [
+      {
+        "name": "cloudops-sample-548f5c777-j5627",
+        "uid": "334dfb11-9c21-4129-bf61-ef18bb0e936a",
+        "node": "cloudops-worker2",
+        "phase": "Running",
+        "ready": true,
+        "restart_count": 0,
+        "usage": {
+          "available": true,
+          "cpu_cores": 0.006081476,
+          "memory_bytes": 50343936.0,
+          "timestamp": "2026-12-14T19:55:41Z",
+          "window": "19.257s",
+          "reason": null,
+          "cpu_percent_of_request": 12.162951999999999,
+          "memory_percent_of_limit": 37.5091552734375
+        },
+        "resources": {
+          "cpu_request_cores": 0.05,
+          "memory_request_bytes": 67108864.0,
+          "cpu_limit_cores": 0.5,
+          "memory_limit_bytes": 134217728.0
+        }
+      },
+      {
+        "name": "cloudops-sample-548f5c777-vzv5x",
+        "uid": "575d7d56-e528-4d69-ab97-3a63d28c35bc",
+        "node": "cloudops-worker",
+        "phase": "Running",
+        "ready": true,
+        "restart_count": 0,
+        "usage": {
+          "available": true,
+          "cpu_cores": 0.006607456,
+          "memory_bytes": 43978752.0,
+          "timestamp": "2026-12-14T19:55:45Z",
+          "window": "15.932s",
+          "reason": null,
+          "cpu_percent_of_request": 13.214912,
+          "memory_percent_of_limit": 32.7667236328125
+        },
+        "resources": {
+          "cpu_request_cores": 0.05,
+          "memory_request_bytes": 67108864.0,
+          "cpu_limit_cores": 0.5,
+          "memory_limit_bytes": 134217728.0
+        }
+      }
+    ],
+    "healing_enabled": false,
+    "local_cloud_enabled": false,
+    "images": {
+      "cloudops-management/cloudops-manager": [
+        "cloudops-runtime:0.10.0"
+      ],
+      "cloudops-management/cloudops-router": [
+        "cloudops-runtime:0.10.0"
+      ],
+      "cloudops-monitoring/metrics-server": [
+        "registry.k8s.io/metrics-server/metrics-server@sha256:4dbfba731a021437b4cab5ba2092569edbd898030c27d10c6ec85e03b63789f6"
+      ],
+      "cloudops-monitoring/prometheus": [
+        "docker.io/prom/prometheus@sha256:d186bac2228c7c13e8e5f882c19239eaea083061282dc8e9586450fcea049bc9"
+      ],
+      "cloudops-services/floci": [
+        "cloudops-floci:2.6.0"
+      ],
+      "cloudops/cloudops-sample": [
+        "cloudops-sample:0.1.0"
+      ]
+    },
+    "active_policy": {
+      "mode": "fixed",
+      "fixed_replicas": 2,
+      "min_replicas": 2,
+      "max_replicas": 4,
+      "cpu_target_percent": 70.0,
+      "memory_target_fraction": 0.75,
+      "rps_per_pod": 4.0,
+      "latency_target_seconds": 0.4,
+      "failure_target_fraction": 0.05,
+      "scale_up_cooldown": 10,
+      "scale_down_cooldown": 15,
+      "stabilization_seconds": 30
+    },
+    "hpa_at_start": [],
+    "runtime_image_ids": {
+      "cloudops-management/cloudops-manager-59b9749dd5-nwr4r": [
+        "docker.io/library/import-2026-12-14@sha256:36bc6a894441143c36ee48ebbd01b8e7b00d0a4b47337806e433d23e3396993a"
+      ],
+      "cloudops-management/cloudops-router-5c9d445c54-kmd6p": [
+        "docker.io/library/import-2026-12-14@sha256:36bc6a894441143c36ee48ebbd01b8e7b00d0a4b47337806e433d23e3396993a"
+      ],
+      "cloudops-monitoring/metrics-server-6b8c8f5648-tjmvr": [
+        "docker.io/library/import-2026-12-12@sha256:4dbfba731a021437b4cab5ba2092569edbd898030c27d10c6ec85e03b63789f6"
+      ],
+      "cloudops-monitoring/prometheus-5b6d446655-jw52d": [
+        "docker.io/library/import-2026-12-12@sha256:d186bac2228c7c13e8e5f882c19239eaea083061282dc8e9586450fcea049bc9"
+      ],
+      "cloudops-services/floci-7fd94d5877-7vclc": [
+        "docker.io/library/import-2026-12-13@sha256:459334074d12136f0937388353051c43161784b389325676f484cbc1e4ab2884"
+      ],
+      "cloudops/cloudops-sample-548f5c777-j5627": [
+        "docker.io/library/import-2026-12-12@sha256:173e726fea7c8d6b5ffd32fc9f2425868227e2a4218a2aaee805d61af019e19f"
+      ],
+      "cloudops/cloudops-sample-548f5c777-vzv5x": [
+        "docker.io/library/import-2026-12-12@sha256:173e726fea7c8d6b5ffd32fc9f2425868227e2a4218a2aaee805d61af019e19f"
+      ]
+    },
+    "conditioned_backend": {
+      "name": "cloudops-sample-548f5c777-vzv5x",
+      "uid": "575d7d56-e528-4d69-ab97-3a63d28c35bc",
+      "node": "cloudops-worker",
+      "method": "bounded real SHA256 CPU contention; 145-second maximum; existing 500m CPU limit"
+    }
+  },
+  "limitations": [
+    "Single laptop/shared Docker VM; closed-loop users provide matched concurrency, not a fixed offered request arrival rate.",
+    "Availability is sampled /identity success, distinct from workload request success and Kubernetes readiness.",
+    "CPU/memory integrals use fresh application-pod observations only; gaps retain explicit coverage."
+  ],
+  "metrics": {
+    "requests": 2604,
+    "successful_requests": 2604,
+    "failed_requests": 0,
+    "request_failure_rate": 0.0,
+    "throughput_rps": 28.933333333333334,
+    "successful_throughput_rps": 28.933333333333334,
+    "average_latency_ms": 220.4328444700461,
+    "median_latency_ms": 208.05785,
+    "p95_latency_ms": 337.82099500000004,
+    "p99_latency_ms": 384.2806809999999,
+    "average_replicas": 2.0,
+    "maximum_replicas": 2,
+    "total_replica_seconds": 180.0,
+    "ready_replica_seconds": 180.0,
+    "average_cpu_cores": 0.8379012087108239,
+    "maximum_cpu_cores": 0.880527396,
+    "average_memory_bytes": 103157832.3592231,
+    "maximum_memory_bytes": 103362560.0,
+    "cpu_core_seconds": 75.41110878397414,
+    "memory_byte_seconds": 9284204912.330078,
+    "availability_probe_success_fraction": 1.0,
+    "readiness_sample_fraction": 1.0,
+    "first_scale_up_from_workload_start_seconds": null,
+    "scale_down_to_two_after_quiet_seconds": null,
+    "failure_detection_seconds": null,
+    "recovery_seconds": null,
+    "successful_recovery_actions": 0,
+    "unsuccessful_recovery_actions": 0
+  },
+  "artifact_manifest": [],
+  "workload_started_at": "2026-12-14T19:56:07.563610+00:00",
+  "per_pod_metrics": {
+    "cloudops-sample-548f5c777-j5627": {
+      "requests": 1529,
+      "successful_requests": 1529,
+      "average_client_latency_ms": 187.6418820143885,
+      "p95_client_latency_ms": 250.32125999999982,
+      "p99_client_latency_ms": 278.133876,
+      "observed_pod_uids": [
+        "334dfb11-9c21-4129-bf61-ef18bb0e936a"
+      ]
+    },
+    "cloudops-sample-548f5c777-vzv5x": {
+      "requests": 1075,
+      "successful_requests": 1075,
+      "average_client_latency_ms": 267.0722692093023,
+      "p95_client_latency_ms": 376.18199,
+      "p99_client_latency_ms": 438.82638799999995,
+      "observed_pod_uids": [
+        "575d7d56-e528-4d69-ab97-3a63d28c35bc"
+      ]
+    }
+  },
+  "per_pod_distribution": {
+    "cloudops-sample-548f5c777-vzv5x": 1075,
+    "cloudops-sample-548f5c777-j5627": 1529
+  },
+  "successful_per_pod_distribution": {
+    "cloudops-sample-548f5c777-vzv5x": 1075,
+    "cloudops-sample-548f5c777-j5627": 1529
+  },
+  "response_statuses": {
+    "200": 2604
+  },
+  "coverage": {
+    "desired_replicas": {
+      "integral": 180.0,
+      "average": 2.0,
+      "maximum": 2,
+      "coverage_seconds": 90.0,
+      "coverage_fraction": 1.0
+    },
+    "ready_replicas": {
+      "integral": 180.0,
+      "average": 2.0,
+      "maximum": 2,
+      "coverage_seconds": 90.0,
+      "coverage_fraction": 1.0
+    },
+    "application_cpu_cores": {
+      "integral": 75.41110878397414,
+      "average": 0.8379012087108239,
+      "maximum": 0.880527396,
+      "coverage_seconds": 90.0,
+      "coverage_fraction": 1.0
+    },
+    "application_memory_bytes": {
+      "integral": 9284204912.330078,
+      "average": 103157832.3592231,
+      "maximum": 103362560.0,
+      "coverage_seconds": 90.0,
+      "coverage_fraction": 1.0
+    }
+  },
+  "validation": {
+    "raw_request_rows": 3469,
+    "measured_request_rows": 2604,
+    "warmup_rows": 865,
+    "telemetry_samples": 24,
+    "counts_consistent": true,
+    "incident_ids": [],
+    "conditioning_exit_code": 0,
+    "conditioning_observations": [
+      {
+        "stage": "started",
+        "at": 1797278168.1848464
+      },
+      {
+        "stage": "finished",
+        "at": 1797278325.8423753,
+        "elapsed_seconds": 145.00027905299794
+      }
+    ]
+  },
+  "timeseries": [
+    {
+      "elapsed_seconds": 1.3227441310882568,
+      "desired_replicas": 2,
+      "ready_replicas": 2,
+      "application_cpu_cores": 0.013032104,
+      "application_memory_bytes": 94597120.0,
+      "rps": 0.9840726026897985,
+      "availability_status": 200,
+      "resource_complete": true
+    },
+    {
+      "elapsed_seconds": 6.685134649276733,
+      "desired_replicas": 2,
+      "ready_replicas": 2,
+      "application_cpu_cores": 0.013032104,
+      "application_memory_bytes": 94597120.0,
+      "rps": 0.9840726026897985,
+      "availability_status": 200,
+      "resource_complete": true
+    },
+    {
+      "elapsed_seconds": 11.745516300201416,
+      "desired_replicas": 2,
+      "ready_replicas": 2,
+      "application_cpu_cores": 0.013032104,
+      "application_memory_bytes": 94597120.0,
+      "rps": 8.066672608966933,
+      "availability_status": 200,
+      "resource_complete": true
+    },
+    {
+      "elapsed_seconds": 16.86416006088257,
+      "desired_replicas": 2,
+      "ready_replicas": 2,
+      "application_cpu_cores": 0.013032104,
+      "application_memory_bytes": 94597120.0,
+      "rps": 8.066672608966933,
+      "availability_status": 200,
+      "resource_complete": true
+    },
+    {
+      "elapsed_seconds": 21.92032265663147,
+      "desired_replicas": 2,
+      "ready_replicas": 2,
+      "application_cpu_cores": 0.229649537,
+      "application_memory_bytes": 103075840.0,
+      "rps": 19.8,
+      "availability_status": 200,
+      "resource_complete": true
+    },
+    {
+      "elapsed_seconds": 27.033815145492554,
+      "desired_replicas": 2,
+      "ready_replicas": 2,
+      "application_cpu_cores": 0.229649537,
+      "application_memory_bytes": 103075840.0,
+      "rps": 19.8,
+      "availability_status": 200,
+      "resource_complete": true
+    },
+    {
+      "elapsed_seconds": 32.070647954940796,
+      "desired_replicas": 2,
+      "ready_replicas": 2,
+      "application_cpu_cores": 0.853230374,
+      "application_memory_bytes": 103088128.0,
+      "rps": 28.095408254422008,
+      "availability_status": 200,
+      "resource_complete": true
+    },
+    {
+      "elapsed_seconds": 37.313432693481445,
+      "desired_replicas": 2,
+      "ready_replicas": 2,
+      "application_cpu_cores": 0.853230374,
+      "application_memory_bytes": 103088128.0,
+      "rps": 28.095408254422008,
+      "availability_status": 200,
+      "resource_complete": true
+    },
+    {
+      "elapsed_seconds": 42.39692568778992,
+      "desired_replicas": 2,
+      "ready_replicas": 2,
+      "application_cpu_cores": 0.853230374,
+      "application_memory_bytes": 103088128.0,
+      "rps": 27.60284068069141,
+      "availability_status": 200,
+      "resource_complete": true
+    },
+    {
+      "elapsed_seconds": 47.525288343429565,
+      "desired_replicas": 2,
+      "ready_replicas": 2,
+      "application_cpu_cores": 0.853230374,
+      "application_memory_bytes": 103088128.0,
+      "rps": 27.60284068069141,
+      "availability_status": 200,
+      "resource_complete": true
+    },
+    {
+      "elapsed_seconds": 52.70219111442566,
+      "desired_replicas": 2,
+      "ready_replicas": 2,
+      "application_cpu_cores": 0.880527396,
+      "application_memory_bytes": 103104512.0,
+      "rps": 31.2,
+      "availability_status": 200,
+      "resource_complete": true
+    },
+    {
+      "elapsed_seconds": 57.950173139572144,
+      "desired_replicas": 2,
+      "ready_replicas": 2,
+      "application_cpu_cores": 0.880527396,
+      "application_memory_bytes": 103104512.0,
+      "rps": 31.2,
+      "availability_status": 200,
+      "resource_complete": true
+    },
+    {
+      "elapsed_seconds": 63.025240898132324,
+      "desired_replicas": 2,
+      "ready_replicas": 2,
+      "application_cpu_cores": 0.880527396,
+      "application_memory_bytes": 103104512.0,
+      "rps": 28.02953269375304,
+      "availability_status": 200,
+      "resource_complete": true
+    },
+    {
+      "elapsed_seconds": 68.19831395149231,
+      "desired_replicas": 2,
+      "ready_replicas": 2,
+      "application_cpu_cores": 0.81950664,
+      "application_memory_bytes": 103362560.0,
+      "rps": 28.929360223034866,
+      "availability_status": 200,
+      "resource_complete": true
+    },
+    {
+      "elapsed_seconds": 73.32440137863159,
+      "desired_replicas": 2,
+      "ready_replicas": 2,
+      "application_cpu_cores": 0.81950664,
+      "application_memory_bytes": 103362560.0,
+      "rps": 28.929360223034866,
+      "availability_status": 200,
+      "resource_complete": true
+    },
+    {
+      "elapsed_seconds": 78.39085912704468,
+      "desired_replicas": 2,
+      "ready_replicas": 2,
+      "application_cpu_cores": 0.81950664,
+      "application_memory_bytes": 103362560.0,
+      "rps": 28.531083674282193,
+      "availability_status": 200,
+      "resource_complete": true
+    },
+    {
+      "elapsed_seconds": 83.58603143692017,
+      "desired_replicas": 2,
+      "ready_replicas": 2,
+      "application_cpu_cores": 0.81950664,
+      "application_memory_bytes": 103362560.0,
+      "rps": 28.531083674282193,
+      "availability_status": 200,
+      "resource_complete": true
+    },
+    {
+      "elapsed_seconds": 88.64555263519287,
+      "desired_replicas": 2,
+      "ready_replicas": 2,
+      "application_cpu_cores": 0.840948924,
+      "application_memory_bytes": 103104512.0,
+      "rps": 28.833218194378794,
+      "availability_status": 200,
+      "resource_complete": true
+    },
+    {
+      "elapsed_seconds": 93.90398335456848,
+      "desired_replicas": 2,
+      "ready_replicas": 2,
+      "application_cpu_cores": 0.840948924,
+      "application_memory_bytes": 103104512.0,
+      "rps": 28.833218194378794,
+      "availability_status": 200,
+      "resource_complete": true
+    },
+    {
+      "elapsed_seconds": 99.10397958755493,
+      "desired_replicas": 2,
+      "ready_replicas": 2,
+      "application_cpu_cores": 0.868003824,
+      "application_memory_bytes": 103100416.0,
+      "rps": 28.904886561954626,
+      "availability_status": 200,
+      "resource_complete": true
+    },
+    {
+      "elapsed_seconds": 104.21876859664917,
+      "desired_replicas": 2,
+      "ready_replicas": 2,
+      "application_cpu_cores": 0.868003824,
+      "application_memory_bytes": 103100416.0,
+      "rps": 28.904886561954626,
+      "availability_status": 200,
+      "resource_complete": true
+    },
+    {
+      "elapsed_seconds": 109.34611058235168,
+      "desired_replicas": 2,
+      "ready_replicas": 2,
+      "application_cpu_cores": 0.868003824,
+      "application_memory_bytes": 103100416.0,
+      "rps": 27.907390125761008,
+      "availability_status": 200,
+      "resource_complete": true
+    },
+    {
+      "elapsed_seconds": 114.49485039710999,
+      "desired_replicas": 2,
+      "ready_replicas": 2,
+      "application_cpu_cores": 0.868003824,
+      "application_memory_bytes": 103100416.0,
+      "rps": 27.907390125761008,
+      "availability_status": 200,
+      "resource_complete": true
+    },
+    {
+      "elapsed_seconds": 119.55646133422852,
+      "desired_replicas": 2,
+      "ready_replicas": 2,
+      "application_cpu_cores": 0.863244546,
+      "application_memory_bytes": 103112704.0,
+      "rps": 31.52,
+      "availability_status": 200,
+      "resource_complete": true
+    }
+  ],
+  "locust_exit_code": 0,
+  "locust_completion": {
+    "utc": "2026-12-14T19:58:08.559469+00:00",
+    "elapsed_seconds": 120.99622990000353,
+    "locust_requests": 3469,
+    "locust_failures": 0
+  },
+  "events": {
+    "incidents": [
+      {
+        "id": 64,
+        "correlation": "pressure_cpu:334dfb11-9c21-4129-bf61-ef18bb0e936a",
+        "status": "open",
+        "data": {
+          "type": "cpu_pressure",
+          "severity": "warning",
+          "pod": "cloudops-sample-548f5c777-j5627",
+          "pod_uid": "334dfb11-9c21-4129-bf61-ef18bb0e936a",
+          "deployment": "cloudops-sample",
+          "deployment_uid": "17592119-ebd6-49b7-8608-7783b5672078",
+          "detected_at": "2026-12-14T19:57:13.527886+00:00",
+          "onset_at": null,
+          "detection_seconds": null,
+          "probable_cause": "Sustained actual usage at least 80% of pod limit",
+          "evidence": {
+            "sample": {
+              "available": true,
+              "cpu_cores": 0.400118334,
+              "memory_bytes": 50364416.0,
+              "timestamp": "2026-12-14T19:56:57Z",
+              "window": "10.014s",
+              "reason": null
+            },
+            "fraction_of_limit": 0.800236668,
+            "limit": 0.5,
+            "distinct_samples": 2
+          },
+          "last_evidence": {
+            "sample": {
+              "available": true,
+              "cpu_cores": 0.400118334,
+              "memory_bytes": 50364416.0,
+              "timestamp": "2026-12-14T19:56:57Z",
+              "window": "10.014s",
+              "reason": null
+            },
+            "fraction_of_limit": 0.800236668,
+            "limit": 0.5,
+            "distinct_samples": 2
+          },
+          "action": "observe_native_or_workload_recovery",
+          "actor": "observer",
+          "healthy_observations": 0,
+          "recovered_at": null,
+          "recovery_seconds": null,
+          "affected_kind": "Pod",
+          "last_clear_sample": "2026-12-14T19:57:53Z",
+          "latest_fraction_of_limit": 0.866277982
+        }
+      },
+      {
+        "id": 63,
+        "correlation": "pressure_cpu:575d7d56-e528-4d69-ab97-3a63d28c35bc",
+        "status": "open",
+        "data": {
+          "type": "cpu_pressure",
+          "severity": "warning",
+          "pod": "cloudops-sample-548f5c777-vzv5x",
+          "pod_uid": "575d7d56-e528-4d69-ab97-3a63d28c35bc",
+          "deployment": "cloudops-sample",
+          "deployment_uid": "17592119-ebd6-49b7-8608-7783b5672078",
+          "detected_at": "2026-12-14T19:56:58.189421+00:00",
+          "onset_at": null,
+          "detection_seconds": null,
+          "probable_cause": "Sustained actual usage at least 80% of pod limit",
+          "evidence": {
+            "sample": {
+              "available": true,
+              "cpu_cores": 0.453736041,
+              "memory_bytes": 52740096.0,
+              "timestamp": "2026-12-14T19:56:54Z",
+              "window": "25.557s",
+              "reason": null
+            },
+            "fraction_of_limit": 0.907472082,
+            "limit": 0.5,
+            "distinct_samples": 2
+          },
+          "last_evidence": {
+            "sample": {
+              "available": true,
+              "cpu_cores": 0.453736041,
+              "memory_bytes": 52740096.0,
+              "timestamp": "2026-12-14T19:56:54Z",
+              "window": "25.557s",
+              "reason": null
+            },
+            "fraction_of_limit": 0.907472082,
+            "limit": 0.5,
+            "distinct_samples": 2
+          },
+          "action": "observe_native_or_workload_recovery",
+          "actor": "observer",
+          "healthy_observations": 0,
+          "recovered_at": null,
+          "recovery_seconds": null,
+          "affected_kind": "Pod",
+          "last_clear_sample": "2026-12-14T19:57:45Z",
+          "latest_fraction_of_limit": 0.86021111
+        }
+      }
+    ],
+    "actions": [],
+    "decisions": [
+      {
+        "id": 8595,
+        "created_at": "2026-12-14T19:58:13.104082+00:00",
+        "actor": "cloudops-observer",
+        "mode": "fixed",
+        "current": 2,
+        "desired": 2,
+        "reason": "Observe only; custom scaling disabled",
+        "inputs": {
+          "observed_at": "2026-12-14T19:58:13.101374+00:00",
+          "complete": true,
+          "errors": [],
+          "current": 2,
+          "cpu_percent": 863.2445459999999,
+          "memory_fraction": 0.392913818359375,
+          "rps": 27.892150351972376,
+          "latency_seconds": 0.19487423371046586,
+          "failure_fraction": 0.0,
+          "active": 0,
+          "capacity_replicas": 4,
+          "ready_replicas": 2
+        },
+        "outcome": "observed",
+        "verified_at": null
+      },
+      {
+        "id": 8594,
+        "created_at": "2026-12-14T19:58:05.461993+00:00",
+        "actor": "cloudops-observer",
+        "mode": "fixed",
+        "current": 2,
+        "desired": 2,
+        "reason": "Observe only; custom scaling disabled",
+        "inputs": {
+          "observed_at": "2026-12-14T19:58:05.460678+00:00",
+          "complete": true,
+          "errors": [],
+          "current": 2,
+          "cpu_percent": 863.2445459999999,
+          "memory_fraction": 0.392913818359375,
+          "rps": 31.52,
+          "latency_seconds": 0.1944229551798376,
+          "failure_fraction": 0.0,
+          "active": 6,
+          "capacity_replicas": 4,
+          "ready_replicas": 2
+        },
+        "outcome": "observed",
+        "verified_at": null
+      },
+      {
+        "id": 8593,
+        "created_at": "2026-12-14T19:58:00.392706+00:00",
+        "actor": "cloudops-observer",
+        "mode": "fixed",
+        "current": 2,
+        "desired": 2,
+        "reason": "Observe only; custom scaling disabled",
+        "inputs": {
+          "observed_at": "2026-12-14T19:58:00.389363+00:00",
+          "complete": true,
+          "errors": [],
+          "current": 2,
+          "cpu_percent": 863.2445459999999,
+          "memory_fraction": 0.392913818359375,
+          "rps": 28.542340835545215,
+          "latency_seconds": 0.19575055493486598,
+          "failure_fraction": 0.0,
+          "active": 4,
+          "capacity_replicas": 4,
+          "ready_replicas": 2
+        },
+        "outcome": "observed",
+        "verified_at": null
+      },
+      {
+        "id": 8592,
+        "created_at": "2026-12-14T19:57:55.306424+00:00",
+        "actor": "cloudops-observer",
+        "mode": "fixed",
+        "current": 2,
+        "desired": 2,
+        "reason": "Observe only; custom scaling disabled",
+        "inputs": {
+          "observed_at": "2026-12-14T19:57:55.304235+00:00",
+          "complete": true,
+          "errors": [],
+          "current": 2,
+          "cpu_percent": 868.003824,
+          "memory_fraction": 0.3929443359375,
+          "rps": 28.68673647469459,
+          "latency_seconds": 0.19431047839768395,
+          "failure_fraction": 0.0,
+          "active": 4,
+          "capacity_replicas": 4,
+          "ready_replicas": 2
+        },
+        "outcome": "observed",
+        "verified_at": null
+      },
+      {
+        "id": 8591,
+        "created_at": "2026-12-14T19:57:50.245210+00:00",
+        "actor": "cloudops-observer",
+        "mode": "fixed",
+        "current": 2,
+        "desired": 2,
+        "reason": "Observe only; custom scaling disabled",
+        "inputs": {
+          "observed_at": "2026-12-14T19:57:50.243355+00:00",
+          "complete": true,
+          "errors": [],
+          "current": 2,
+          "cpu_percent": 868.003824,
+          "memory_fraction": 0.3929443359375,
+          "rps": 28.904886561954626,
+          "latency_seconds": 0.1934262333598698,
+          "failure_fraction": 0.0,
+          "active": 7,
+          "capacity_replicas": 4,
+          "ready_replicas": 2
+        },
+        "outcome": "observed",
+        "verified_at": null
+      },
+      {
+        "id": 8590,
+        "created_at": "2026-12-14T19:57:45.179522+00:00",
+        "actor": "cloudops-observer",
+        "mode": "fixed",
+        "current": 2,
+        "desired": 2,
+        "reason": "Observe only; custom scaling disabled",
+        "inputs": {
+          "observed_at": "2026-12-14T19:57:45.177480+00:00",
+          "complete": true,
+          "errors": [],
+          "current": 2,
+          "cpu_percent": 840.948924,
+          "memory_fraction": 0.3929443359375,
+          "rps": 28.504944735311227,
+          "latency_seconds": 0.19606274956514633,
+          "failure_fraction": 0.0,
+          "active": 6,
+          "capacity_replicas": 4,
+          "ready_replicas": 2
+        },
+        "outcome": "observed",
+        "verified_at": null
+      },
+      {
+        "id": 8589,
+        "created_at": "2026-12-14T19:57:40.110293+00:00",
+        "actor": "cloudops-observer",
+        "mode": "fixed",
+        "current": 2,
+        "desired": 2,
+        "reason": "Observe only; custom scaling disabled",
+        "inputs": {
+          "observed_at": "2026-12-14T19:57:40.108727+00:00",
+          "complete": true,
+          "errors": [],
+          "current": 2,
+          "cpu_percent": 840.948924,
+          "memory_fraction": 0.3929443359375,
+          "rps": 28.833218194378794,
+          "latency_seconds": 0.19437570166426404,
+          "failure_fraction": 0.0,
+          "active": 7,
+          "capacity_replicas": 4,
+          "ready_replicas": 2
+        },
+        "outcome": "observed",
+        "verified_at": null
+      },
+      {
+        "id": 8588,
+        "created_at": "2026-12-14T19:57:32.549696+00:00",
+        "actor": "cloudops-observer",
+        "mode": "fixed",
+        "current": 2,
+        "desired": 2,
+        "reason": "Observe only; custom scaling disabled",
+        "inputs": {
+          "observed_at": "2026-12-14T19:57:32.548314+00:00",
+          "complete": true,
+          "errors": [],
+          "current": 2,
+          "cpu_percent": 840.948924,
+          "memory_fraction": 0.3929443359375,
+          "rps": 31.63873445062198,
+          "latency_seconds": 0.19407514009892365,
+          "failure_fraction": 0.0,
+          "active": 4,
+          "capacity_replicas": 4,
+          "ready_replicas": 2
+        },
+        "outcome": "observed",
+        "verified_at": null
+      },
+      {
+        "id": 8587,
+        "created_at": "2026-12-14T19:57:27.481084+00:00",
+        "actor": "cloudops-observer",
+        "mode": "fixed",
+        "current": 2,
+        "desired": 2,
+        "reason": "Observe only; custom scaling disabled",
+        "inputs": {
+          "observed_at": "2026-12-14T19:57:27.478950+00:00",
+          "complete": true,
+          "errors": [],
+          "current": 2,
+          "cpu_percent": 819.50664,
+          "memory_fraction": 0.394866943359375,
+          "rps": 28.531083674282193,
+          "latency_seconds": 0.19472202626960775,
+          "failure_fraction": 0.0,
+          "active": 4,
+          "capacity_replicas": 4,
+          "ready_replicas": 2
+        },
+        "outcome": "observed",
+        "verified_at": null
+      },
+      {
+        "id": 8586,
+        "created_at": "2026-12-14T19:57:22.430523+00:00",
+        "actor": "cloudops-observer",
+        "mode": "fixed",
+        "current": 2,
+        "desired": 2,
+        "reason": "Observe only; custom scaling disabled",
+        "inputs": {
+          "observed_at": "2026-12-14T19:57:22.428595+00:00",
+          "complete": true,
+          "errors": [],
+          "current": 2,
+          "cpu_percent": 819.50664,
+          "memory_fraction": 0.394866943359375,
+          "rps": 28.56729063325971,
+          "latency_seconds": 0.19355683427010079,
+          "failure_fraction": 0.0,
+          "active": 8,
+          "capacity_replicas": 4,
+          "ready_replicas": 2
+        },
+        "outcome": "observed",
+        "verified_at": null
+      },
+      {
+        "id": 8585,
+        "created_at": "2026-12-14T19:57:17.375066+00:00",
+        "actor": "cloudops-observer",
+        "mode": "fixed",
+        "current": 2,
+        "desired": 2,
+        "reason": "Observe only; custom scaling disabled",
+        "inputs": {
+          "observed_at": "2026-12-14T19:57:17.373700+00:00",
+          "complete": true,
+          "errors": [],
+          "current": 2,
+          "cpu_percent": 819.50664,
+          "memory_fraction": 0.394866943359375,
+          "rps": 28.929360223034866,
+          "latency_seconds": 0.19207389447674564,
+          "failure_fraction": 0.0,
+          "active": 6,
+          "capacity_replicas": 4,
+          "ready_replicas": 2
+        },
+        "outcome": "observed",
+        "verified_at": null
+      },
+      {
+        "id": 8584,
+        "created_at": "2026-12-14T19:57:12.255662+00:00",
+        "actor": "cloudops-observer",
+        "mode": "fixed",
+        "current": 2,
+        "desired": 2,
+        "reason": "Observe only; custom scaling disabled",
+        "inputs": {
+          "observed_at": "2026-12-14T19:57:12.253927+00:00",
+          "complete": true,
+          "errors": [],
+          "current": 2,
+          "cpu_percent": 880.527396,
+          "memory_fraction": 0.3929443359375,
+          "rps": 28.56625633598841,
+          "latency_seconds": 0.1934596473907805,
+          "failure_fraction": 0.0,
+          "active": 6,
+          "capacity_replicas": 4,
+          "ready_replicas": 2
+        },
+        "outcome": "observed",
+        "verified_at": null
+      },
+      {
+        "id": 8583,
+        "created_at": "2026-12-14T19:57:07.184327+00:00",
+        "actor": "cloudops-observer",
+        "mode": "fixed",
+        "current": 2,
+        "desired": 2,
+        "reason": "Observe only; custom scaling disabled",
+        "inputs": {
+          "observed_at": "2026-12-14T19:57:07.182684+00:00",
+          "complete": true,
+          "errors": [],
+          "current": 2,
+          "cpu_percent": 880.527396,
+          "memory_fraction": 0.3929443359375,
+          "rps": 28.349022447501806,
+          "latency_seconds": 0.19695236717878328,
+          "failure_fraction": 0.0,
+          "active": 8,
+          "capacity_replicas": 4,
+          "ready_replicas": 2
+        },
+        "outcome": "observed",
+        "verified_at": null
+      },
+      {
+        "id": 8582,
+        "created_at": "2026-12-14T19:56:59.488400+00:00",
+        "actor": "cloudops-observer",
+        "mode": "fixed",
+        "current": 2,
+        "desired": 2,
+        "reason": "Observe only; custom scaling disabled",
+        "inputs": {
+          "observed_at": "2026-12-14T19:56:59.486854+00:00",
+          "complete": true,
+          "errors": [],
+          "current": 2,
+          "cpu_percent": 880.527396,
+          "memory_fraction": 0.3929443359375,
+          "rps": 31.2,
+          "latency_seconds": 0.1980498013486515,
+          "failure_fraction": 0.0,
+          "active": 8,
+          "capacity_replicas": 4,
+          "ready_replicas": 2
+        },
+        "outcome": "observed",
+        "verified_at": null
+      },
+      {
+        "id": 8581,
+        "created_at": "2026-12-14T19:56:54.411936+00:00",
+        "actor": "cloudops-observer",
+        "mode": "fixed",
+        "current": 2,
+        "desired": 2,
+        "reason": "Observe only; custom scaling disabled",
+        "inputs": {
+          "observed_at": "2026-12-14T19:56:54.410245+00:00",
+          "complete": true,
+          "errors": [],
+          "current": 2,
+          "cpu_percent": 853.230374,
+          "memory_fraction": 0.39288330078125,
+          "rps": 28.405564277629708,
+          "latency_seconds": 0.1993520301589552,
+          "failure_fraction": 0.0,
+          "active": 8,
+          "capacity_replicas": 4,
+          "ready_replicas": 2
+        },
+        "outcome": "observed",
+        "verified_at": null
+      },
+      {
+        "id": 8580,
+        "created_at": "2026-12-14T19:56:49.330356+00:00",
+        "actor": "cloudops-observer",
+        "mode": "fixed",
+        "current": 2,
+        "desired": 2,
+        "reason": "Observe only; custom scaling disabled",
+        "inputs": {
+          "observed_at": "2026-12-14T19:56:49.328841+00:00",
+          "complete": true,
+          "errors": [],
+          "current": 2,
+          "cpu_percent": 853.230374,
+          "memory_fraction": 0.39288330078125,
+          "rps": 28.223009237285044,
+          "latency_seconds": 0.20031435755674804,
+          "failure_fraction": 0.0,
+          "active": 8,
+          "capacity_replicas": 4,
+          "ready_replicas": 2
+        },
+        "outcome": "observed",
+        "verified_at": null
+      },
+      {
+        "id": 8579,
+        "created_at": "2026-12-14T19:56:44.257998+00:00",
+        "actor": "cloudops-observer",
+        "mode": "fixed",
+        "current": 2,
+        "desired": 2,
+        "reason": "Observe only; custom scaling disabled",
+        "inputs": {
+          "observed_at": "2026-12-14T19:56:44.255836+00:00",
+          "complete": true,
+          "errors": [],
+          "current": 2,
+          "cpu_percent": 853.230374,
+          "memory_fraction": 0.39288330078125,
+          "rps": 28.405564277629708,
+          "latency_seconds": 0.1993469999499567,
+          "failure_fraction": 0.0,
+          "active": 4,
+          "capacity_replicas": 4,
+          "ready_replicas": 2
+        },
+        "outcome": "observed",
+        "verified_at": null
+      },
+      {
+        "id": 8578,
+        "created_at": "2026-12-14T19:56:39.166625+00:00",
+        "actor": "cloudops-observer",
+        "mode": "fixed",
+        "current": 2,
+        "desired": 2,
+        "reason": "Observe only; custom scaling disabled",
+        "inputs": {
+          "observed_at": "2026-12-14T19:56:39.164120+00:00",
+          "complete": true,
+          "errors": [],
+          "current": 2,
+          "cpu_percent": 229.64953699999995,
+          "memory_fraction": 0.392822265625,
+          "rps": 28.589163137140353,
+          "latency_seconds": 0.19676610311342382,
+          "failure_fraction": 0.0,
+          "active": 8,
+          "capacity_replicas": 4,
+          "ready_replicas": 2
+        },
+        "outcome": "observed",
+        "verified_at": null
+      },
+      {
+        "id": 8577,
+        "created_at": "2026-12-14T19:56:34.106790+00:00",
+        "actor": "cloudops-observer",
+        "mode": "fixed",
+        "current": 2,
+        "desired": 2,
+        "reason": "Observe only; custom scaling disabled",
+        "inputs": {
+          "observed_at": "2026-12-14T19:56:34.104099+00:00",
+          "complete": true,
+          "errors": [],
+          "current": 2,
+          "cpu_percent": 229.64953699999995,
+          "memory_fraction": 0.392822265625,
+          "rps": 23.915583467211917,
+          "latency_seconds": 0.19491613800457375,
+          "failure_fraction": 0.0,
+          "active": 8,
+          "capacity_replicas": 4,
+          "ready_replicas": 2
+        },
+        "outcome": "observed",
+        "verified_at": null
+      },
+      {
+        "id": 8576,
+        "created_at": "2026-12-14T19:56:26.474948+00:00",
+        "actor": "cloudops-observer",
+        "mode": "fixed",
+        "current": 2,
+        "desired": 2,
+        "reason": "Observe only; custom scaling disabled",
+        "inputs": {
+          "observed_at": "2026-12-14T19:56:26.473444+00:00",
+          "complete": true,
+          "errors": [],
+          "current": 2,
+          "cpu_percent": 229.64953699999995,
+          "memory_fraction": 0.392822265625,
+          "rps": 19.8,
+          "latency_seconds": 0.19467643290984718,
+          "failure_fraction": 0.0,
+          "active": 8,
+          "capacity_replicas": 4,
+          "ready_replicas": 2
+        },
+        "outcome": "observed",
+        "verified_at": null
+      },
+      {
+        "id": 8575,
+        "created_at": "2026-12-14T19:56:21.415958+00:00",
+        "actor": "cloudops-observer",
+        "mode": "fixed",
+        "current": 2,
+        "desired": 2,
+        "reason": "Observe only; custom scaling disabled",
+        "inputs": {
+          "observed_at": "2026-12-14T19:56:21.414226+00:00",
+          "complete": true,
+          "errors": [],
+          "current": 2,
+          "cpu_percent": 13.032104,
+          "memory_fraction": 0.377044677734375,
+          "rps": 12.39157372986369,
+          "latency_seconds": 0.19191209738069334,
+          "failure_fraction": 0.0,
+          "active": 8,
+          "capacity_replicas": 4,
+          "ready_replicas": 2
+        },
+        "outcome": "observed",
+        "verified_at": null
+      },
+      {
+        "id": 8574,
+        "created_at": "2026-12-14T19:56:16.342143+00:00",
+        "actor": "cloudops-observer",
+        "mode": "fixed",
+        "current": 2,
+        "desired": 2,
+        "reason": "Observe only; custom scaling disabled",
+        "inputs": {
+          "observed_at": "2026-12-14T19:56:16.340124+00:00",
+          "complete": true,
+          "errors": [],
+          "current": 2,
+          "cpu_percent": 13.032104,
+          "memory_fraction": 0.377044677734375,
+          "rps": 6.596931151364945,
+          "latency_seconds": 0.19339402190693403,
+          "failure_fraction": 0.0,
+          "active": 4,
+          "capacity_replicas": 4,
+          "ready_replicas": 2
+        },
+        "outcome": "observed",
+        "verified_at": null
+      },
+      {
+        "id": 8573,
+        "created_at": "2026-12-14T19:56:11.266076+00:00",
+        "actor": "cloudops-observer",
+        "mode": "fixed",
+        "current": 2,
+        "desired": 2,
+        "reason": "Observe only; custom scaling disabled",
+        "inputs": {
+          "observed_at": "2026-12-14T19:56:11.264107+00:00",
+          "complete": true,
+          "errors": [],
+          "current": 2,
+          "cpu_percent": 13.032104,
+          "memory_fraction": 0.377044677734375,
+          "rps": 0.9840726026897985,
+          "latency_seconds": 0.14574486983895582,
+          "failure_fraction": 0.0,
+          "active": 8,
+          "capacity_replicas": 4,
+          "ready_replicas": 2
+        },
+        "outcome": "observed",
+        "verified_at": null
+      }
+    ],
+    "events": [
+      {
+        "id": 652,
+        "created_at": "2026-12-14T19:57:13.540283+00:00",
+        "kind": "incident_detected",
+        "payload": {
+          "id": 64,
+          "type": "cpu_pressure",
+          "pod": "cloudops-sample-548f5c777-j5627"
+        }
+      },
+      {
+        "id": 651,
+        "created_at": "2026-12-14T19:56:58.197645+00:00",
+        "kind": "incident_detected",
+        "payload": {
+          "id": 63,
+          "type": "cpu_pressure",
+          "pod": "cloudops-sample-548f5c777-vzv5x"
+        }
+      }
+    ]
+  }
+}

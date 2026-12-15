@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
+import dashboard from "../package.json";
 import { api, setCsrf } from "./api.js";
 import { Badge, Confirm, Empty, Icon } from "./components.jsx";
 import {
@@ -186,6 +187,7 @@ function App() {
       if (e.status === 401) {
         setAuth(false);
         setSnapshot(null);
+        setConfirmation(null);
         setCsrf("");
       }
     } finally {
@@ -486,7 +488,7 @@ function App() {
                     : "Workload readiness is changing"}
             </span>
             <span>
-              Real observations only · UTC storage / PKT display · CloudOps v0.9
+              Real observations only · UTC storage / PKT display · CloudOps v{dashboard.version}
             </span>
           </footer>
         </main>
@@ -495,7 +497,8 @@ function App() {
         value={confirmation}
         onCancel={() => setConfirmation(null)}
         onConfirm={perform}
-        busy={busy || offline}
+        busy={busy}
+        offline={offline}
       />
       {toast && (
         <div className={`toast ${toast.tone}`} role="status">

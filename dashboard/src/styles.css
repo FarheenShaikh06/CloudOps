@@ -85,6 +85,7 @@ small {
   position: fixed;
   width: 232px;
   height: 100vh;
+  overflow-y: auto;
   background: var(--sidebar);
   color: #b7c3d4;
   display: flex;
@@ -237,6 +238,7 @@ nav a.active:before {
   font-size: 10px;
 }
 .main-shell {
+  min-width: 0;
   width: calc(100% - 232px);
   margin-left: 232px;
 }
@@ -535,6 +537,25 @@ main {
   margin-top: 6px;
   line-height: 1.5;
 }
+.evaluation-page .panel-head > div:first-child,
+.evaluation-detail-columns > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.evaluation-detail {
+  scroll-margin-top: 84px;
+}
+.evaluation-page .table-scroll {
+  max-height: min(60vh, 620px);
+  overflow: auto;
+}
+.evaluation-page .table-scroll th {
+  position: sticky;
+  top: 0;
+}
+.evaluation-detail .evaluation-table {
+  min-width: 380px;
+}
 .two-column {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -702,6 +723,7 @@ main {
 }
 .connection-banner > div {
   flex: 1;
+  overflow-wrap: anywhere;
 }
 .connection-banner strong {
   display: block;
@@ -1139,6 +1161,8 @@ dd {
   padding: 13px 18px;
   border-top: 1px solid #edf1f6;
   display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
   align-items: center;
   justify-content: space-between;
 }
@@ -1148,6 +1172,7 @@ dd {
 }
 .pagination > div {
   display: flex;
+  flex-wrap: wrap;
   gap: 7px;
 }
 .incident-details {
@@ -1243,6 +1268,8 @@ pre {
   gap: 5px;
   padding: 12px 13px;
   min-height: 62px;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .workload-buttons small {
   font-size: 10px;
@@ -1410,6 +1437,8 @@ progress {
   border: 1px solid #e0e7f1;
   box-shadow: 0 22px 60px #0f1f3545;
   max-width: 470px;
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
   width: 100%;
   padding: 28px;
 }
@@ -1438,6 +1467,7 @@ progress {
 }
 .modal-actions {
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
   gap: 9px;
 }
@@ -1470,6 +1500,7 @@ progress {
   margin-left: 10px;
 }
 .inline-error {
+  overflow-wrap: anywhere;
   margin: 15px;
   padding: 12px;
   border: 1px solid #edd4d8;
@@ -1922,5 +1953,21 @@ progress {
   .form-grid {
     padding: 16px;
     gap: 14px;
+  }
+}
+@media (max-width: 520px) {
+  .workload-buttons,
+  .resource-charts,
+  .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .panel-head {
+    flex-wrap: wrap;
+  }
+  .panel-head .field {
+    max-width: 100%;
+  }
+  .button {
+    white-space: normal;
   }
 }

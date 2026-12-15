@@ -31,7 +31,7 @@ def main():
     # Collection exports are attached to one real run, with their own filenames.
     if not args.run:
         collection=next((p.parent for p,r in reports if r['scenario']!='pilot' and r['status']=='completed'),reports[0][0].parent)
-        for name in ('summary.json','runs.csv','comparisons.csv','manifest.json'):
+        for name in ('summary.json','runs.csv','comparisons.csv','report-manifest.json'):
             source=root/name
             if source.is_file():shutil.copyfile(source,collection/('collection-'+name))
         for source in [*root.glob('comparison-*.png'),*root.glob('comparison-*.svg'),*root.glob('integrated-timelines*.png'),*root.glob('integrated-timelines*.svg')]:
@@ -51,7 +51,13 @@ def main():
                 reply.raise_for_status();actual=reply.json()['data']
                 if any(actual[k]!=expected[k] for k in expected):raise AssertionError('Actual uploaded bytes/hash mismatch')
                 manifest.append(expected)
-            report={**original,'artifact_manifest':manifest};validate_report(report)
+            report={**original,'artifact_manifest':manifest}
+            missing=[]
+            for name,value in {'per_pod_distribution':{},'events':{k:[] for k in ('incidents','actions','decisions','events')},'validation':{}}.items():
+                if name not in report:report[name]=value;missing.append(name)
+            if missing:
+                report={**report,'limitations':[*report.get('limitations',[]),'Legacy interrupted attempt has no completed measurements for: '+', '.join(missing)+'. Empty containers denote unavailable data; original result.json bytes are retained as an artifact.']}
+            validate_report(report)
             reply=client.post('/benchmarks',json=report);reply.raise_for_status()
             (path.parent/'import.json').write_text(json.dumps(report,indent=2,allow_nan=False)+'\n',encoding='utf-8')
             read=client.get('/benchmarks/'+original['id']);read.raise_for_status()

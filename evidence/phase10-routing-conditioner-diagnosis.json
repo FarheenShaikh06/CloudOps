@@ -1,0 +1,24 @@
+{
+  "host_time": 1797276606.790582,
+  "remote": {
+    "remote_time": 1797276608.388066,
+    "remote_monotonic": 35366.440090045,
+    "conditioning_processes": []
+  },
+  "local": [],
+  "validation": {
+    "raw_request_rows": 3346,
+    "measured_request_rows": 2504,
+    "warmup_rows": 842,
+    "telemetry_samples": 24,
+    "counts_consistent": true,
+    "incident_ids": [],
+    "conditioning_exit_code": null
+  },
+  "conditions": {
+    "name": "cloudops-sample-548f5c777-vzv5x",
+    "uid": "575d7d56-e528-4d69-ab97-3a63d28c35bc",
+    "node": "cloudops-worker",
+    "method": "bounded real SHA256 CPU contention; 145-second maximum; existing 500m CPU limit"
+  }
+}

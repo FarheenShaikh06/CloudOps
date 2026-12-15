@@ -93,7 +93,7 @@ export function Stat({ label, value, detail, tone }) {
     </div>
   );
 }
-export function Confirm({ value, onCancel, onConfirm, busy }) {
+export function Confirm({ value, onCancel, onConfirm, busy, offline }) {
   if (!value) return null;
   return (
     <div className="modal-backdrop">
@@ -109,8 +109,9 @@ export function Confirm({ value, onCancel, onConfirm, busy }) {
         <h2 id="confirm-title">{value.title}</h2>
         <p>{value.description}</p>
         <div className="notice">
-          This changes the running local CloudOps infrastructure. Operations
-          remain limited to project resources.
+          {offline && !busy
+            ? "The connection is unavailable. Cancel or wait for a fresh observation."
+            : "This changes the running local CloudOps infrastructure. Operations remain limited to project resources."}
         </div>
         <div className="modal-actions">
           <button
@@ -122,7 +123,7 @@ export function Confirm({ value, onCancel, onConfirm, busy }) {
           </button>
           <button
             className={`button ${value.danger ? "danger" : ""}`}
-            disabled={busy}
+            disabled={busy || offline}
             onClick={onConfirm}
           >
             {busy ? "Applying…" : "Confirm change"}

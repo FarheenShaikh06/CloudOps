@@ -1,7 +1,7 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import "./evaluation.css";
 import { api } from "./api.js";
-import { finite, date, memory, number, words } from "./data.mjs";
+import { benchmarkEvents, finite, date, memory, number, words } from "./data.mjs";
 import {
   Badge,
   Chart,
@@ -21,12 +21,19 @@ const METRICS = [
   ["request_failure_rate", "Failure rate", "percent"],
   ["successful_requests", "Successful requests", "count"],
   ["failed_requests", "Failed requests", "count"],
+  ["availability_probe_success_fraction", "Availability probe success", "percent"],
+  ["readiness_sample_fraction", "Samples at desired readiness", "percent"],
   ["average_cpu_cores", "Average CPU", "cpu"],
   ["average_memory_bytes", "Average memory", "memory"],
-  ["average_replicas", "Average replicas", "replicas"],
-  ["total_replica_seconds", "Replica-seconds", "seconds"],
+  ["average_replicas", "Average desired replicas", "replicas"],
+  ["maximum_replicas", "Maximum desired replicas", "replicas"],
+  ["total_replica_seconds", "Desired replica-seconds", "replica-seconds"],
+  ["first_scale_up_from_workload_start_seconds", "First scale-up from workload start", "seconds"],
+  ["scale_down_to_two_after_quiet_seconds", "Return to two replicas after quiet", "seconds"],
   ["failure_detection_seconds", "Failure detection", "seconds"],
   ["recovery_seconds", "Recovery duration", "seconds"],
+  ["successful_recovery_actions", "Verified recovery actions", "count"],
+  ["unsuccessful_recovery_actions", "Failed recovery actions", "count"],
 ];
 
 const COMPARISON_METRICS = [
@@ -53,6 +60,7 @@ function metricValue(value, kind) {
   if (kind === "cpu") return `${number(value, 3)} cores`;
   if (kind === "memory") return memory(value);
   if (kind === "replicas") return `${number(value, 2)} pods`;
+  if (kind === "replica-seconds") return `${number(value, 2)} pod-s`;
   return `${number(value, 2)} s`;
 }
 
@@ -68,6 +76,14 @@ export function MetricValue({ metric, value, report, compact = false }) {
   const definition = METRICS.find(([key]) => key === metric);
   const kind = definition?.[2] || "number";
   const missing = metricUnavailable(value, report);
+  const censoredAt = report?.fault?.automatic_recovery_censored_at_seconds;
+  if (metric === "recovery_seconds" && missing && finite(censoredAt)) {
+    return (
+      <span className="evaluation-value is-missing" title="Automatic recovery was unobserved before operator cleanup.">
+        Right-censored at {number(censoredAt, 2)} s
+      </span>
+    );
+  }
   return (
     <span
       className={`evaluation-value ${missing ? "is-missing" : ""} ${compact ? "compact" : ""}`}
@@ -107,7 +123,7 @@ function GroupMetric({ metric, group }) {
   return (
     <div className="evaluation-group-metric" title={item?.n ? `n=${item.n}` : "No finite run values"}>
       <MetricValue metric={metric} value={item?.mean} report={{ status: item?.n ? "completed" : "not_completed" }} compact />
-      {item?.n ? <small>n={item.n} · SD {metricValue(item.sd, definition?.[2] || "number")}</small> : <small>Unavailable</small>}
+      {item?.n ? <small>n={item.n} · SD {metricValue(item.sd, definition?.[2] || "number")}</small> : <small>n=0 finite values</small>}
     </div>
   );
 }
@@ -177,9 +193,10 @@ export function BenchmarkPlot({ rows, series, title, unit = "", height = 190 }) 
       </div>
     );
   }
-  const xValues = values.filter(Boolean).map((point) => point.x);
+  // Use the same time axis even when a series lacks its first or last reading.
+  const xValues = asArray(rows).map((row) => row?.elapsed_seconds).filter(finite).map(Number);
   const xMin = Math.min(...xValues);
-  const xMax = Math.max(...xValues, xMin + 1);
+  const xMax = Math.max(...xValues);
   const yMin = Math.min(...finiteValues);
   const yMax = Math.max(...finiteValues);
   const span = yMax - yMin || Math.max(Math.abs(yMax) * 0.2, 1);
@@ -190,7 +207,7 @@ export function BenchmarkPlot({ rows, series, title, unit = "", height = 190 }) 
   const plotWidth = width - padding.left - padding.right;
   const plotHeight = height - padding.top - padding.bottom;
   const point = (row) => ({
-    x: padding.left + ((row.x - xMin) / (xMax - xMin || 1)) * plotWidth,
+    x: padding.left + (xMax === xMin ? 0.5 : (row.x - xMin) / (xMax - xMin)) * plotWidth,
     y: padding.top + (1 - (row.y - low) / (high - low || 1)) * plotHeight,
   });
   const plotted = values.map((value) => (value ? point(value) : null));
@@ -217,42 +234,46 @@ export function BenchmarkPlot({ rows, series, title, unit = "", height = 190 }) 
         {plotted.filter(Boolean).map((value, index) => (
           <circle key={index} cx={value.x} cy={value.y} r="2.4" fill={series.color} className="evaluation-point" />
         ))}
-        <text x={padding.left} y={height - 6} className="evaluation-axis-label">{first}</text>
-        <text x={width - padding.right} y={height - 6} textAnchor="end" className="evaluation-axis-label">{last}</text>
+        {xMin === xMax ? (
+          <text x={padding.left + plotWidth / 2} y={height - 6} textAnchor="middle" className="evaluation-axis-label">{first}</text>
+        ) : (
+          <>
+            <text x={padding.left} y={height - 6} className="evaluation-axis-label">{first}</text>
+            <text x={width - padding.right} y={height - 6} textAnchor="end" className="evaluation-axis-label">{last}</text>
+          </>
+        )}
       </svg>
-      <div className="evaluation-plot-footnote">Gaps remain gaps; no missing sample is drawn as zero.</div>
+      <div className="evaluation-plot-footnote">Elapsed seconds from workload start, including warm-up where recorded.</div>
     </div>
   );
 }
 
 function EventRows({ events }) {
-  const rows = [];
-  if (Array.isArray(events)) {
-    events.forEach((event, index) => rows.push({ kind: "event", index, event }));
-  } else if (events && typeof events === "object") {
-    Object.entries(events).forEach(([kind, values]) => {
-      asArray(values).forEach((event, index) => rows.push({ kind, index, event }));
-    });
-  }
+  const [expanded, setExpanded] = useState(false);
+  const rows = useMemo(() => benchmarkEvents(events), [events]);
   if (!rows.length) return <p className="evaluation-unavailable">No incident, action, decision, or event rows were captured.</p>;
   return (
     <div className="evaluation-events">
-      {rows.slice(0, 80).map(({ kind, index, event }) => {
-        const timestamp = event?.created_at || event?.detected_at || event?.at || event?.started_at;
+      {(expanded ? rows : rows.slice(0, 80)).map(({ kind, index, event, timestamp }) => {
         const label = event?.kind || event?.action || event?.data?.type || kind;
-        const status = event?.outcome || event?.status || event?.data?.recovery_actor;
+        const status = event?.outcome || event?.status;
+        const actor = event?.data?.recovery_actor || event?.actor;
         return (
           <div className="evaluation-event" key={`${kind}-${event?.id || index}`}>
             <span className="evaluation-event-dot" />
             <div>
               <strong>{words(label)}</strong>
-              <small>{date(timestamp)}{status ? ` · ${words(status)}` : ""}</small>
+              <small>{date(timestamp)}{status ? ` · ${words(status)}` : ""}{actor ? ` · ${words(actor)}` : ""}</small>
             </div>
             <code>{event?.id ?? "Observed"}</code>
           </div>
         );
       })}
-      {rows.length > 80 && <small className="evaluation-unavailable">Showing the first 80 saved event rows.</small>}
+      {rows.length > 80 && (
+        <button className="text-link" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
+          {expanded ? "Show first 80 events" : `Show all ${rows.length} saved events`}
+        </button>
+      )}
     </div>
   );
 }
@@ -308,30 +329,49 @@ function Coverage({ report }) {
   );
 }
 
-function DetailPanel({ report, base, onClose, loading, error }) {
-  if (loading && !report) {
-    return <Panel title="Benchmark run detail"><Empty title="Loading saved run detail">Reading the persisted JSON summary and artifact manifest.</Empty></Panel>;
-  }
-  if (!report) {
-    return <Panel title="Benchmark run detail"><p className="inline-error" role="alert">{error || "Selected run detail is unavailable."}</p></Panel>;
-  }
-  const rows = asArray(report.timeseries);
-  const metrics = report.metrics || {};
-  const conditions = report.conditions || {};
+function focusDetail(section) {
+  section.current?.focus({ preventScroll: true });
+  section.current?.scrollIntoView({ block: "start" });
+}
+
+function DetailPanel({ id, base, onClose, section }) {
+  const [attempt, setAttempt] = useState(0);
+  const { data: report, loading, error } = useBenchmarkDetail(id, attempt);
+  useEffect(() => focusDetail(section), [id, section]);
+  const rows = asArray(report?.timeseries);
+  const conditions = report?.conditions || {};
+  const close = (
+    <button className="icon-button" aria-label="Close benchmark detail" onClick={onClose}>
+      <Icon name="close" />
+    </button>
+  );
   return (
-    <section className="evaluation-detail" aria-label="Benchmark run detail">
-      <Panel
+    <section ref={section} tabIndex={-1} className="evaluation-detail" aria-label="Benchmark run detail" aria-busy={loading}>
+      {!report ? (
+        <Panel title="Benchmark run detail" subtitle={id} action={close}>
+          {loading ? (
+            <Empty title="Loading saved run detail">Reading the persisted report and artifact manifest.</Empty>
+          ) : (
+            <div className="inline-error" role="alert">
+              {error || "Selected run detail is unavailable."}{" "}
+              <button className="text-link" onClick={() => setAttempt((value) => value + 1)}>Retry detail</button>
+            </div>
+          )}
+        </Panel>
+      ) : (
+        <Panel
         title={`${words(report.scenario)} · ${words(report.configuration)}`}
         subtitle={`${report.id || "Unnamed run"} · repetition ${report.repetition ?? "Unavailable"}`}
-        action={<button className="icon-button" aria-label="Close benchmark detail" onClick={onClose}><Icon name="close" /></button>}
+        action={close}
       >
         <div className="evaluation-detail-head">
           <div><RunStatus status={report.status} /><small>Started {date(report.started_at)} · ended {date(report.ended_at)}</small></div>
           <div className="evaluation-detail-flags">
-            <span>{report.conditions?.healing_enabled ? "Healing enabled" : "Healing disabled / not recorded"}</span>
-            <span>{report.conditions?.local_cloud_enabled ? "Local cloud enabled" : "Local cloud disabled / not recorded"}</span>
+            <span>Healing {conditions.healing_enabled == null ? "unrecorded" : conditions.healing_enabled ? "enabled" : "disabled"}</span>
+            <span>Local cloud {conditions.local_cloud_enabled == null ? "unrecorded" : conditions.local_cloud_enabled ? "enabled" : "disabled"}</span>
           </div>
         </div>
+        {typeof report.error === "string" && report.error && <p className="inline-error">{report.error}</p>}
         <div className="evaluation-metric-grid detail-metrics">
           {COMPARISON_METRICS.map((metric) => <SummaryMetric metric={metric} report={report} key={metric} />)}
         </div>
@@ -363,10 +403,11 @@ function DetailPanel({ report, base, onClose, loading, error }) {
             <dl className="evaluation-definition-list">
               <dt>Source revision</dt><dd className="mono">{conditions.source_revision || "Unavailable"}</dd>
               <dt>Workload path</dt><dd className="mono break">{conditions.load?.path || "Unavailable"}</dd>
-              <dt>Stage schedule</dt><dd>{conditions.load?.stages ? conditions.load.stages.map((stage) => `${stage.name} ${stage.seconds}s / ${stage.users} users`).join(" · ") : "Unavailable"}</dd>
-              <dt>Duration</dt><dd>{finite(report.duration_seconds) ? `${number(report.duration_seconds, 1)} s` : "Unavailable"}</dd>
+              <dt>Stage schedule</dt><dd>{asArray(conditions.load?.stages).map((stage) => `${stage.name} ${stage.seconds}s / ${stage.users} users`).join(" · ") || "Unavailable"}</dd>
+              <dt>Planned measurement</dt><dd>{finite(report.duration_seconds) ? `${number(report.duration_seconds, 1)} s` : "Unavailable"}</dd>
             </dl>
             <JSONDetails title="Full conditions" value={conditions} />
+            <JSONDetails title="Runner validation" value={report.validation} />
           </div>
           <div>
             <h3>Artifacts</h3>
@@ -375,27 +416,24 @@ function DetailPanel({ report, base, onClose, loading, error }) {
             {asArray(report.limitations).length ? <ul className="evaluation-list">{report.limitations.map((item, index) => <li key={index}>{item}</li>)}</ul> : <p className="evaluation-unavailable">No limitations were recorded.</p>}
           </div>
         </div>
-        <Panel title="Incident and action timeline" subtitle="Persisted rows only; missing events are not inferred">
+        <Panel title="Incident and action timeline" subtitle="Recorded times in PKT · includes decisions and engine events">
           <EventRows events={report.events} />
         </Panel>
-        {error && <p className="inline-error" role="alert">{error}</p>}
-      </Panel>
+        </Panel>
+      )}
     </section>
   );
 }
 
 function useBenchmarkDetail(id, revision) {
-  const [result, setResult] = useState({ loading: false, data: null, error: null });
+  const [result, setResult] = useState({ loading: true, data: null, error: null });
   useEffect(() => {
-    if (!id) {
-      setResult({ loading: false, data: null, error: null });
-      return undefined;
-    }
     const controller = new AbortController();
     let active = true;
     setResult({ loading: true, data: null, error: null });
     api(`/benchmarks/${encodeURIComponent(id)}`, { signal: controller.signal })
       .then((value) => {
+        if (value.data?.id !== id) throw new Error("The saved report did not match the selected run.");
         if (active) setResult({ loading: false, data: value.data, error: null });
       })
       .catch((error) => {
@@ -409,29 +447,58 @@ function useBenchmarkDetail(id, revision) {
   return result;
 }
 
+function SavedFigure({ figure }) {
+  const [unavailable, setUnavailable] = useState(false);
+  const label = words(figure.name.replace(/\.png$/, "").replaceAll("-", " "));
+  if (unavailable) {
+    return <p className="inline-error" role="alert">{label} could not load. Refresh the benchmark index to retry.</p>;
+  }
+  return (
+    <a href={figure.url} target="_blank" rel="noreferrer">
+      <img src={figure.url} alt={label} loading="lazy" onError={() => setUnavailable(true)} />
+      <span>Open full-size measured figure</span>
+    </a>
+  );
+}
+
 export function Evaluation() {
   const [revision, setRevision] = useState(0);
   const [selectedId, setSelectedId] = useState(null);
+  const opener = useRef(null);
+  const detailSection = useRef(null);
   const [scenario, setScenario] = useState("all");
   const [configuration, setConfiguration] = useState("all");
   const [status, setStatus] = useState("all");
   const [query, setQuery] = useState("");
   const remote = useRemote("/benchmarks", 30000, revision);
-  const detail = useBenchmarkDetail(selectedId, revision);
   const data = remote.data;
   const items = asArray(data?.items);
   const scenarios = useMemo(() => [...new Set(items.map((item) => item.scenario).filter(Boolean))].sort(), [items]);
   const configurations = useMemo(() => [...new Set(items.map((item) => item.configuration).filter(Boolean))].sort(), [items]);
   const filtered = useMemo(() => {
-    const term = query.trim().toLowerCase();
+    const term = query.trim().toLowerCase().replaceAll("_", " ");
     return items.filter((item) => {
       if (scenario !== "all" && item.scenario !== scenario) return false;
       if (configuration !== "all" && item.configuration !== configuration) return false;
       if (status !== "all" && item.status !== status) return false;
-      if (term && ![item.id, item.scenario, item.configuration, item.status].some((value) => String(value || "").toLowerCase().includes(term))) return false;
+      if (term && ![item.id, item.scenario, item.configuration, item.status].some((value) => String(value || "").toLowerCase().replaceAll("_", " ").includes(term))) return false;
       return true;
     });
   }, [items, scenario, configuration, status, query]);
+  useEffect(() => {
+    if (selectedId && data && !filtered.some((item) => item.id === selectedId)) {
+      setSelectedId(null);
+    }
+  }, [data, filtered, selectedId]);
+  const inspect = (event, id) => {
+    opener.current = event.currentTarget;
+    setSelectedId(id);
+    if (selectedId === id) focusDetail(detailSection);
+  };
+  const closeDetail = () => {
+    setSelectedId(null);
+    opener.current?.focus();
+  };
   const groups = asArray(data?.groups);
   const available = data?.state === "available" || items.length > 0;
   const completed = items.filter((item) => item.status === "completed").length;
@@ -443,55 +510,165 @@ export function Evaluation() {
     return <Panel title="Performance evaluation" subtitle="Reading persisted benchmark summaries"><Empty title="Loading benchmark evidence">Checking the local benchmark result index.</Empty></Panel>;
   }
   if (!data && remote.error) {
-    return <Panel title="Performance evaluation"><p className="inline-error" role="alert">{remote.error}</p></Panel>;
+    return (
+      <Panel title="Performance evaluation" action={<button className="button secondary compact" onClick={refresh}>Retry index</button>}>
+        <p className="inline-error" role="alert">{remote.error}</p>
+      </Panel>
+    );
   }
 
   return (
     <div className="evaluation-page">
       <div className="notice evaluation-notice">
         <Icon name="evaluation" />
-        <span><strong>Measured evidence only.</strong> Values below come from saved Locust requests, Kubernetes/Prometheus snapshots, and persisted incident rows. Incomplete, failed, censored, and unavailable observations remain visible.</span>
+        <span><strong>Saved experiment results.</strong> Inspect a run for Locust measurements, Kubernetes and Prometheus observations, incident history and files. A completed run can include failed requests or censored recovery.</span>
       </div>
       <Panel
         title="Performance evaluation"
-        subtitle="Sequential experiment summaries under recorded conditions"
+        subtitle="Up to 100 recent imports, including pilots when present"
         action={<div className="evaluation-panel-actions"><Badge tone={available ? "success" : "neutral"}>{available ? "Evidence available" : "Not run"}</Badge><button className="button secondary compact" onClick={refresh}><Icon name="refresh" size={14} /> Refresh</button></div>}
       >
+        {remote.error && <p className="inline-error" role="alert">Refresh failed. Showing the last saved index. {remote.error}</p>}
         {!available ? (
           <Empty title="No benchmark experiments yet">The result API has no saved run summaries. Functional verification is not comparative performance evidence.</Empty>
         ) : (
-          <>
-            {remote.error && <p className="inline-error" role="alert">Showing the last available index; refresh failed: {remote.error}</p>}
-            <div className="stats-grid evaluation-stats">
-              <Stat label="Saved attempts" value={number(items.length, 0)} detail="All statuses retained" />
-              <Stat label="Completed runs" value={number(completed, 0)} detail="Runs with completed artifacts" tone={completed ? "" : "warning"} />
-              <Stat label="Incomplete runs" value={number(incomplete, 0)} detail="Failed, running, or censored" tone={incomplete ? "warning" : ""} />
-              <Stat label="Scenarios" value={number(scenarios.length, 0)} detail="Distinct saved experiment scenarios" />
-            </div>
-            <div className="evaluation-filter-row">
-              <label><span>Scenario</span><select value={scenario} onChange={(event) => setScenario(event.target.value)}><option value="all">All scenarios</option>{scenarios.map((value) => <option value={value} key={value}>{words(value)}</option>)}</select></label>
-              <label><span>Configuration</span><select value={configuration} onChange={(event) => setConfiguration(event.target.value)}><option value="all">All configurations</option>{configurations.map((value) => <option value={value} key={value}>{words(value)}</option>)}</select></label>
-              <label><span>Status</span><select value={status} onChange={(event) => setStatus(event.target.value)}><option value="all">All statuses</option>{[...new Set(items.map((item) => item.status).filter(Boolean))].sort().map((value) => <option value={value} key={value}>{words(value)}</option>)}</select></label>
-              <label className="evaluation-search"><span>Find a run</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="ID, scenario, status…" /></label>
-            </div>
-          </>
+          <div className="stats-grid evaluation-stats">
+            <Stat label="Saved attempts" value={number(items.length, 0)} detail="All statuses in the index" />
+            <Stat label="Completed runs" value={number(completed, 0)} detail="Completed experiment schedules" tone={completed ? "" : "warning"} />
+            <Stat label="Incomplete runs" value={number(incomplete, 0)} detail="Failed or interrupted attempts" tone={incomplete ? "warning" : ""} />
+            <Stat label="Scenarios" value={number(scenarios.length, 0)} detail="Distinct scenarios in the index" />
+          </div>
         )}
       </Panel>
       {available && (
         <>
-          {asArray(data.figures).length>0 && <Panel title="Measured comparison graphs" subtitle="Saved experimental results · sample standard deviation and trial counts are shown in each figure"><div className="evaluation-figures">{asArray(data.figures).map(figure=><a href={figure.url} key={figure.url} target="_blank" rel="noreferrer"><img src={figure.url} alt={words(figure.name.replaceAll('.png','').replaceAll('-',' '))} loading="lazy"/><span>Open full-size measured figure</span></a>)}</div></Panel>}
-          <Panel title="Configuration comparison" subtitle="Run-level means with standard deviation and valid n; null remains unavailable">
-            {groups.length ? <div className="table-scroll"><table className="evaluation-table comparison-table"><thead><tr><th>Scenario</th><th>Configuration</th><th>Attempts</th><th>Completed</th><th>Incomplete</th>{COMPARISON_METRICS.map((metric) => <th key={metric}>{metricNames[metric]}</th>)}</tr></thead><tbody>{groups.map((group) => <tr key={`${group.scenario}-${group.configuration}`}><td><strong>{words(group.scenario)}</strong></td><td><Badge>{words(group.configuration)}</Badge></td><td>{number(group.attempts, 0)}</td><td>{number(group.completed_runs, 0)}</td><td>{number(group.incomplete_runs, 0)}</td>{COMPARISON_METRICS.map((metric) => <td key={metric}><GroupMetric metric={metric} group={group} /></td>)}</tr>)}</tbody></table></div> : <Empty title="No comparison groups available">The API returned runs but no aggregated groups.</Empty>}
+          {asArray(data.figures).length > 0 && (
+            <Panel title="Measured comparison graphs" subtitle="Saved figures from the experiment collection">
+              <div className="evaluation-figures">
+                {data.figures.map((figure) => <SavedFigure figure={figure} key={figure.url} />)}
+              </div>
+            </Panel>
+          )}
+          <Panel
+            title="Configuration comparison"
+            subtitle="All retained non-pilot attempts count. Means and sample SD use finite observations from completed runs. Each n counts the runs contributing to that metric."
+          >
+            {groups.length ? (
+              <div className="table-scroll">
+                <table className="evaluation-table comparison-table">
+                  <thead>
+                    <tr>
+                      <th>Scenario</th><th>Configuration</th><th>Attempts</th><th>Completed</th><th>Incomplete</th>
+                      {COMPARISON_METRICS.map((metric) => <th key={metric}>{metricNames[metric]}</th>)}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {groups.map((group) => (
+                      <tr key={`${group.scenario}-${group.configuration}`}>
+                        <td><strong>{words(group.scenario)}</strong></td>
+                        <td><Badge>{words(group.configuration)}</Badge></td>
+                        <td>{number(group.attempts, 0)}</td>
+                        <td>{number(group.completed_runs, 0)}</td>
+                        <td>{number(group.incomplete_runs, 0)}</td>
+                        {COMPARISON_METRICS.map((metric) => (
+                          <td key={metric}><GroupMetric metric={metric} group={group} /></td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : (
+              <Empty title="No comparison groups available">Pilot runs are excluded from configuration comparisons.</Empty>
+            )}
           </Panel>
-          <Panel title="Saved benchmark runs" subtitle={`${filtered.length} of ${items.length} retained runs · failed and incomplete attempts are intentionally shown`}>
-            {filtered.length ? <div className="table-scroll"><table className="evaluation-table run-table"><thead><tr><th>Run</th><th>Scenario</th><th>Status</th><th>Started · PKT</th><th>Median</th><th>p95</th><th>Throughput</th><th>Failure rate</th><th /></tr></thead><tbody>{filtered.map((item) => <tr key={item.id} className={selectedId === item.id ? "is-selected" : ""}><td><strong className="mono">{item.id || "Unnamed"}</strong><small className="cell-sub">Repetition {item.repetition ?? "Unavailable"}</small></td><td>{words(item.scenario)}<small className="cell-sub">{words(item.configuration)}</small></td><td><RunStatus status={item.status} /></td><td className="nowrap">{date(item.started_at)}</td><td><MetricValue metric="median_latency_ms" value={item.metrics?.median_latency_ms} report={item} compact /></td><td><MetricValue metric="p95_latency_ms" value={item.metrics?.p95_latency_ms} report={item} compact /></td><td><MetricValue metric="throughput_rps" value={item.metrics?.throughput_rps} report={item} compact /></td><td><MetricValue metric="request_failure_rate" value={item.metrics?.request_failure_rate} report={item} compact /></td><td><button className="text-link" onClick={() => setSelectedId(item.id)}>Inspect <Icon name="arrow" size={12} /></button></td></tr>)}</tbody></table></div> : <Empty title="No runs match these filters">Clear a filter or search term to inspect the retained attempts.</Empty>}
+          <Panel title="Saved benchmark runs" subtitle={`${filtered.length} of ${items.length} indexed attempts · filters apply to this list only`}>
+            <div className="evaluation-filter-row">
+              <label>
+                <span>Scenario</span>
+                <select value={scenario} onChange={(event) => setScenario(event.target.value)}>
+                  <option value="all">All scenarios</option>
+                  {scenarios.map((value) => <option value={value} key={value}>{words(value)}</option>)}
+                </select>
+              </label>
+              <label>
+                <span>Configuration</span>
+                <select value={configuration} onChange={(event) => setConfiguration(event.target.value)}>
+                  <option value="all">All configurations</option>
+                  {configurations.map((value) => <option value={value} key={value}>{words(value)}</option>)}
+                </select>
+              </label>
+              <label>
+                <span>Status</span>
+                <select value={status} onChange={(event) => setStatus(event.target.value)}>
+                  <option value="all">All statuses</option>
+                  {[...new Set(items.map((item) => item.status).filter(Boolean))].sort().map((value) => (
+                    <option value={value} key={value}>{words(value)}</option>
+                  ))}
+                </select>
+              </label>
+              <label className="evaluation-search">
+                <span>Find a run</span>
+                <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="ID, scenario, status…" />
+              </label>
+            </div>
+            {filtered.length ? (
+              <div className="table-scroll">
+                <table className="evaluation-table run-table">
+                  <thead>
+                    <tr>
+                      <th>Run</th><th>Scenario</th><th>Status</th><th>Started · PKT</th>
+                      <th>Median</th><th>p95</th><th>Throughput</th><th>Failure rate</th><th />
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {filtered.map((item) => (
+                      <tr key={item.id} className={selectedId === item.id ? "is-selected" : ""}>
+                        <td>
+                          <strong className="mono">{item.id}</strong>
+                          <small className="cell-sub">Repetition {item.repetition ?? "Unavailable"}</small>
+                        </td>
+                        <td>{words(item.scenario)}<small className="cell-sub">{words(item.configuration)}</small></td>
+                        <td><RunStatus status={item.status} /></td>
+                        <td className="nowrap">{date(item.started_at)}</td>
+                        {["median_latency_ms", "p95_latency_ms", "throughput_rps", "request_failure_rate"].map((metric) => (
+                          <td key={metric}><MetricValue metric={metric} value={item.metrics?.[metric]} report={item} compact /></td>
+                        ))}
+                        <td>
+                          <button className="text-link" onClick={(event) => inspect(event, item.id)} aria-label={`Inspect ${item.id}`}>
+                            Inspect <Icon name="arrow" size={12} />
+                          </button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : (
+              <Empty title="No runs match these filters">Clear a filter or search term to inspect the retained attempts.</Empty>
+            )}
           </Panel>
-          {selectedId && <DetailPanel report={detail.data || items.find((item) => item.id === selectedId)} base={base} onClose={() => setSelectedId(null)} loading={detail.loading} error={detail.error} />}
-          <Panel title="Current telemetry context" subtitle="Live observations are separate from saved benchmark measurements">
-            <div className="evaluation-live-chart"><Chart metric="replicas" title="Ready replicas · current 15-minute window" unit="pods" comparison /></div>
-            <p className="evaluation-caption">This chart is an actual live Prometheus/Kubernetes observation, not a reconstruction of the selected run. Use the run detail timeline for benchmark-scoped values.</p>
+          {selectedId && (
+            <DetailPanel key={selectedId} id={selectedId} section={detailSection} base={base} onClose={closeDetail} />
+          )}
+          <Panel title="Current telemetry context" subtitle="Live readiness from recent Kubernetes observations">
+            <div className="evaluation-live-chart">
+              <Chart metric="replicas" title="Ready replicas · current 15-minute window" unit="pods" />
+            </div>
+            <p className="evaluation-caption">Use the saved run detail timeline for benchmark measurements.</p>
           </Panel>
-          {data.definitions && <Panel title="Metric definitions" subtitle="The API-provided definitions are the authoritative display contract"><div className="evaluation-definitions">{Object.entries(data.definitions).map(([key, value]) => <div key={key}><strong>{words(key)}</strong><span>{typeof value === "string" ? value : JSON.stringify(value)}</span></div>)}</div></Panel>}
+          {data.definitions && (
+            <Panel title="Metric definitions" subtitle="Definitions and storage units from the benchmark API">
+              <div className="evaluation-definitions">
+                {Object.entries(data.definitions).map(([key, value]) => (
+                  <div key={key}>
+                    <strong>{words(key)}{value?.unit ? ` · ${value.unit}` : ""}</strong>
+                    <span>{typeof value === "string" ? value : value?.description ?? "Unavailable"}</span>
+                  </div>
+                ))}
+              </div>
+            </Panel>
+          )}
         </>
       )}
     </div>

@@ -31,7 +31,8 @@ def completed(rows,item):
     expected=configuration+'_'+fault if scenario=='healing' else configuration
     return any(r['scenario']==scenario and r['configuration']==expected and r['repetition']==repetition
                and r['status']=='completed' and not r.get('cleanup_error')
-               and (scenario!='integrated' or r.get('validation',{}).get('integrated',{}).get('passed') is True) for r in rows)
+               and (scenario!='healing' or r.get('validation',{}).get('healing',{}).get('protocol_passed') is True)
+               and (scenario!='integrated' or r.get('validation',{}).get('integrated',{}).get('protocol_passed') is True) for r in rows)
 
 
 def main():
@@ -55,6 +56,11 @@ def main():
                     raise RuntimeError('Retained unsuccessful attempt requires diagnosis: '+report['id'])
                 if item[0]=='integrated' and not report['validation']['integrated']['passed']:
                     raise RuntimeError('Retained integrated run has failed acceptance checks: '+report['id'])
+                if item[0]=='healing' and report.get('validation',{}).get('healing',{}).get('passed') is not True:
+                    raise RuntimeError('Retained healing run has failed actual fault/incident checks: '+report['id'])
+                if (ROOT/'work/benchmarks.pause-after-trial').exists():
+                    write_json(ROOT/'work/benchmark-matrix.json',{'state':'paused','at':utc(),'complete':sum(completed(reports(),i) for i in selected),'planned':len(selected)})
+                    return
             write_json(ROOT/'work/benchmark-matrix.json',{'state':'completed','at':utc(),'complete':sum(completed(reports(),i) for i in selected),'planned':len(selected)})
         except BaseException as error:
             write_json(ROOT/'work/benchmark-matrix.json',{'state':'interrupted' if isinstance(error,(KeyboardInterrupt,InterruptedError)) else 'failed','at':utc(),'error':type(error).__name__+': '+str(error),'complete':sum(completed(reports(),i) for i in selected),'planned':len(selected)})

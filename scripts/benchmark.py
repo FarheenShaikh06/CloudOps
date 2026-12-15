@@ -3,6 +3,7 @@
 No cloud accounts, arbitrary targets, competing controllers or synthetic data.
 """
 import argparse
+import csv
 from contextlib import ExitStack, contextmanager
 from datetime import datetime,timezone
 import hashlib
@@ -51,6 +52,231 @@ def exclusive():
     finally:handle.close()
 
 
+FAULT_DIAGNOSES = {
+    'crash': {'container_crash', 'repeated_failure'},
+    'repeated': {'container_crash', 'repeated_failure'},
+    'unhealthy': {'unready'},
+    'unresponsive': {'unresponsive'},
+    'cpu_pressure': {'cpu_pressure'},
+    'memory_pressure': {'memory_pressure'},
+    'bad_rollout': {'configuration_failure', 'unhealthy_deployment'},
+}
+
+
+def _timestamp(value):
+    if not isinstance(value, str):
+        return None
+    try:
+        parsed = datetime.fromisoformat(value.replace('Z', '+00:00'))
+        return parsed.timestamp() if parsed.tzinfo else None
+    except (ValueError, OSError, OverflowError):
+        return None
+
+
+def _diagnoses(data):
+    # The engine can refine the initial diagnosis after a kubelet restart.
+    return {data.get('type'), *(d.get('kind') for d in data.get('diagnoses', []))}
+
+
+def _pressure_observed(incident, mode):
+    data = incident['data']
+    evidence = data.get('evidence', {})
+    sample = evidence.get('sample', {})
+    stamp = _timestamp(sample.get('timestamp'))
+    usage = sample.get('cpu_cores' if mode == 'cpu_pressure' else 'memory_bytes')
+    limit = evidence.get('limit')
+    return (sample.get('available') is True and stamp is not None
+            and -5 <= _timestamp(data['detected_at']) - stamp <= 45
+            and evidence.get('distinct_samples', 0) >= 2
+            and evidence.get('fraction_of_limit', 0) >= .8
+            and usage is not None and limit is not None and limit > 0 and usage / limit >= .8)
+
+
+def pressure_samples(directory, fault):
+    """Keep independent Metrics Server observations even if the detector missed them."""
+    cpu = fault['mode'] == 'cpu_pressure'
+    start = _timestamp(fault['requested_at'])
+    samples = {}
+    with (directory / 'telemetry.jsonl').open(encoding='utf-8') as stream:
+        for line in stream:
+            row = json.loads(line)
+            for pod in row.get('pods', []):
+                if pod['uid'] != fault['pod_uid'] or not pod['usage']['available']:
+                    continue
+                usage = pod['usage']
+                stamp = _timestamp(usage['timestamp'])
+                if stamp is None or stamp < start or not -5 <= _timestamp(row['utc']) - stamp <= 45:
+                    continue
+                value = usage['cpu_cores' if cpu else 'memory_bytes']
+                limit = pod['resources']['cpu_limit_cores' if cpu else 'memory_limit_bytes']
+                if limit and value is not None:
+                    samples[usage['timestamp']] = value / limit
+    return samples
+
+
+def _sustained_pressure(samples):
+    since = None
+    for stamp, fraction in sorted(samples.items(), key=lambda item: _timestamp(item[0])):
+        now = _timestamp(stamp)
+        if fraction < .8:
+            since = None
+        elif since is None or now - since > 45:
+            since = now
+        elif now - since >= 10:
+            return True
+    return False
+
+
+def recovery_evidence(report):
+    """Match the injected fault to its own observations, independently of success."""
+    fault = report.get('fault') or {}
+    mode = fault.get('mode')
+    conditions = report['conditions']
+    deployment = conditions['initial_deployment']['uid']
+    start = _timestamp(fault.get('requested_at'))
+    end = _timestamp(report.get('ended_at'))
+    manual = bool(fault.get('operator_restore_at'))
+    censored = fault.get('automatic_recovery_censored_at_seconds') is not None
+    cutoff = _timestamp(fault.get('operator_restore_at')) or end
+    native = report['configuration'].startswith('native_')
+    expected_cell = ('native_' if native else 'assisted_') + (mode or '')
+    relevant = []
+    for incident in report['events']['incidents']:
+        data = incident['data']
+        detected = _timestamp(data.get('detected_at'))
+        if start is None or detected is None or cutoff is None or not start <= detected <= cutoff:
+            continue
+        if data.get('deployment_uid') != deployment or not (_diagnoses(data) & FAULT_DIAGNOSES.get(mode, set())):
+            continue
+        if mode == 'bad_rollout':
+            if fault.get('deployment_uid') != deployment:
+                continue
+            if data['type'] == 'unhealthy_deployment' and data.get('pod_uid') != deployment:
+                continue
+        elif not fault.get('pod_uid') or data.get('pod_uid') != fault['pod_uid']:
+            continue
+        relevant.append(incident)
+    relevant.sort(key=lambda i: _timestamp(i['data']['detected_at']))
+    ids = [i['id'] for i in relevant]
+    actions = [a for a in report['events']['actions'] if a['incident_id'] in ids]
+    verified = [a for a in actions if a['outcome'] == 'verified_recovered'
+                and (a['actor'], a['action']) in {('cloudops-healer', 'delete_unhealthy_pod'),
+                                                 ('cloudops-rollback', 'restore_verified_template')} and any(
+        i['id'] == a['incident_id'] and i['data'].get('action_id') == a['id'] and i['status'] == 'resolved'
+        for i in relevant)]
+    failed = [a for a in actions if a['outcome'] in {'failed', 'failed_scale_request'}]
+    load = conditions['load']
+    planned = sum(s['seconds'] for s in load['stages'])
+    active_end = sum(s['seconds'] for s in load['stages'] if s['name'] != 'quiet')
+    finish = report['locust_completion']
+    validation = report['validation']
+    protocol = {
+        'full_profile': finish['elapsed_seconds'] >= planned - .5,
+        'raw_counts_match': (validation['raw_request_rows'] == finish['locust_requests']
+                             and validation['raw_failure_rows'] == finish['locust_failures']
+                             and validation['measured_request_rows'] > 0),
+        'fault_during_load': load['warmup_seconds'] <= fault.get('elapsed_seconds', -1) < active_end,
+        'expected_fault': (mode == 'unhealthy' if report['scenario'] == 'integrated'
+                           else mode in FAULT_DIAGNOSES and report['configuration'] == expected_cell),
+        'target_deployment': fault.get('deployment_uid') == deployment,
+        'healing_policy_observed': conditions.get('healing_enabled') is (not native),
+    }
+    checks = {'matched_target_diagnosis_and_time': bool(ids)}
+    last_injection = start
+    if mode in {'crash', 'repeated', 'unhealthy', 'unresponsive'}:
+        expected = 'crash' if mode == 'repeated' else mode
+        jobs = fault.get('jobs', [])
+        applied = {j['id'] for j in jobs if j.get('id') and j.get('status') == 'applied'
+                   and j.get('kind') == 'fault' and j.get('mode') == expected
+                   and j.get('pod_uid') == fault.get('pod_uid') and j.get('pod') == fault.get('pod')
+                   and start is not None and end is not None and _timestamp(j.get('applied_at')) is not None
+                   and start <= _timestamp(j['applied_at']) <= end}
+        protocol['applied_fault_receipts'] = (bool(fault.get('pod_uid')) and len(applied) == len(jobs)
+                                              and len(applied) >= (2 if mode == 'repeated' else 1))
+        if applied:
+            last_injection = max(_timestamp(j['applied_at']) for j in jobs if j.get('id') in applied)
+        if mode == 'repeated':
+            checks['repeated_failure_diagnosed'] = any('repeated_failure' in _diagnoses(i['data']) for i in relevant)
+    elif mode in {'cpu_pressure', 'memory_pressure'}:
+        target = fault.get('pressure_target', {})
+        protocol['pressure_target_owned'] = (bool(fault.get('pod_uid')) and target.get('uid') == fault.get('pod_uid')
+                                           and target.get('deployment_uid') == deployment and target.get('ready') is True)
+        protocol['pressure_exec_completed'] = report['validation'].get('pressure_exec_exit_code') == 0
+        checks['pressure_incident_evidence'] = any(_pressure_observed(i, mode) for i in relevant)
+        protocol['pressure_threshold_observed'] = (_sustained_pressure(report['validation'].get('pressure_samples', {}))
+                                                   or checks['pressure_incident_evidence'])
+    elif mode == 'bad_rollout':
+        protocol['local_bad_image_applied'] = (fault.get('missing_local_image', '').startswith('cloudops-invalid:benchmark-')
+                                               and fault.get('rollback_enabled') is (not native)
+                                               and start is not None and end is not None
+                                               and start <= (_timestamp(fault.get('applied_at')) or 0) <= end)
+        checks['deployment_failure_observed'] = any(i['data']['type'] == 'unhealthy_deployment' for i in relevant)
+        if native:
+            checks['operator_restore_recorded'] = manual and censored
+    if native:
+        checks['native_no_custom_remediation'] = not actions
+
+    # A verified recovery is separate from the experimental observation. An
+    # unresolved episode, operator intervention or expiry must stay visible.
+    protocol_passed = all(protocol.values())
+    resolved = protocol_passed and bool(ids) and all(
+        i['status'] == 'resolved' and i['data'].get('recovery_seconds') is not None
+        and _timestamp(i['data'].get('recovered_at')) is not None and i['data'].get('recovery_actor')
+        and i['data'].get('verification', {}).get('healthy_observations', 0) >= 2 for i in relevant)
+    if resolved and max(_timestamp(i['data']['recovered_at']) for i in relevant) < last_injection:
+        resolved = False
+    actors = sorted({i['data']['recovery_actor'] for i in relevant if i['data'].get('recovery_actor')})
+    verified_ids = {a['id'] for a in verified}
+    if any((i['data'].get('recovery_actor') or '').startswith('cloudops_')
+           and (i['data'].get('rollback_action_id') or i['data'].get('action_id')) not in verified_ids for i in relevant):
+        resolved = False
+    if mode == 'bad_rollout' and not any(a['actor'] == 'cloudops-rollback' and a['action'] == 'restore_verified_template'
+                                          and a.get('payload', {}).get('verified_template_digest') for a in verified):
+        resolved = False
+    if manual or censored:
+        resolved = False
+        actors = []  # Raw incident attribution after operator cleanup remains in events.
+        verified_ids.clear()
+    checks['verified_recovery_or_native_censor'] = resolved or (mode == 'bad_rollout' and native and manual and censored)
+    checks['no_failed_recovery_actions'] = not failed
+    first = relevant[0]['data'] if relevant else None
+    evidence = {
+        'protocol': protocol, 'protocol_passed': protocol_passed,
+        'checks': checks, 'passed': protocol_passed and all(checks.values()), 'incident_ids': ids,
+        'action_ids': [a['id'] for a in actions], 'verified_action_ids': sorted(verified_ids),
+        'failed_action_ids': [a['id'] for a in failed], 'recovery_actors': actors,
+        'verified_recovery': resolved, 'operator_restore': manual, 'censored': censored,
+    }
+    metrics = {
+        'failure_detection_seconds': first.get('detection_seconds') if first else None,
+        'detection_from_injection_request_seconds': _timestamp(first['detected_at']) - start if first else None,
+        'recovery_seconds': max(i['data']['recovery_seconds'] for i in relevant) if resolved else None,
+        'successful_recovery_actions': len(verified_ids), 'unsuccessful_recovery_actions': len(failed),
+    }
+    return evidence, metrics
+
+
+def scaled_request_uids(directory, report):
+    """Require a successful UID that coexisted with both original routed pods."""
+    initial = {p['uid'] for p in report['conditions']['initial_pods']}
+    expanded = set()
+    with (directory / 'telemetry.jsonl').open(encoding='utf-8') as stream:
+        for line in stream:
+            sample = json.loads(line)
+            if (sample.get('desired_replicas') or 0) <= 2 or (sample.get('ready_replicas') or 0) <= 2:
+                continue
+            eligible = {b['uid'] for b in sample.get('backends', []) if b['eligible']}
+            ready = {p['uid'] for p in sample.get('pods', []) if p['ready']}
+            if len(initial) == 2 and initial <= eligible & ready:
+                expanded.update((eligible & ready) - initial)
+    load = report['conditions']['load']
+    end = sum(s['seconds'] for s in load['stages'])
+    with (directory / 'requests.csv').open(encoding='utf-8', newline='') as stream:
+        return sorted({row['backend_uid'] for row in csv.DictReader(stream)
+                       if row['backend_uid'] in expanded and row['success'] == '1'
+                       and load['warmup_seconds'] <= float(row['request_start_elapsed_seconds']) < end})
+
+
 class Experiment:
     def __init__(self):
         manage.require_owner();self.stack=ExitStack();self.token=admin_token();self.active_process=None
@@ -73,7 +299,12 @@ class Experiment:
         raise TimeoutError('Benchmark condition did not become valid')
     def baseline(self,count=2):
         data=self.get('/overview');infra=data['infrastructure'];dep=infra['deployment']
-        return data if infra['complete'] and dep and dep['desired']==dep['ready']==dep['available']==count and len([b for b in (data['routing'] or {}).get('backends',[]) if b['eligible']])==count and data['active_incidents']==0 else None
+        pods=infra['pods']
+        routed={b['uid'] for b in (data['routing'] or {}).get('backends',[]) if b['eligible']}
+        stable=(infra['complete'] and dep and dep['desired']==dep['ready']==dep['available']==count
+                and len(pods)==len(routed)==count and routed=={p['uid'] for p in pods if p['ready']}
+                and data['active_incidents']==0)
+        return data if stable else None
     def policy(self,mode='fixed',**kwargs):return self.call('PUT','/scaling',{'mode':mode,**POLICY,**kwargs})
     def prepare(self,scenario,configuration):
         if RESTORE_PLAN.exists():
@@ -150,10 +381,12 @@ class Experiment:
         identifier=f'{scenario}-{configuration}-{repetition}-'+datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S')+'-'+uuid.uuid4().hex[:4]
         directory=RESULTS/identifier;directory.mkdir(parents=True)
         config=self.config(scenario,configuration,repetition)
-        try:before=self.prepare(scenario,configuration)
+        try:
+            if (manage.WORK/'benchmarks.stop').exists():raise InterruptedError('Explicit benchmark stop flag')
+            before=self.prepare(scenario,configuration)
         except BaseException as error:
             write_json(directory/'result.json',{'schema_version':1,'id':identifier,'scenario':scenario,'configuration':configuration,'repetition':repetition,
-                'started_at':utc(),'ended_at':utc(),'status':'failed','duration_seconds':0,'conditions':{'stage':'preflight','requested_fault':fault},'metrics':{},
+                'started_at':utc(),'ended_at':utc(),'status':'interrupted' if isinstance(error,(KeyboardInterrupt,InterruptedError)) else 'failed','duration_seconds':0,'conditions':{'stage':'preflight','requested_fault':fault},'metrics':{},
                 'per_pod_distribution':{},'events':{'incidents':[],'actions':[],'decisions':[],'events':[]},'validation':{'experiment_started':False},
                 'limitations':['No measurement took place because preflight failed'],'artifact_manifest':[],'error':type(error).__name__+': '+str(error)})
             if scenario=='healing':
@@ -162,19 +395,22 @@ class Experiment:
         for field,name in [('requests_csv','requests.csv'),('started_json','started.json'),('finished_json','finished.json')]:config[field]=str(directory/name)
         report={'schema_version':1,'id':identifier,'scenario':scenario,'configuration':configuration+'_'+(fault or 'unhealthy') if scenario=='healing' else configuration,'repetition':repetition,'started_at':utc(),'ended_at':None,'status':'running',
             'duration_seconds':sum(s['seconds'] for s in config['stages'])-config['warmup_seconds'],
-            'conditions':{'protocol_version':'cloudops-laptop-v1','source_revision':self.source_revision,'harness_hashes':{p:hashlib.sha256((ROOT/p).read_bytes()).hexdigest() for p in ('scripts/benchmark.py','benchmarks/locustfile.py','benchmarks/analysis.py')},'routing_reset':self.routing_reset,'load':{k:v for k,v in config.items() if not k.endswith('_json') and k!='requests_csv'},'policy':POLICY,
+            'conditions':{'protocol_version':('cloudops-laptop-v2-recovery-evidence' if scenario in {'healing','integrated'} else 'cloudops-laptop-v1'),'source_revision':self.source_revision,'harness_hashes':{p:hashlib.sha256((ROOT/p).read_bytes()).hexdigest() for p in ('scripts/benchmark.py','benchmarks/locustfile.py','benchmarks/analysis.py')},'routing_reset':self.routing_reset,'load':{k:v for k,v in config.items() if not k.endswith('_json') and k!='requests_csv'},'policy':POLICY,
                 'environment':self.environment,
                 'initial_nodes':self.initial_nodes,'initial_deployment':before['infrastructure']['deployment'],'initial_pods':before['infrastructure']['pods'],
                 'healing_enabled':scenario=='integrated' or configuration=='assisted','local_cloud_enabled':scenario in {'healing','integrated'},
-                'images':json.loads(manage.kube('get','deployments','-A','-o','json',quiet=True))['items']},
+                'images':{}},
             'limitations':['Single laptop/shared Docker VM; closed-loop users provide matched concurrency, not a fixed offered request arrival rate.','Availability is sampled /identity success, distinct from workload request success and Kubernetes readiness.','CPU/memory integrals use fresh application-pod observations only; gaps retain explicit coverage.'],
-            'metrics':{},'artifact_manifest':[]}
-        # Keep only named project image identifiers, not arbitrary manifests/env.
-        report['conditions']['images']={d['metadata']['namespace']+'/'+d['metadata']['name']:[c['image'] for c in d['spec']['template']['spec']['containers']] for d in report['conditions']['images'] if d['metadata']['namespace'].startswith('cloudops')}
-        baseline={name:max((r['id'] for r in self.get('/history/'+name+'?limit=1')['items']),default=0) for name in ('incidents','actions','decisions','events')}
-        write_json(directory/'config.json',config);write_json(directory/'result.json',report)
+            'metrics':{},'artifact_manifest':[],'per_pod_distribution':{},
+            'events':{name:[] for name in ('incidents','actions','decisions','events')},
+            'validation':{'experiment_started':False}}
         process=None;conditioning=None;original_template=None;pressure_process=None
         try:
+            write_json(directory/'config.json',config);write_json(directory/'result.json',report)
+            # Keep only project image identifiers, never arbitrary manifests or env.
+            deployments=json.loads(manage.kube('get','deployments','-A','-o','json',quiet=True))['items']
+            report['conditions']['images']={d['metadata']['namespace']+'/'+d['metadata']['name']:[c['image'] for c in d['spec']['template']['spec']['containers']] for d in deployments if d['metadata']['namespace'].startswith('cloudops')}
+            baseline={name:max((r['id'] for r in self.get('/history/'+name+'?limit=1')['items']),default=0) for name in report['events']}
             if scenario in {'healing','integrated'} and fault!='bad_rollout':
                 self.call('POST','/tests/window',{'enabled':True,'confirm':True,'duration_seconds':300})
                 self.wait(self.baseline,90)
@@ -182,6 +418,9 @@ class Experiment:
             actual_baseline=self.wait(self.baseline,90)
             report['conditions']['initial_pods']=actual_baseline['infrastructure']['pods']
             report['conditions']['initial_deployment']=actual_baseline['infrastructure']['deployment']
+            if actual_baseline['healing_enabled']!=report['conditions']['healing_enabled']:
+                raise RuntimeError('The observed healing policy differs from the selected trial')
+            report['conditions']['healing_enabled']=actual_baseline['healing_enabled']
             expected_mode=configuration if scenario=='scaling' else 'custom' if scenario=='integrated' else 'fixed'
             self.owner_check(expected_mode)
             report['conditions']['active_policy']=self.get('/scaling')['policy']
@@ -196,8 +435,10 @@ class Experiment:
                 # heterogeneous service times without invented per-pod metrics.
                 pod=next(p for p in before['infrastructure']['pods'] if p['node']=='cloudops-worker')
                 self.check_pod(pod['name'],pod['uid'])
-                code='import hashlib,time; end=time.monotonic()+145; value=b"cloudops-conditioning"\nwhile time.monotonic()<end: value=hashlib.sha256(value).digest()'
-                conditioning=subprocess.Popen([*manage.KUBE,'exec','-n','cloudops',pod['name'],'--','python','-c',code],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+                code='import hashlib,time,json; started=time.monotonic(); end=started+145; value=b"cloudops-conditioning"\nprint(json.dumps({"stage":"started","at":time.time()}),flush=True)\nwhile time.monotonic()<end: value=hashlib.sha256(value).digest()\nprint(json.dumps({"stage":"finished","at":time.time(),"elapsed_seconds":time.monotonic()-started}),flush=True)'
+                conditioning_started=time.monotonic()
+                with (directory/'conditioning.jsonl').open('w',encoding='utf-8') as output:
+                    conditioning=subprocess.Popen([*manage.KUBE,'exec','-n','cloudops',pod['name'],'--','python','-c',code],stdout=output,stderr=subprocess.DEVNULL)
                 self.check_pod(pod['name'],pod['uid'])
                 report['conditions']['conditioned_backend']={'name':pod['name'],'uid':pod['uid'],'node':pod['node'],'method':'bounded real SHA256 CPU contention; 145-second maximum; existing 500m CPU limit'}
             environment=os.environ.copy();environment['CLOUDOPS_BENCH_CONFIG']=str(directory/'config.json');environment['PYTHONHASHSEED']='0'
@@ -207,6 +448,8 @@ class Experiment:
             self.wait(lambda:(directory/'started.json').exists() or (process.poll() is not None and (_ for _ in ()).throw(RuntimeError('Locust did not start; inspect ignored log'))),40)
             start_epoch=json.loads((directory/'started.json').read_text(encoding='utf-8'))['epoch']
             report['workload_started_at']=json.loads((directory/'started.json').read_text(encoding='utf-8'))['utc']
+            report['validation']['experiment_started']=True
+            write_json(directory/'result.json',report)
             fault_applied=False;deadline=time.monotonic()+sum(s['seconds'] for s in config['stages'])+45
             next_repeat=0;repeat_count=0;native_restored=False
             next_owner_check=0
@@ -229,12 +472,15 @@ class Experiment:
                     write_json(manage.WORK/'benchmark-progress.json',{'run_id':identifier,'scenario':scenario,'configuration':configuration,'repetition':repetition,'elapsed_seconds':round(elapsed,1),'planned_seconds':sum(s['seconds'] for s in config['stages']),'ready':row.get('ready_replicas'),'desired':row.get('desired_replicas'),'at':utc()})
                     inject_at=75 if scenario=='integrated' else config['warmup_seconds']+10
                     if scenario in {'healing','integrated'} and elapsed>inject_at and not fault_applied:
-                        pod=next(p for p in self.get('/overview')['infrastructure']['pods'] if p['ready'])
-                        report['fault']={'pod':pod['name'],'pod_uid':pod['uid'],'mode':fault or 'unhealthy','requested_at':utc(),'elapsed_seconds':elapsed}
                         selected=fault or 'unhealthy'
+                        target=report['conditions']['initial_deployment']['uid']
+                        report['fault']={'mode':selected,'requested_at':utc(),'elapsed_seconds':elapsed,'deployment_uid':target}
+                        if selected!='bad_rollout':
+                            pod=next(p for p in self.get('/overview')['infrastructure']['pods'] if p['ready'])
+                            report['fault'].update(pod=pod['name'],pod_uid=pod['uid'],requested_at=utc())
                         if selected in {'crash','unresponsive','unhealthy','repeated'}:
                             applied=self.call('POST','/tests/fault',{'pod_uid':pod['uid'],'mode':'crash' if selected=='repeated' else selected,'duration_seconds':30,'confirm':True})
-                            report['fault']['job']=applied
+                            report['fault'].update(job=applied,jobs=[applied],observed_injections=1)
                             next_repeat=elapsed+16;repeat_count=1
                         elif selected in {'cpu_pressure','memory_pressure'}:
                             if selected=='cpu_pressure':code='import time,hashlib; end=time.monotonic()+75; v=b"actual-pressure"\nwhile time.monotonic()<end: v=hashlib.sha256(v).digest()'
@@ -244,44 +490,72 @@ class Experiment:
                                 allocation=min(80*1024**2,max(1,110*1024**2-int(usage['memory_bytes'])))
                                 code=f'import time; b=bytearray({allocation}); b[::4096]=b"x"*len(b[::4096]); time.sleep(65)'
                                 report['fault'].update(allocated_memory_bytes=allocation,baseline_memory_bytes=usage['memory_bytes'],target_total_memory_bytes=110*1024**2)
+                            checked=self.check_pod(pod['name'],pod['uid'],target)
+                            report['fault'].update(pressure_target=checked,requested_at=utc())
                             pressure_process=subprocess.Popen([*manage.KUBE,'exec','-n','cloudops',pod['name'],'--','python','-c',code],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
                             report['fault']['pressure_bound_seconds']=75 if selected=='cpu_pressure' else 65
                         elif selected=='bad_rollout':
                             dep=json.loads(manage.kube('get','deployment','cloudops-sample','-n','cloudops','-o','json',quiet=True))
-                            original_template=dep['spec']['template'];report['fault']['deployment_uid']=dep['metadata']['uid']
+                            container=dep['spec']['template']['spec']['containers'][0]
+                            if dep['metadata']['uid']!=target or container['name']!='sample' or container['imagePullPolicy']!='Never':
+                                raise RuntimeError('Rollout target or local-only image policy changed')
+                            original_template=dep['spec']['template']
                             write_json(RESTORE_PLAN,{'deployment_uid':dep['metadata']['uid'],'template':original_template,'run_id':identifier,'saved_at':utc()})
-                            self.call('PUT','/advanced/policy',{'rollback_enabled':configuration=='assisted','critical_after_seconds':180})
+                            policy=self.call('PUT','/advanced/policy',{'rollback_enabled':configuration=='assisted','critical_after_seconds':180})
+                            report['fault'].update(rollback_enabled=policy['rollback_enabled'],requested_at=utc())
                             missing='cloudops-invalid:benchmark-'+uuid.uuid4().hex[:10]
                             manage.kube('patch','deployment','cloudops-sample','-n','cloudops','--type=json','-p',json.dumps([
                                 {'op':'test','path':'/metadata/uid','value':dep['metadata']['uid']},
+                                {'op':'test','path':'/spec/template/spec/containers/0/imagePullPolicy','value':'Never'},
+                                {'op':'test','path':'/spec/template/spec/containers/0/name','value':'sample'},
+                                {'op':'test','path':'/spec/template/spec/containers/0/image','value':container['image']},
                                 {'op':'replace','path':'/spec/template/spec/containers/0/image','value':missing}]),quiet=True)
-                            report['fault']['missing_local_image']=missing
+                            report['fault'].update(missing_local_image=missing,applied_at=utc())
+                            native_cutoff=time.monotonic()+90
                         fault_applied=True
                         write_json(directory/'result.json',report)
                     if fault=='repeated' and fault_applied and repeat_count<4 and elapsed>=next_repeat:
                         same=next((p for p in self.get('/overview')['infrastructure']['pods'] if p['uid']==report['fault']['pod_uid'] and p['ready']),None)
                         if same:
-                            self.call('POST','/tests/fault',{'pod_uid':same['uid'],'mode':'crash','duration_seconds':30,'confirm':True})
+                            applied=self.call('POST','/tests/fault',{'pod_uid':same['uid'],'mode':'crash','duration_seconds':30,'confirm':True})
                             repeat_count+=1;next_repeat=elapsed+16
+                            report['fault']['jobs'].append(applied)
                             report['fault']['observed_injections']=repeat_count
-                    if fault=='bad_rollout' and configuration=='native' and fault_applied and not native_restored and elapsed>=report['fault']['elapsed_seconds']+90:
-                        report['fault']['automatic_recovery_censored_at_seconds']=90
-                        report['fault']['operator_restore_at']=utc()
-                        self.restore_template(original_template,report['fault']['deployment_uid'])
+                            write_json(directory/'result.json',report)
+                    if fault=='bad_rollout' and configuration=='native' and fault_applied and not native_restored and time.monotonic()>=native_cutoff:
+                        restored=self.restore_template(original_template,report['fault']['deployment_uid'])
+                        if restored:
+                            report['fault'].update(automatic_recovery_censored_at_seconds=90,operator_restore_at=restored)
                         native_restored=True
+                        write_json(directory/'result.json',report)
                     time.sleep(5)
             log.close();self.active_process=None
             if not (directory/'finished.json').exists():raise RuntimeError('No actual Locust completion marker')
             finish=json.loads((directory/'finished.json').read_text(encoding='utf-8'))
             report.update(calculate(directory,config));report['locust_exit_code']=process.returncode;report['locust_completion']=finish
-            if report['validation']['raw_request_rows']!=finish['locust_requests']:raise AssertionError('Raw CSV/Locust request count mismatch')
+            report['validation']['experiment_started']=True
+            with (directory/'requests.csv').open(encoding='utf-8',newline='') as raw:
+                report['validation']['raw_failure_rows']=sum(r['success']!='1' for r in csv.DictReader(raw))
+            if scenario not in {'healing','integrated'} and report['validation']['raw_request_rows']!=finish['locust_requests']:
+                raise AssertionError('Raw CSV/Locust request count mismatch')
             report['events']=self.histories(baseline)
             report['status']='completed';report['ended_at']=utc()
+            if pressure_process is not None:
+                self.finish_pressure(pressure_process,report)
+                pressure_process=None
+                report['validation']['pressure_samples']=pressure_samples(directory,report['fault'])
             self.enrich(report)
             if scenario=='integrated':
-                self.verify_integrated(report,baseline)
-                if not report['validation']['integrated']['passed']:
-                    report['status']='failed';report['error']='Integrated acceptance checks failed; actual request measurements retained'
+                try:self.verify_integrated(report,baseline,directory)
+                except (httpx.HTTPError,TimeoutError) as error:
+                    report['validation']['integrated'].update(passed=False,verification_error=type(error).__name__)
+            if scenario in {'healing','integrated'}:
+                evidence=report['validation']['healing']
+                if not evidence['protocol_passed']:
+                    missing=[k for k,valid in evidence['protocol'].items() if not valid]
+                    report.update(status='failed',error='Fault protocol checks failed: '+', '.join(missing))
+                elif not report['validation'][scenario]['passed']:
+                    report['limitations'].append('Valid fault trial with failed functional checks. Measurements and individual outcomes are retained.')
         except BaseException as error:
             report.update(status='interrupted' if isinstance(error,(KeyboardInterrupt,InterruptedError)) else 'failed',ended_at=utc(),error=type(error).__name__+': '+str(error))
             write_json(directory/'result.json',report)
@@ -292,32 +566,51 @@ class Experiment:
             if conditioning is not None:
                 # Exec command's remote CPU work has its own 145s wall bound;
                 # terminating kubectl alone does not promise remote termination.
-                remaining=150-(time.time()-start_epoch) if 'start_epoch' in locals() else 150
+                # Remote command duration and local kubectl completion differ:
+                # allow bounded setup/stream-close grace without extending CPU work.
+                remaining=max(0,180-(time.monotonic()-conditioning_started))
                 if remaining>0:
                     try:conditioning.wait(timeout=remaining)
                     except subprocess.TimeoutExpired:report['conditioning_cleanup']='Remote self-expiry bound reached; inspect pod before another trial'
                 report.setdefault('validation',{})['conditioning_exit_code']=conditioning.poll()
-                if conditioning.poll()!=0:
+                observations=[json.loads(line) for line in (directory/'conditioning.jsonl').read_text(encoding='utf-8').splitlines() if line]
+                finished=next((r for r in observations if r.get('stage')=='finished'),None)
+                report['validation']['conditioning_observations']=observations
+                if conditioning.poll()!=0 or not finished or finished['elapsed_seconds']<145:
                     report['status']='failed';report['error']='Controlled unequal-backend load did not complete successfully'
-            if pressure_process is not None:
-                try:pressure_process.wait(timeout=85)
-                except subprocess.TimeoutExpired:report['pressure_cleanup']='Remote work has a hard-coded 75s maximum; inspect before continuing'
-                report.setdefault('validation',{})['pressure_exec_exit_code']=pressure_process.poll()
+            if pressure_process is not None:self.finish_pressure(pressure_process,report)
             try:
-                if original_template:self.restore_template(original_template,report['fault']['deployment_uid'])
+                if original_template:
+                    restored=self.restore_template(original_template,report['fault']['deployment_uid'])
+                    if restored:
+                        report['fault'].setdefault('operator_restore_at',restored)
+                        if report['status']=='completed':self.enrich(report)
                 self.policy();self.call('POST','/tests/window',{'enabled':False,'confirm':True});self.wait(self.baseline,180)
                 if original_template:RESTORE_PLAN.unlink(missing_ok=True)
-            except Exception as error:report['cleanup_error']=type(error).__name__+': '+str(error)
+            except Exception as error:
+                report['cleanup_error']=type(error).__name__+': '+str(error)
+                if report['status']=='completed':
+                    report.update(status='failed',error='Benchmark cleanup failed; measurements retained')
             write_json(directory/'result.json',report)
         print(json.dumps({'run':identifier,'status':report['status'],'requests':report['metrics'].get('requests'),'failures':report['metrics'].get('failed_requests'),'p95_ms':report['metrics'].get('p95_latency_ms')}),flush=True)
         return report
 
-    def check_pod(self,name,uid):
-        from cloudops.manager.recovery import owned_pods
+    @staticmethod
+    def finish_pressure(process,report):
+        try:process.wait(timeout=85)
+        except subprocess.TimeoutExpired:report['pressure_cleanup']='Remote work has a hard-coded 75s maximum; inspect before continuing'
+        report['validation']['pressure_exec_exit_code']=process.poll()
+
+    def check_pod(self,name,uid,deployment_uid=None):
+        from cloudops.manager.recovery import owned_pods,ready
         pod=json.loads(manage.kube('get','pod',name,'-n','cloudops','-o','json',quiet=True))
         dep=json.loads(manage.kube('get','deployment','cloudops-sample','-n','cloudops','-o','json',quiet=True))
         rs=json.loads(manage.kube('get','rs','-n','cloudops','-o','json',quiet=True))['items']
-        if pod['metadata']['uid']!=uid or not owned_pods(dep,rs,[pod]):raise RuntimeError('Conditioning pod UID/owner changed')
+        if pod['metadata']['uid']!=uid or not owned_pods(dep,rs,[pod]) or not ready(pod):
+            raise RuntimeError('Selected pod UID, readiness or owner changed')
+        if deployment_uid and dep['metadata']['uid']!=deployment_uid:
+            raise RuntimeError('Selected pod deployment UID changed')
+        return {'uid':uid,'deployment_uid':dep['metadata']['uid'],'ready':True,'checked_at':utc()}
 
     def owner_check(self,expected_mode):
         hpas=json.loads(manage.kube('get','hpa','-n','cloudops','-o','json',quiet=True))['items']
@@ -333,44 +626,42 @@ class Experiment:
             manage.kube('patch','deployment','cloudops-sample','-n','cloudops','--type=json','-p',json.dumps([
                 {'op':'test','path':'/metadata/uid','value':uid},{'op':'test','path':'/metadata/resourceVersion','value':current['metadata']['resourceVersion']},
                 {'op':'replace','path':'/spec/template','value':template}]),quiet=True)
+            return utc()
+        return None
 
     def enrich(self,report):
-        samples=report['timeseries'];warmup=report['conditions']['load']['warmup_seconds']
-        rises=[s for s in samples if s.get('desired_replicas',0)>2]
+        samples=report['timeseries']
+        stages=report['conditions']['load']['stages']
+        automatic=report['scenario']=='integrated' or (report['scenario']=='scaling' and report['configuration'] in {'custom','hpa'})
+        rises=[s for s in samples if automatic and (s.get('desired_replicas') or 0)>2]
         report['metrics']['first_scale_up_from_workload_start_seconds']=rises[0]['elapsed_seconds'] if rises else None
-        quiet_at=sum(s['seconds'] for s in report['conditions']['load']['stages'] if s['name']!='quiet')
-        downs=[s for s in samples if s['elapsed_seconds']>=quiet_at and s.get('desired_replicas')==2]
+        quiet_at=sum(s['seconds'] for s in stages if s['name']!='quiet')
+        downs=[s for s in samples if rises and s['elapsed_seconds']>rises[0]['elapsed_seconds']
+               and s['elapsed_seconds']>=quiet_at and s.get('desired_replicas')==2]
         report['metrics']['scale_down_to_two_after_quiet_seconds']=downs[0]['elapsed_seconds']-quiet_at if downs else None
-        incident_ids=[]
-        for incident in report['events']['incidents']:
-            if report.get('fault') and (incident['data'].get('pod_uid')==report['fault']['pod_uid'] or (report['fault'].get('mode')=='bad_rollout' and incident['data'].get('deployment_uid')==report['fault'].get('deployment_uid'))):
-                incident_ids.append(incident['id'])
-        relevant=[i for i in report['events']['incidents'] if i['id'] in incident_ids]
-        detections=[i['data']['detection_seconds'] for i in relevant if i['data'].get('detection_seconds') is not None]
-        recoveries=[i['data']['recovery_seconds'] for i in relevant if i['data'].get('recovery_seconds') is not None]
-        first=min(relevant,key=lambda i:i['data'].get('detected_at','')) if relevant else None
-        report['metrics']['failure_detection_seconds']=first['data'].get('detection_seconds') if first else None
-        report['metrics']['recovery_seconds']=max(recoveries) if recoveries else None
-        if report.get('fault'):
-            requested=datetime.fromisoformat(report['fault']['requested_at']).timestamp()
-            delays=[datetime.fromisoformat(i['data']['detected_at'].replace('Z','+00:00')).timestamp()-requested for i in relevant]
-            report['metrics']['detection_from_injection_request_seconds']=min(delays) if delays else None
-            if report['fault'].get('automatic_recovery_censored_at_seconds'):
-                report['metrics']['recovery_seconds']=None
-                report['limitations'].append('Native Kubernetes does not automatically roll back a failed image deployment. Automatic recovery is right-censored at 90s; explicit operator template restoration is cleanup, not native/custom recovery success.')
-        report['metrics']['successful_recovery_actions']=sum(a['outcome']=='verified_recovered' for a in report['events']['actions'])
-        report['metrics']['unsuccessful_recovery_actions']=sum(a['outcome']=='failed' for a in report['events']['actions'])
-        report['validation']['incident_ids']=incident_ids
+        if report['scenario'] not in {'healing','integrated'}:
+            report['validation']['incident_ids']=[]
+            report['metrics'].update(failure_detection_seconds=None,recovery_seconds=None,
+                                     detection_from_injection_request_seconds=None)
+            return
+        healing,metrics=recovery_evidence(report)
+        report['validation'].update(healing=healing,incident_ids=healing['incident_ids'])
+        report['metrics'].update(metrics)
+        if healing['operator_restore'] or healing['censored']:
+            note='Operator template restoration is cleanup. Automatic recovery duration is unavailable.'
+            if note not in report['limitations']:report['limitations'].append(note)
 
-    def verify_integrated(self,report,baseline):
+    def verify_integrated(self,report,baseline,directory):
         """Post-measurement evidence, with custom ownership retained for downscale."""
         from cloudops.local_cloud import LocalCloud,HOST_ENDPOINT
         from cloudops.integrations import encoded
-        validations={}
+        from botocore.exceptions import BotoCoreError,ClientError
+        validations={'protocol_passed':report['validation']['healing']['protocol_passed'],'passed':False}
         report['validation']['integrated']=validations
-        times=report['timeseries'];initial={p['name'] for p in report['conditions']['initial_pods']}
+        times=report['timeseries']
         validations['automatic_scale_up_observed']=any((s.get('desired_replicas') or 0)>2 for s in times)
-        validations['new_pod_received_successful_requests']=any(n not in initial and n!='none' and count>0 for n,count in report['successful_per_pod_distribution'].items())
+        report['validation']['scaled_successful_pod_uids']=scaled_request_uids(directory,report)
+        validations['new_pod_received_successful_requests']=bool(report['validation']['scaled_successful_pod_uids'])
         try:
             stable=self.wait(self.baseline,150)
             validations['custom_automatic_scale_down']=stable['scaling']['policy']['mode']=='custom'
@@ -381,15 +672,20 @@ class Experiment:
         validations['persisted_verified_custom_scale_up']=any(d['desired']>d['current'] for d in decisions)
         validations['persisted_verified_custom_scale_down']=any(d['desired']<d['current'] for d in decisions)
         report['validation']['integrated_scale_decision_ids']=[d['id'] for d in decisions if d['desired']!=d['current']]
-        incidents=[i for i in report['events']['incidents'] if i['data'].get('pod_uid')==report['fault']['pod_uid']]
-        recovered=next((i for i in incidents if i['status']=='resolved' and i['data'].get('recovery_seconds') is not None and i['data'].get('type')=='unready'),None)
-        validations['matching_incident_resolved']=recovered is not None
+        healing=report['validation']['healing']
+        incidents=[i for i in report['events']['incidents'] if i['id'] in healing['incident_ids']]
+        recovered=next((i for i in incidents if i['data'].get('type')=='unready'),None)
+        validations['matching_incident_resolved']=bool(recovered and healing['verified_recovery'])
+        validations['healing_checks_passed']=healing['passed']
+        validations['recovery_actors']=healing['recovery_actors']
+        validations['verified_recovery_action_ids']=healing['verified_action_ids']
         if recovered:
             event_id=f"incidents:{recovered['id']}:open"
             try:
                 receipt=self.wait(lambda:next((r for r in self.get('/integrations')['journal']['receipts'] if r['event_id']==event_id and r['state']=='processed'),None),120)
                 validations['sns_sqs_processed']=receipt['event_id']==event_id and receipt['attempts']>=1 and receipt['error'] is None;report['cloud_receipt']=receipt
                 published=next((r for r in self.get('/integrations')['journal']['notifications'] if r['event_id']==event_id),None)
+                report['cloud_publication']=published
                 validations['published_delivery_stages']=bool(published) and all(published['stages'].get(s) for s in ('s3','logs','sns'))
                 key='incidents/'+event_id.replace(':','-')+'.json'
                 archived=self.get('/integrations/archive',params={'key':key})
@@ -400,12 +696,20 @@ class Experiment:
                     sdk=LocalCloud(HOST_ENDPOINT)
                     try:
                         events=sdk.client('logs').filter_log_events(logGroupName='cloudops-management',filterPattern='"'+event_id+'"')['events']
-                        payloads=[json.loads(e['message']) for e in events]
-                        validations['cloudwatch_matching_event']=any(p.get('event_id')==event_id and p.get('kind')=='incidents' and p.get('record',{}).get('data',{}).get('pod_uid')==report['fault']['pod_uid'] for p in payloads);report['cloud_log_events']=events
+                        matching=[]
+                        for event in events:
+                            payload=json.loads(event['message'])
+                            record=payload.get('record',{})
+                            if (payload.get('event_id')==event_id and payload.get('kind')=='incidents'
+                                and record.get('id')==recovered['id']
+                                and record.get('data',{}).get('pod_uid')==report['fault']['pod_uid']):
+                                matching.append(event)
+                        validations['cloudwatch_matching_event']=bool(matching)
+                        report['cloud_log_events']=matching
                     finally:sdk.close()
-            except (httpx.HTTPError,TimeoutError) as error:
-                validations['cloud_delivery_error']=type(error).__name__+': '+str(error)
-        validations['passed']=all(validations.get(k) is True for k in ('automatic_scale_up_observed','new_pod_received_successful_requests','custom_automatic_scale_down','persisted_verified_custom_scale_up','persisted_verified_custom_scale_down','matching_incident_resolved','sns_sqs_processed','published_delivery_stages','s3_matching_pod_uid','cloudwatch_matching_event'))
+            except (httpx.HTTPError,TimeoutError,OSError,RuntimeError,ValueError,KeyError,TypeError,BotoCoreError,ClientError) as error:
+                validations['cloud_delivery_error']=type(error).__name__
+        validations['passed']=all(validations.get(k) is True for k in ('healing_checks_passed','automatic_scale_up_observed','new_pod_received_successful_requests','custom_automatic_scale_down','persisted_verified_custom_scale_up','persisted_verified_custom_scale_down','matching_incident_resolved','sns_sqs_processed','published_delivery_stages','s3_matching_pod_uid','cloudwatch_matching_event'))
 
     def close(self):
         try:
