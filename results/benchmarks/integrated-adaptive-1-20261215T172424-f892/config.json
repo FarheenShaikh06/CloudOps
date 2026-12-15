@@ -1,0 +1,47 @@
+{
+  "host": "http://127.0.0.1:18085",
+  "path": "/work?delay_ms=200&cpu_ms=5",
+  "stages": [
+    {
+      "name": "warmup",
+      "seconds": 20,
+      "users": 1
+    },
+    {
+      "name": "normal",
+      "seconds": 20,
+      "users": 1
+    },
+    {
+      "name": "ramp",
+      "seconds": 20,
+      "users": 4
+    },
+    {
+      "name": "spike",
+      "seconds": 20,
+      "users": 12
+    },
+    {
+      "name": "heavy",
+      "seconds": 40,
+      "users": 12
+    },
+    {
+      "name": "decreasing",
+      "seconds": 20,
+      "users": 3
+    },
+    {
+      "name": "quiet",
+      "seconds": 130,
+      "users": 0
+    }
+  ],
+  "warmup_seconds": 20,
+  "wait_seconds": 0.05,
+  "seed": 20261215,
+  "requests_csv": "C:\\Users\\hp\\Documents\\Codex\\2026-12-13\\https-github-com-goharbor-harbor-https\\outputs\\CloudOps\\results\\benchmarks\\integrated-adaptive-1-20261215T172424-f892\\requests.csv",
+  "started_json": "C:\\Users\\hp\\Documents\\Codex\\2026-12-13\\https-github-com-goharbor-harbor-https\\outputs\\CloudOps\\results\\benchmarks\\integrated-adaptive-1-20261215T172424-f892\\started.json",
+  "finished_json": "C:\\Users\\hp\\Documents\\Codex\\2026-12-13\\https-github-com-goharbor-harbor-https\\outputs\\CloudOps\\results\\benchmarks\\integrated-adaptive-1-20261215T172424-f892\\finished.json"
+}
