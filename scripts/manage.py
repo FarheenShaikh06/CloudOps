@@ -26,6 +26,7 @@ KIND_VERSION = "v0.33.0"
 KIND = TOOLS / ("kind.exe" if os.name == "nt" else "kind")
 PYTHON = ROOT / ".venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
 KUBE = ["kubectl", "--kubeconfig", str(KUBECONFIG), "--context", "kind-cloudops", "--request-timeout=30s"]
+GITHUB_REPOSITORY = "CloudOps"
 
 
 def run(args, timeout=120, quiet=False, env=None):
@@ -231,18 +232,47 @@ def cleanup():
     print("Deleted only repository-owned kind cloudops cluster; images and unrelated workloads retained")
 
 
+def _github_repository_details(repository):
+    return json.loads(run(["gh", "repo", "view", repository, "--json", "name,isPrivate,owner"], quiet=True))
+
+
+def _repository_not_found(error):
+    message = str(error).lower()
+    return "could not resolve to a repository" in message or "not found" in message or "http 404" in message
+
+
+def _origin_matches(origin, repository):
+    normalized = origin.strip().rstrip("/").removesuffix(".git").lower()
+    expected = repository.lower()
+    return normalized in {f"https://github.com/{expected}", f"git@github.com:{expected}",
+                          f"ssh://git@github.com/{expected}"}
+
+
 def publish():
     # A failed auth check must not mutate origin or attempt a push.
     run(["gh", "auth", "status"], timeout=30)
     if run(["git", "status", "--porcelain"], quiet=True).strip():
         raise RuntimeError("Commit and review pending changes before publishing")
+    login = run(["gh", "api", "user", "--jq", ".login"], quiet=True).strip()
+    if not login:
+        raise RuntimeError("GitHub authentication did not return an account login")
+    repository = f"{login}/{GITHUB_REPOSITORY}"
     remotes = run(["git", "remote"], quiet=True).splitlines()
     if "origin" not in remotes:
-        run(["gh", "repo", "create", "CloudOps", "--private", "--source", ".", "--remote", "origin"], timeout=60)
-    details = json.loads(run(["gh", "repo", "view", "--json", "name,isPrivate,owner"], quiet=True))
-    login = run(["gh", "api", "user", "--jq", ".login"], quiet=True).strip()
-    if details["name"] != "CloudOps" or not details["isPrivate"] or details["owner"]["login"].lower() != login.lower():
-        raise RuntimeError("Remote must be the authenticated user's private CloudOps repository")
+        try:
+            _github_repository_details(repository)
+        except RuntimeError as error:
+            if not _repository_not_found(error):
+                raise
+            run(["gh", "repo", "create", GITHUB_REPOSITORY, "--public", "--source", ".", "--remote", "origin"], timeout=60)
+        else:
+            run(["git", "remote", "add", "origin", f"https://github.com/{repository}.git"])
+    origin = run(["git", "remote", "get-url", "origin"], quiet=True).strip()
+    if not _origin_matches(origin, repository):
+        raise RuntimeError("Origin must point to the authenticated user's CloudOps repository")
+    details = _github_repository_details(repository)
+    if details["name"] != GITHUB_REPOSITORY or details["isPrivate"] or details["owner"]["login"].lower() != login.lower():
+        raise RuntimeError("Remote must be the authenticated user's public CloudOps repository")
     run(["git", "push", "-u", "origin", "main"], timeout=180)
 
 

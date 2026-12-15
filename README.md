@@ -2,7 +2,7 @@
 
 Local cloud-native infrastructure management for CE408. Kubernetes and the custom management engine are the core; Floci is an optional AWS-compatible service layer after the core is stable. No real cloud resources or accounts are used.
 
-**Development status:** Phases 1–9 are verified. Phase 10 validated all 63 primary Locust trials. The 70 retained attempts and 726 S3-verified artifacts are documented in the [benchmark results guide](docs/benchmark-results-guide.md). The current runtime is cloudops-runtime:0.10.2. Phase 11 verification is in progress. See [PROJECT_STATUS.md](PROJECT_STATUS.md) and [FINAL_PROJECT_AUDIT.md](FINAL_PROJECT_AUDIT.md).
+**Verification status:** All 11 technical phases were verified against the 142-item final audit. Phase 10 validated all 63 primary Locust trials. The 70 retained attempts and 726 S3-verified artifacts are documented in the [benchmark results guide](docs/benchmark-results-guide.md). The current runtime is cloudops-runtime:0.10.2. The final Windows restart, populated dashboard and clean checkout passed. See [PROJECT_STATUS.md](PROJECT_STATUS.md) and [FINAL_PROJECT_AUDIT.md](FINAL_PROJECT_AUDIT.md).
 
 - [Unified requirements](PROJECT_SPEC.md)
 - [Architecture diagram](docs/architecture.md)
@@ -67,15 +67,15 @@ Prometheus is available through the running local tunnel at <http://127.0.0.1:18
 
 ## Phase 10 sequential evaluation
 
-Phase 10 is in progress. After the normal setup and a passing read-only
+To reproduce the measured matrix, start with normal setup and a passing read-only
 `platform.py health`, install only the pinned host benchmark extras:
 
 ```powershell
 .\.venv\Scripts\python.exe -X utf8 -m pip install --requirement requirements-benchmark.lock.txt
 ```
 
-Run one family at a time; the matrix lock resumes completed cells and retains
-failed/incomplete attempts:
+Run one family at a time. The matrix lock skips valid completed cells and retains
+failed and interrupted attempts. Add `--one` to pause for review and publication after the next valid cell.
 
 ```powershell
 .\.venv\Scripts\python.exe -X utf8 -m scripts.benchmark_matrix --only scaling --repetitions 3
@@ -84,18 +84,18 @@ failed/incomplete attempts:
 .\.venv\Scripts\python.exe -X utf8 -m scripts.benchmark_matrix --only integrated --repetitions 3
 ```
 
-The short pilot is a harness smoke check only. Use [benchmark methodology](docs/benchmark-methodology.md) for authoritative schedules and validity rules; no final Phase 10 result or improvement claim is made until matched repetitions and raw artifacts satisfy those rules. Long runs require AC power with the lid open or a verified temporary process-scoped keep-awake heartbeat; no permanent lid or `powercfg` setting is changed.
+The short pilot is a harness smoke check only. Use [benchmark methodology](docs/benchmark-methodology.md) for authoritative schedules and validity rules; see the [retained comparison results](docs/benchmark-results-guide.md) for the measured outcomes and their limits. Long runs require AC power with the lid open or a verified temporary process-scoped keep-awake heartbeat; no permanent lid or `powercfg` setting is changed.
 
-## Private GitHub repository
+## Public GitHub repository
 
-Repository: [FarheenShaikh06/CloudOps](https://github.com/FarheenShaikh06/CloudOps) (private). Initial creation and push are complete.
+Repository: [FarheenShaikh06/CloudOps](https://github.com/FarheenShaikh06/CloudOps) (public). Initial creation and push are complete.
 
 ```powershell
 gh auth login --hostname github.com
 .\.venv\Scripts\python.exe -X utf8 scripts\manage.py publish
 ```
 
-The publication command requires reviewed committed changes and checks that the destination is the authenticated user's private repository named `CloudOps` before pushing. If the name already exists without a configured origin, inspect it before explicitly setting the remote. Never paste or commit a token. GitHub authentication failures are tracked in status and do not block local development.
+The publication command requires reviewed committed changes and verifies that `origin` is the authenticated user's public `CloudOps` repository before pushing. On a clean checkout without `origin`, it reuses that existing repository when present and creates a public repository only when the target does not exist; it never changes an existing repository's visibility. Never paste or commit a token. GitHub authentication failures are tracked in status and do not block local development.
 
 Docker Hub recovery: the deployment scripts now prefetch only digest-pinned project images, reuse the local cache and retry transient timeouts/EOF errors with bounded backoff. They preserve certificate verification and record actual outcomes. See [download diagnosis](docs/docker-downloads.md) and [current runtime status](PROJECT_STATUS.md). Proxy/firewall/WSL global settings are preserved.
 
@@ -120,4 +120,4 @@ Verification scripts: `verify_router.py`, `verify_scaling.py`, `verify_recovery.
 
 ## Later phases
 
-The original requirements remain in PROJECT_SPEC.md. Optional Floci passed actual pinned service contracts, persistence, idempotency, poison-message and outage-isolation checks. Core recovery commits to SQLite before asynchronous archival/notifications; the queue consumer never remediates. It can be paused without disabling the core. Exact local endpoints and dummy credentials prevent SDK fallback; default kindnet has no verified egress firewall. Configuration restore covers management policies, not Secrets or disk/PVC data. Log tails are bounded and full AWS compatibility is not claimed. Phase 10 is currently in progress: retained Locust CSV/JSON/graph artifacts and failed attempts are evidence, not a final comparison claim. Three matched valid repetitions and the documented matrix gates are required before reporting superiority, efficiency or recovery improvements.
+The original requirements remain in PROJECT_SPEC.md. Optional Floci passed actual pinned service contracts, persistence, idempotency, poison-message and outage-isolation checks. Core recovery commits to SQLite before asynchronous archival/notifications; the queue consumer never remediates. It can be paused without disabling the core. Exact local endpoints and dummy credentials prevent SDK fallback; default kindnet has no verified egress firewall. Configuration restore covers management policies, not Secrets or disk/PVC data. Log tails are bounded and full AWS compatibility is not claimed. Phase 10 retained all attempts and three valid repetitions per primary configuration. The measured variability and shared-laptop conditions limit general performance rankings.

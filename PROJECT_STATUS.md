@@ -4,9 +4,9 @@ Updated 2026-12-15 PKT.
 
 ## Current checkpoint
 
-Phases 1–9 are verified. Phase 10 measured all 63 primary Locust cells and
-the complete attempt collection is retained. Phase 11 verification is in
-progress. The current runtime is cloudops-runtime:0.10.2. The original
+All 11 technical phases are verified against 142 mandatory requirements.
+Phase 10 measured all 63 primary Locust cells and retained the entire attempt
+collection. The current runtime is cloudops-runtime:0.10.2. The original
 three kind nodes, sample workload image and persistent claims remain.
 Academic report, slides and recording are deferred.
 
@@ -38,17 +38,38 @@ Academic report, slides and recording are deferred.
 - All three integrated trials passed scaling, new-pod traffic, recovery,
   incident persistence and matching local SNS/SQS, S3 and CloudWatch Logs
   validation. They attempted 8,770 requests with four failures. Three
-  assisted bad rolls recorded verified automated rollback. Native bad
-  rolls were censored before operator restoration. See the
+  assisted bad rollouts recorded verified automated rollback. Native bad
+  rollouts were censored before operator restoration. See the
   [results guide](docs/benchmark-results-guide.md).
 - The populated API returned all 70 imported reports unchanged. All 726
   artifacts matched local bytes and SHA-256 in Floci S3. See
-  evidence/phase10-benchmark-archive.json. Runtime 0.10.1 was deployed
-  after the measurements, which used 0.10.0.
+  evidence/phase10-benchmark-archive.json. The measurements used runtime 0.10.0. After verification on 0.10.1,
+  0.10.2 added the existing dashboard icon to the page metadata.
 - Final source checks so far passed 220 Python tests, six frontend tests
   and a production frontend build, with one Windows symlink-privilege skip.
-  Prior live Linux evidence covers symlink containment. Final live
-  regressions, restart and dashboard inspection are in progress.
+  The prior live Linux checks cover symlink containment.
+
+## Phase 11 final verification
+
+- The final routing, scaling, monitoring and TLS/RBAC suites passed 18,
+  13, 40 and 7 live checks. The initial routing run retained a scale-up
+  conflict and the repeated gate passed. The safe final state passed
+  21 checks on runtime 0.10.2.
+- A real Windows stop/start verified the same three node containers and
+  node UIDs, original PVC identities, persistent SQLite history and the
+  measured pilot CSV hash across the working tree, API and local S3.
+  A clean checkout reinstalled the pinned dependencies, built the frontend
+  and reproduced all 726 archived SHA-256 hashes.
+- Chrome rendered all eight dashboard sections and the populated benchmark
+  index. Inspection covered saved-run filtering, an integrated timeline,
+  metrics, unavailable values, artifact links and the 400 px evaluation
+  summary. The final evaluation load showed neither failed resource
+  requests nor uncaught errors.
+- The original cluster is running in fixed-two mode across both workers
+  with adaptive routing, healing enabled, the fault window disabled and
+  Floci connected. Temporary idle-sleep prevention was released.
+
+See [the final audit](FINAL_PROJECT_AUDIT.md) and the phase11 evidence files.
 
 ## Phase 9 — verified
 
@@ -66,7 +87,7 @@ Initial failures remain separately recorded: image export RepoTag, service-link 
 
 The final negative-log-permission audit initially used ambiguous kubectl `pods/log` syntax, which means resource/name. Using `pods --subresource=log` correctly proved cloudops allow and kube-system deny; Secret reads were also denied. The failed harness evidence is retained. Actual log messages were retrieved through the guarded Boto3 client with pod/namespace/UID/container/timestamp identity. Final audit confirms the original three kind node UIDs, fresh resource data, two ready replicas on different workers, seven healthy Prometheus targets, no active incidents or competing HPA, disabled test window, adaptive/fixed-two/healing-enabled policies, rollback disabled/critical 180, connected Floci, no pending/exhausted deliveries and empty current SQS/DLQ counts. All four local access URLs return HTTP 200. Temporary Windows sleep prevention protected this session; a five-minute delivery grace releases it after completion without permanent power-setting changes. Platform services remain running.
 
-Limitations: Floci accepted unordered log input; one event per publish preserves original source times. Logs/SNS are at least once and may duplicate around a checkpoint crash. Application tails are bounded, not full streams. Default kindnet has no verified egress firewall; exact SDK guards provide the tested boundary. Backups restore management policies, not Secrets/env/disk/PVCs. Historic failed-awaiting-DLQ receipts are last-attempt records; disposable poison messages did reach the DLQ and were removed, while current counts are separate. Local-path volume requests do not guarantee quotas. Resource analysis makes no savings or safe-resize claim. Phase 10 actual Locust CSV/JSON/graphs and benchmark archive/viewer wiring remain pending; academic work remains deferred. See docs/floci-assessment.md, docs/advanced.md, docs/operations.md and evidence/phase9-*.
+Limitations: Floci accepted unordered log input; one event per publish preserves original source times. Logs/SNS are at least once and may duplicate around a checkpoint crash. Application tails are bounded, not full streams. Default kindnet has no verified egress firewall; exact SDK guards provide the tested boundary. Backups restore management policies, not Secrets/env/disk/PVCs. Historic failed-awaiting-DLQ receipts are last-attempt records; disposable poison messages did reach the DLQ and were removed, while current counts are separate. Local-path volume requests do not guarantee quotas. Resource analysis makes no savings or safe-resize claim. The Phase 10 section above records the later benchmark, archive and viewer evidence. Academic work remains deferred. See docs/floci-assessment.md, docs/advanced.md, docs/operations.md and evidence/phase9-*.
 
 ## Phase 8 — verified
 
@@ -139,6 +160,6 @@ See docs/routing.md for deployment, verification and local proxy tunnel commands
 
 ## Remaining phases and limitations
 
-Phases 1–9 are verified. Formal Locust comparisons, actual CSV/JSON/graphs, benchmark artifact upload/viewing, longer stability acceptance and final clean-checkout validation remain Phase 10/11. Academic report, presentation and video remain deferred.
+Phases 1–11 are verified. Academic report, presentation and video remain deferred.
 
 Missing/stale metrics remain explicit rather than fabricated as zero. Adaptive routing is a documented heuristic with cold/stale latency priors, not a proven optimization. Polling permits transient errors before exclusion. The system shares one laptop/VM, is capped at four sample replicas, and uses singleton router/manager plus local SQLite storage. Router strategy/EWMA/in-flight state is process-local; Phase 7 persists the selected strategy and restores it after router replacement. Detailed planning/original requirements remain in PROJECT_SPEC.md and docs/phase4-6-request.md. Private GitHub repository: https://github.com/FarheenShaikh06/CloudOps.

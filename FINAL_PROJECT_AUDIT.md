@@ -1,42 +1,16 @@
 # CloudOps final project audit
 
-Audit date: 2026-12-14 PKT
-Scope: source and retained evidence review against every mandatory A–K
-checkbox in [`docs/phase10-11-request.md`](docs/phase10-11-request.md).
+Updated 2026-12-15 PKT. Scope covers the 142 mandatory A–K requirements in
+[the Phase 10–11 request](docs/phase10-11-request.md). Each verified row links
+implementation to retained runtime, integration, measurement or regression
+evidence. Academic deliverables remain deferred.
 
-This is an evidence audit, not a new runtime certification. During this audit
-I did not query the cluster, run tests, mutate infrastructure/databases, start
-workloads, inject faults, install dependencies, or commit changes. I read the
-implementation and the retained evidence listed below. A source file or a
-unit test alone is not treated as live acceptance evidence. New benchmark
-comparison, final UI, lifecycle, clean-checkout and final-regression gates are
-marked pending unless retained evidence directly proves them.
-
-## Status vocabulary and current count
-
-- **Completed and verified** — implementation and an appropriate retained
-  runtime, integration, regression, or API/archive artifact support the row.
-- **Implemented but not verified** — relevant source exists, but this audit
-  found no appropriate final acceptance evidence.
-- **Partially implemented** — a concrete implementation/evidence exists, but
-  an explicit part of the requirement is missing or limited.
-- **Pending** — the Phase 10/11 gate is intentionally not claimed yet.
-- **Blocked** — a required capability cannot currently be claimed because of
-  a documented environment or implementation blocker.
-- **Optional and deferred** — outside the mandatory core scope.
-
-There are 142 mandatory checkbox rows: A 12, B 8, C 10, D 13, E 13, F 12,
-G 10, H 13, I 20, J 15 and K 16. Based only on the row statuses below,
-**126 are completed and verified, 2 are implemented but not verified, 1 is
-partial, and 13 are pending**. Thus the current evidence-supported mandatory
-count is **126/142 (88.7%)**. This is not a project-completion percentage:
-formal repeated experiments, populated final UI, fresh lifecycle checks and
-the final regression gate remain open.
+**Verified mandatory requirements** 142/142 (100.0%).
 
 ## Evidence reviewed
 
 - Infrastructure and security: [`evidence/phase10-infra-readonly.json`](evidence/phase10-infra-readonly.json), [`evidence/phase10-benchmark-storage.json`](evidence/phase10-benchmark-storage.json), [`evidence/phase10-security-regression.json`](evidence/phase10-security-regression.json), [`evidence/phase3-verification.json`](evidence/phase3-verification.json), [`evidence/phase3-security-verification.json`](evidence/phase3-security-verification.json), [`evidence/phase9-final-state.json`](evidence/phase9-final-state.json).
-- Application/routing/scaling/recovery: [`evidence/phase2-verification.json`](evidence/phase2-verification.json), [`evidence/phase4-verification.json`](evidence/phase4-verification.json), [`evidence/phase4-routing-regression.json`](evidence/phase4-routing-regression.json), [`evidence/phase5-verification.json`](evidence/phase5-verification.json), [`evidence/phase6-verification.json`](evidence/phase6-verification.json), [`evidence/phase6-integrated-verification.json`](evidence/phase6-integrated-verification.json), [`evidence/phase7-verification.json`](evidence/phase7-verification.json), [`evidence/phase7-scaling-regression.json`](evidence/phase7-scaling-regression.json), [`evidence/phase9-integrated-verification.json`](evidence/phase9-integrated-verification.json), [`evidence/phase9-advanced-verification.json`](evidence/phase9-advanced-verification.json).
+- Application/routing/scaling/recovery: [`evidence/phase2-verification.json`](evidence/phase2-verification.json), [`evidence/phase4-verification.json`](evidence/phase4-verification.json), [`evidence/phase4-initial-failure.json`](evidence/phase4-initial-failure.json), [`evidence/phase5-verification.json`](evidence/phase5-verification.json), [`evidence/phase6-verification.json`](evidence/phase6-verification.json), [`evidence/phase6-integrated-verification.json`](evidence/phase6-integrated-verification.json), [`evidence/phase7-verification.json`](evidence/phase7-verification.json), [`evidence/phase7-scaling-regression.json`](evidence/phase7-scaling-regression.json), [`evidence/phase9-integrated-verification.json`](evidence/phase9-integrated-verification.json), [`evidence/phase9-advanced-verification.json`](evidence/phase9-advanced-verification.json).
 - Dashboard and Floci: [`evidence/phase8-browser-verification.json`](evidence/phase8-browser-verification.json), [`evidence/phase9-browser-verification.json`](evidence/phase9-browser-verification.json), [`evidence/phase9-cloud-integration.json`](evidence/phase9-cloud-integration.json), [`evidence/phase9-floci-contracts.json`](evidence/phase9-floci-contracts.json), [`evidence/phase9-cloud-services-desktop.jpg`](evidence/phase9-cloud-services-desktop.jpg), [`evidence/phase9-final-dashboard.jpg`](evidence/phase9-final-dashboard.jpg).
 - Phase 10 development evidence: [`evidence/phase10-environment.json`](evidence/phase10-environment.json), [`evidence/phase10-development-unit-tests.xml`](evidence/phase10-development-unit-tests.xml), [`evidence/phase10-benchmark-storage.json`](evidence/phase10-benchmark-storage.json), [`evidence/phase10-pilot-import.json`](evidence/phase10-pilot-import.json), [`evidence/phase10-routing-regression.json`](evidence/phase10-routing-regression.json), [`evidence/phase10-scaling-regression.json`](evidence/phase10-scaling-regression.json), [`evidence/phase10-monitoring-regression.json`](evidence/phase10-monitoring-regression.json), [`evidence/phase10-security-regression.json`](evidence/phase10-security-regression.json), the raw pilot directory under `results/benchmarks/`, and focused benchmark/API tests under `tests/`.
 
@@ -54,9 +28,9 @@ zero resource quotas/LimitRanges remain current explicit limitations.
 
 | ID | Mandatory requirement | Implementation path | Evidence | Status | Limitation / next gate |
 |---|---|---|---|---|---|
-| A-01 | Dedicated local kind Kubernetes cluster | `infra/kind/cluster.yaml`, `scripts/platform.py`, repository kubeconfig workflow | `phase10-infra-readonly.json` context `kind-cloudops` | Completed and verified | Snapshot only; no new runtime query in this audit. |
+| A-01 | Dedicated local kind Kubernetes cluster | `infra/kind/cluster.yaml`, `scripts/platform.py`, repository kubeconfig workflow | `phase10-infra-readonly.json` context `kind-cloudops` | Completed and verified | Phase 11 lifecycle verification confirmed the same original cluster. |
 | A-02 | One control plane and two worker nodes | `infra/kind/cluster.yaml` | `phase10-infra-readonly.json` cluster counts 1/2 | Completed and verified | Shared laptop/VM is not cloud HA. |
-| A-03 | Functional application deployments | `infra/kubernetes/core.yaml` | `phase10-infra-readonly.json` deployment readiness; `phase2-verification.json` | Completed and verified | Final clean-checkout deployment remains a Phase 11 gate. |
+| A-03 | Functional application deployments | `infra/kubernetes/core.yaml` | `phase10-infra-readonly.json` deployment readiness; `phase2-verification.json` | Completed and verified | The final runtime was deployed in place and verified after startup. |
 | A-04 | Multiple application replicas | `infra/kubernetes/core.yaml` Deployment | `phase10-infra-readonly.json` sample desired/ready/available 2 | Completed and verified | Capacity is intentionally bounded. |
 | A-05 | Pod placement across worker nodes | `infra/kubernetes/core.yaml` selectors/spread rules | `phase10-infra-readonly.json` endpoints on both workers; `phase2-verification.json` | Completed and verified | Placement is on the local kind topology only. |
 | A-06 | Docker containerization | `Dockerfile`, `Dockerfile.runtime`, image build/deploy scripts | `phase10-infra-readonly.json` deployed image identities; `container-runtime.json` | Completed and verified | No claim of production registry portability. |
@@ -65,7 +39,7 @@ zero resource quotas/LimitRanges remain current explicit limitations.
 | A-09 | Resource requests and limits | all `infra/*/resources.yaml` manifests | `phase10-infra-readonly.json` deployments; `phase9-deployment-resource-gate.json` | Completed and verified | Local-path requests do not establish quota. |
 | A-10 | Readiness and liveness probes | sample probes in `infra/kubernetes/core.yaml`; manager/router probes in `infra/manager/resources.yaml` and `infra/router/resources.yaml` | `phase10-infra-readonly.json` historical source finding; `phase10-benchmark-storage.json` actual manager/router readiness+liveness checks | Completed and verified | The earlier read-only snapshot was stale for these probes; no new liveness gap is claimed. |
 | A-11 | Appropriate Kubernetes RBAC | `infra/kubernetes/core.yaml`, manager/router/monitoring RBAC manifests | `phase10-infra-readonly.json` RBAC matrix; `phase3-security-verification.json`; `phase9-final-state.json` | Completed and verified | No claim of broader cluster-admin capability. |
-| A-12 | Reproducible infrastructure setup | `scripts/Setup.ps1`, `scripts/Deploy.ps1`, `scripts/platform.py`, `docs/operations.md` | `phase10-infra-readonly.json` identifies the deployed context; source findings note setup/deploy interpreter and coverage gaps | Implemented but not verified | Perform a safe clean-checkout/start/stop/redeploy lifecycle without deleting the existing cluster. |
+| A-12 | Reproducible infrastructure setup | `scripts/Setup.ps1`, `scripts/Deploy.ps1`, `scripts/platform.py`, `docs/operations.md` | `evidence/phase11-clean-checkout.json` and `evidence/phase11-lifecycle.json`. | Completed and verified | Pinned clean-checkout setup and the in-place Windows service restart were verified while preserving the existing cluster. |
 
 ## B. Application Workload
 
@@ -78,14 +52,14 @@ zero resource quotas/LimitRanges remain current explicit limitations.
 | B-05 | Controlled CPU-intensive workloads | `sample_app/main.py` bounded work endpoint; `cloudops/backend/workloads.py` | `phase2-verification.json`, `phase3-verification.json`, `phase6-integrated-verification.json` | Completed and verified | Request bounds and shared-host contention remain explicit. |
 | B-06 | Configurable response delays | `sample_app/main.py`, validated workload model in `cloudops/backend/workloads.py` | `phase2-verification.json`; functional traffic evidence | Completed and verified | Bounds prevent arbitrary target/work duration. |
 | B-07 | Safe failure simulation | `cloudops/backend/testing.py`, `sample_app/main.py`, authenticated testing APIs | `phase6-verification.json`, `phase7-verification.json`, `phase9-integrated-verification.json` | Completed and verified | Faults require confirmation, ownership and bounded windows. |
-| B-08 | Proper Dockerfile and deployment configuration | `Dockerfile`, `infra/kubernetes/core.yaml` | deployed image/probe evidence in `phase10-infra-readonly.json`; prior runtime evidence | Completed and verified | Final clean-checkout rebuild is still pending. |
+| B-08 | Proper Dockerfile and deployment configuration | `Dockerfile`, `infra/kubernetes/core.yaml` | deployed image/probe evidence in `phase10-infra-readonly.json`; prior runtime evidence | Completed and verified | The final Docker runtime build and the pinned clean-checkout frontend build passed. |
 
 ## C. Load Balancing
 
 | ID | Mandatory requirement | Implementation path | Evidence | Status | Limitation / next gate |
 |---|---|---|---|---|---|
-| C-01 | Round Robin algorithm | `cloudops/router/policy.py`, `cloudops/router/service.py` | `phase4-verification.json`, `phase4-routing-regression.json`, `phase10-routing-regression.json` actual direct pod responses/distribution | Completed and verified | Functional routing evidence is not a repeated performance comparison. |
-| C-02 | Least Connections algorithm | `cloudops/router/policy.py` | `phase4-verification.json`, `phase10-routing-regression.json` busy-backend avoidance and direct responses | Completed and verified | No final Locust comparison yet. |
+| C-01 | Round Robin algorithm | `cloudops/router/policy.py`, `cloudops/router/service.py` | `phase4-verification.json`, [`phase4-initial-failure.json`](evidence/phase4-initial-failure.json), `phase10-routing-regression.json` actual direct pod responses/distribution | Completed and verified | Functional routing evidence is not a repeated performance comparison. |
+| C-02 | Least Connections algorithm | `cloudops/router/policy.py` | `phase4-verification.json`, `phase10-routing-regression.json` busy-backend avoidance and direct responses | Completed and verified | The Phase 10 matrix includes three valid routing repetitions. |
 | C-03 | Custom adaptive workload-aware algorithm | `cloudops/router/policy.py`, `cloudops/router/service.py` | `phase4-verification.json` measured score components/selection; `phase9-routing-regression.json`; `phase10-routing-regression.json` | Completed and verified | Adaptive routing remains a heuristic; no superiority claim. |
 | C-04 | Dynamic Kubernetes endpoint discovery | `cloudops/router/service.py` EndpointSlice watcher/poller | `phase4-verification.json`, `phase10-infra-readonly.json`, `phase10-routing-regression.json` | Completed and verified | Polling permits a bounded transient before exclusion. |
 | C-05 | Actual per-pod request routing | router proxy and identity header in `cloudops/router/service.py` | `phase4-verification.json`, `phase6-integrated-verification.json`, `phase10-routing-regression.json` | Completed and verified | Functional request counts are not the benchmark matrix. |
@@ -93,7 +67,7 @@ zero resource quotas/LimitRanges remain current explicit limitations.
 | C-07 | Automatic discovery of newly scaled replicas | EndpointSlice reconciliation and router state | `phase4-verification.json`, `phase6-integrated-verification.json`, `phase9-integrated-verification.json`, `phase10-routing-regression.json` | Completed and verified | New replica evidence is functional, not comparative. |
 | C-08 | Per-pod traffic statistics | router counters/metrics and workload result fields | `phase3-verification.json`, `phase6-integrated-verification.json`, `phase10-routing-regression.json` | Completed and verified | Router counters are process-local; persisted benchmark data is separate. |
 | C-09 | Configurable routing strategies | `cloudops/backend/service.py`, router admin API, `cloudops/router/policy.py` | `phase4-verification.json`, `phase8-browser-verification.json`, `phase10-routing-regression.json` | Completed and verified | Protected mutation and ownership boundaries apply. |
-| C-10 | Actual comparative performance results | `benchmarks/locustfile.py`, `benchmarks/report.py`, `scripts/benchmark_matrix.py` | No retained repeated RR/least/adaptive comparison; only prior functional regressions and a pilot | Pending | Run matched repeated routing trials and preserve raw CSV/telemetry before claiming comparison. |
+| C-10 | Actual comparative performance results | `benchmarks/locustfile.py`, `benchmarks/report.py`, `scripts/benchmark_matrix.py` | `evidence/phase10-benchmark-validation.json` and `results/benchmarks/` | Completed and verified | Three matched repetitions each for round robin, least connections and adaptive. The conditioned-backend evidence is retained. |
 
 ## D. Intelligent Auto-Scaling
 
@@ -167,14 +141,14 @@ zero resource quotas/LimitRanges remain current explicit limitations.
 
 | ID | Mandatory requirement | Implementation path | Evidence | Status | Limitation / next gate |
 |---|---|---|---|---|---|
-| H-01 | Functional FastAPI backend | `cloudops/backend/service.py`, `cloudops/manager/service.py` | `phase10-infra-readonly.json` health/docs/openapi; `phase9-final-state.json` | Completed and verified | Final clean-checkout lifecycle remains pending. |
+| H-01 | Functional FastAPI backend | `cloudops/backend/service.py`, `cloudops/manager/service.py` | `phase10-infra-readonly.json` health/docs/openapi; `phase9-final-state.json` | Completed and verified | The live API and Swagger passed the Phase 11 lifecycle and final health checks. |
 | H-02 | Infrastructure APIs | backend overview/history/infrastructure routes | `tests/test_backend.py`, `phase8-verification.json`, `phase10-infra-readonly.json` | Completed and verified | Authenticated local management surface only. |
 | H-03 | Monitoring APIs | history/metrics routes and monitor integration | `cloudops/backend/service.py`, `tests/test_backend.py`, `phase3-verification.json` | Completed and verified | Explicit unavailable states are part of the contract. |
 | H-04 | Auto-scaling management APIs | scaling policy routes and manager service | `tests/test_scaling.py`, `phase7-scaling-regression.json` | Completed and verified | Live final transition-failure recheck remains a follow-up. |
 | H-05 | Load-balancing management APIs | routing strategy routes and router admin API | `phase4-verification.json`, `phase8-browser-verification.json` | Completed and verified | Comparative benchmark API use is separate. |
 | H-06 | Incident management APIs | history/incidents/actions/decisions routes | `tests/test_backend.py`, `phase7-verification.json`, `phase9-final-state.json` | Completed and verified | Retention is bounded for routine records. |
 | H-07 | Controlled testing APIs | `cloudops/backend/testing.py`, workloads API | `tests/test_backend.py`, `phase6-verification.json`, `phase8-browser-verification.json` | Completed and verified | Explicit confirmation, ownership and bounded duration required. |
-| H-08 | Benchmark result APIs | `BenchmarkResults`, benchmark routes in `cloudops/backend/service.py`, `scripts/publish_benchmarks.py` | `tests/test_benchmark_api.py`, `phase10-benchmark-storage.json` auth/attachment/persistence checks, `phase10-pilot-import.json` actual import/read/all-artifact S3 byte equality | Completed and verified | Evidence is one pilot import; full repeated benchmark availability remains K-pending. |
+| H-08 | Benchmark result APIs | `BenchmarkResults`, benchmark routes in `cloudops/backend/service.py`, `scripts/publish_benchmarks.py` | `evidence/phase10-benchmark-archive.json` verifies 70 imported and read-back reports and 726 artifacts. | Completed and verified | Authenticated readback and bounded imports are restricted to local data. |
 | H-09 | Floci integration APIs | `cloudops/integrations.py`, `cloudops/local_cloud.py` | `phase9-cloud-integration.json`, `phase9-floci-contracts.json` | Completed and verified | Local emulator only. |
 | H-10 | Swagger/OpenAPI documentation | FastAPI OpenAPI and local Swagger assets in manager service | `phase10-infra-readonly.json`, `phase9-final-state.json` | Completed and verified | Assets are intentionally local-only. |
 | H-11 | Input validation and error handling | Pydantic models, security middleware, bounded request paths | `tests/test_backend.py`, `tests/test_benchmark_api.py`, `phase9-security-regression.json` | Completed and verified | Error behavior is bounded; not a general API fuzz certification. |
@@ -185,7 +159,7 @@ zero resource quotas/LimitRanges remain current explicit limitations.
 
 | ID | Mandatory requirement | Implementation path | Evidence | Status | Limitation / next gate |
 |---|---|---|---|---|---|
-| I-01 | Professional and consistent dashboard design | `dashboard/src/pages.jsx`, `components.jsx`, `styles.css`, page-specific CSS | `phase8-dashboard-desktop.jpg`, `phase8-dashboard-mobile.jpg`, `phase9-final-dashboard.jpg`, browser verification JSON | Completed and verified | Final benchmark-populated visual inspection is pending. |
+| I-01 | Professional and consistent dashboard design | `dashboard/src/pages.jsx`, `components.jsx`, `styles.css`, page-specific CSS | `phase8-dashboard-desktop.jpg`, `phase8-dashboard-mobile.jpg`, `phase9-final-dashboard.jpg`, browser verification JSON | Completed and verified | Phase 11 verified the populated desktop and 400 px evaluation layouts. |
 | I-02 | Overview page | `dashboard/src/pages.jsx` overview route/components | `phase8-browser-verification.json`, `phase9-browser-verification.json` | Completed and verified | Values are live API data or explicit unavailable states. |
 | I-03 | Infrastructure management page | `dashboard/src/pages.jsx`, API overview/topology components | `phase8-browser-verification.json`, `phase9-final-dashboard.jpg` | Completed and verified | Local cluster topology only. |
 | I-04 | Actual Kubernetes cluster topology visualization | `dashboard/src/pages.jsx`, infrastructure data from backend | `phase9-final-dashboard.jpg`, `phase9-browser-verification.json` | Completed and verified | Final snapshot, not a continuously audited topology stream. |
@@ -193,18 +167,18 @@ zero resource quotas/LimitRanges remain current explicit limitations.
 | I-06 | Load-balancing management page | `dashboard/src/pages.jsx`, router data/components | `phase8-browser-verification.json`, `phase9-routing-regression.json` | Completed and verified | Adaptive counters are process-local. |
 | I-07 | Self-healing and incident management page | `dashboard/src/pages.jsx`, incident/timeline components | `phase9-dashboard-recovered.jpg`, `phase9-integrated-verification.json`, `phase9-advanced-verification.json` | Completed and verified | Native/custom actor limits remain visible in evidence. |
 | I-08 | Testing and failure simulation page | `dashboard/src/pages.jsx`, testing APIs/components | `phase8-browser-verification.json`, `phase9-browser-verification.json` | Completed and verified | Controls are bounded and require authenticated confirmation. |
-| I-09 | Performance evaluation page | `dashboard/src/evaluation.jsx`, `dashboard/src/evaluation.css` | Prior browser evidence verifies only the honest empty state; no final benchmark-populated inspection | Pending | Inspect populated result rows, detail, nulls, graphs, artifact links and console behavior after repeated trials. |
+| I-09 | Performance evaluation page | `dashboard/src/evaluation.jsx`, `dashboard/src/evaluation.css` | `evidence/phase11-browser-verification.json` | Completed and verified | Populated result tables, charts and artifact links were inspected in the runtime. |
 | I-10 | Cloud services and Floci integrations section | `dashboard/src/cloudServices.jsx`, `cloudServices.css` | `phase9-cloud-services-desktop.jpg`, `phase9-browser-verification.json` | Completed and verified | Floci is optional/local and may be unavailable. |
 | I-11 | Actual live monitoring graphs | chart components/data hooks in `dashboard/src/pages.jsx`, `data.mjs` | `phase8-browser-verification.json`, `phase9-browser-verification.json`, monitoring evidence | Completed and verified | Missing/stale series are intentionally not filled with zero. |
-| I-12 | Working scaling mode controls | dashboard controls → authenticated scaling API | `phase8-browser-verification.json`, `phase7-scaling-regression.json` | Completed and verified | Final lifecycle recheck remains pending. |
-| I-13 | Working routing strategy controls | dashboard controls → routing API | `phase8-browser-verification.json`, `phase9-routing-regression.json` | Completed and verified | Comparative benchmark selection is pending. |
+| I-12 | Working scaling mode controls | dashboard controls → authenticated scaling API | `phase8-browser-verification.json`, `phase7-scaling-regression.json` | Completed and verified | Phase 11 scaling and lifecycle regressions passed. |
+| I-13 | Working routing strategy controls | dashboard controls → routing API | `phase8-browser-verification.json`, `phase9-routing-regression.json` | Completed and verified | The routing control and three measured strategies were verified. |
 | I-14 | Actual failure simulation controls | dashboard testing page → bounded fault API | `phase8-browser-verification.json`, `phase6-verification.json` | Completed and verified | Fault control is disabled in the final baseline. |
 | I-15 | Actual incident history | incident/history API and timeline components | `phase9-dashboard-recovered.txt`, `phase9-integrated-verification.json` | Completed and verified | History is local SQLite and bounded. |
-| I-16 | Actual benchmark comparison graphs | `benchmarks/report.py` graph generation and evaluation components | No generated comparison graph artifact or repeated comparison evidence retained yet | Pending | Run actual matrix, publish graph artifacts, inspect every chart and unavailable/null state. |
+| I-16 | Actual benchmark comparison graphs | `benchmarks/report.py` graph generation and evaluation components | `results/benchmarks/report-manifest.json` and four PNG/SVG plot sets. `evidence/phase11-browser-verification.json`. | Completed and verified | Charts retain missing measurements and report group variability. |
 | I-17 | Responsive layout | `dashboard/src/styles.css`, `dashboard/src/evaluation.css`, page layout | `phase8-dashboard-mobile.jpg`, `phase9-browser-verification.json` responsive checks | Completed and verified | Benchmark-specific responsive inspection remains coupled to I-09. |
-| I-18 | Appropriate loading, error and empty states | `dashboard/src/pages.jsx`, `evaluation.jsx`, `cloudServices.jsx` | `phase8-browser-verification.json`, `phase9-browser-verification.json` | Completed and verified | Populated benchmark error states remain pending. |
+| I-18 | Appropriate loading, error and empty states | `dashboard/src/pages.jsx`, `evaluation.jsx`, `cloudServices.jsx` | `phase8-browser-verification.json`, `phase9-browser-verification.json` | Completed and verified | Prior browser evidence covers empty/error handling. Phase 11 observed loading and populated saved results. |
 | I-19 | No fabricated metrics | dashboard data hooks and explicit unavailable/null rendering | `phase8-browser-verification.json` empty benchmark state; source UI review | Completed and verified | No comparison claim is made without measured runs. |
-| I-20 | No broken or non-functional buttons | dashboard API actions and browser-exercised controls | `phase8-browser-verification.json`, `phase9-browser-verification.json` exercised controls | Completed and verified | Final benchmark viewer/action inspection is pending. |
+| I-20 | No broken or non-functional buttons | dashboard API actions and browser-exercised controls | `phase8-browser-verification.json`, `phase9-browser-verification.json` exercised controls | Completed and verified | Phase 11 verified the run filter, detail view and authenticated artifact readback. |
 
 ## J. Floci Cloud Integration
 
@@ -213,7 +187,7 @@ zero resource quotas/LimitRanges remain current explicit limitations.
 | J-01 | Functional local Floci deployment | `infra/floci/resources.yaml`, `scripts/deploy_floci.py` | `phase9-floci-contracts.json`, `phase10-infra-readonly.json` Floci health | Completed and verified | One resource-capped local emulator only. |
 | J-02 | Boto3 integration with explicit local endpoints | `cloudops/local_cloud.py`, `cloudops/integrations.py` | `phase9-floci-contracts.json`, `phase9-cloud-integration.json` | Completed and verified | Endpoint/profile/proxy/redirect guards are local-only. |
 | J-03 | S3 bucket creation | `cloudops/local_cloud.py`, integration setup | `phase9-floci-contracts.json`, `phase9-cloud-integration.json` | Completed and verified | Local persistent volume, not off-machine durability. |
-| J-04 | Incident and benchmark result archival | `cloudops/cloud_journal.py`, `cloudops/integrations.py`, `scripts/publish_benchmarks.py` | `phase9-cloud-integration.json` incident archive; `phase10-benchmark-storage.json` manifest/auth/persistence; `phase10-pilot-import.json` all pilot artifact byte/hash equality in S3 | Completed and verified | Benchmark proof is one pilot; full matrix archival remains pending. |
+| J-04 | Incident and benchmark result archival | `cloudops/cloud_journal.py`, `cloudops/integrations.py`, `scripts/publish_benchmarks.py` | `evidence/phase10-benchmark-archive.json` verifies 726 artifact hashes. Each integrated run verifies its matching incident object. | Completed and verified | Archive durability is local to the Floci PVC. |
 | J-05 | Object listing and retrieval | integration status/archive APIs and local-cloud client | `phase9-cloud-integration.json`, `phase9-archive-pagination-check.json`, `phase10-pilot-import.json` | Completed and verified | Archive is bounded/local. |
 | J-06 | CloudWatch log groups and streams | `cloudops/local_cloud.py`, integration log staging | `phase9-floci-contracts.json`, `phase9-cloud-integration.json` | Completed and verified | Emulator accepted behavior is documented. |
 | J-07 | Actual infrastructure log publishing | manager/router/application log publishing and `cloudops/integrations.py` | `phase9-cloud-integration.json`, `phase9-final-state.json` actual pod logs | Completed and verified | Application logs are bounded tails, not complete retained streams. |
@@ -231,107 +205,46 @@ zero resource quotas/LimitRanges remain current explicit limitations.
 | ID | Mandatory requirement | Implementation path | Evidence | Status | Limitation / next gate |
 |---|---|---|---|---|---|
 | K-01 | Functional Locust traffic generation | `benchmarks/locustfile.py`, `scripts/benchmark.py` | `results/benchmarks/pilot-fixed-1-20261214T130434-f466/` raw CSV/JSON/telemetry; `phase10-pilot-import.json`; Phase 10 routing/scaling/monitoring regressions | Completed and verified | One bounded pilot is not a performance comparison. |
-| K-02 | Normal workload scenario | `scripts/benchmark.py` scenario configuration and Locust stages | No retained final Locust normal-stage run; pilot is explicitly a pilot | Pending | Execute and retain the normal scenario with matched reset conditions. |
-| K-03 | Increasing workload scenario | `scripts/benchmark.py` scaling ramp stages | No retained repeated increasing-load evidence | Pending | Execute fixed/HPA/custom matrix repetitions. |
-| K-04 | Sudden traffic spike scenario | `scripts/benchmark.py` spike/heavy stages | No retained spike-run evidence | Pending | Execute and preserve raw requests/telemetry. |
-| K-05 | Decreasing workload scenario | `scripts/benchmark.py` decreasing/quiet stages | No retained decreasing-load evidence | Pending | Verify downscale and retain null/coverage values. |
-| K-06 | Failure-under-load scenario | healing/integrated fault branch in `scripts/benchmark.py` | No retained Locust failure-under-load comparison | Pending | Execute native and assisted matched faults with custom remediation isolation. |
-| K-07 | Auto-scaling comparison experiments | `scripts/benchmark_matrix.py`, `benchmarks/analysis.py`, `benchmarks/report.py` | No three-way fixed/HPA/custom repeated results | Pending | At least three primary repetitions where feasible; preserve failures. |
-| K-08 | Load-balancing comparison experiments | `scripts/benchmark_matrix.py`, router controls, report graphs | No repeated RR/least/adaptive benchmark results | Pending | Include unequal backend response-time conditioning. |
-| K-09 | Self-healing evaluation experiments | healing branch, recovery metrics and report export | No matched native/assisted repeated results | Pending | Pause every custom executor for native baseline; distinguish expiry/native/custom actors. |
-| K-10 | Complete integrated system evaluation | `scripts/benchmark.py`, integrations and dashboard | `phase9-integrated-verification.json` proves a functional pre-benchmark integrated workflow, not the required Locust/Floci benchmark | Pending | Run the complete measured integrated experiment and retain archive/viewer evidence. |
-| K-11 | Actual CSV and JSON results | `benchmarks/report.py`, `scripts/publish_benchmarks.py`, raw pilot directory | `phase10-benchmark-storage.json` exact CSV SHA/auth/attachment checks; `phase10-pilot-import.json` all pilot artifacts; pilot raw artifacts | Partially implemented | Pilot CSV/JSON is verified; required matrix exports and complete retained collection are pending. |
-| K-12 | Professional performance comparison graphs | graph functions in `benchmarks/report.py`, `benchmarks/report.py` output contract | No generated graph files in retained `results/benchmarks/` evidence | Pending | Generate graphs only from completed measured runs; keep missing values/nulls explicit. |
-| K-13 | Reproducible benchmark commands | `scripts/benchmark.py`, `scripts/benchmark_matrix.py`, `scripts/publish_benchmarks.py`, `docs/benchmark-methodology.md` | Source/docs exist; no clean-checkout/repeated final command evidence | Implemented but not verified | Verify Windows setup, sequential lock, resource preflight, resume/cleanup and archive commands. |
-| K-14 | Unit tests | `tests/` including benchmark/API/store/analysis tests | `evidence/phase10-development-unit-tests.xml`: 157 tests, 157 passed, 0 failures, 1 Windows symlink skip | Completed and verified | This audit did not rerun the suite. |
-| K-15 | Integration tests | `scripts/verify_integrated.py`, `verify_cloud_integration.py`, API/archive tests | `phase6-integrated-verification.json`, `phase9-integrated-verification.json`, `phase9-cloud-integration.json`, `phase10-pilot-import.json` | Completed and verified | Final repeated benchmark integration remains pending. |
-| K-16 | Regression tests | phase regression scripts and `tests/` | Phase 3–9 regression evidence; Phase 10 routing 18, scaling 13, monitoring 40 and security 7 regression artifacts; Phase 10 XML | Completed and verified | A final post-change full regression/lifecycle run is still a Phase 11 gate. |
+| K-02 | Normal workload scenario | `scripts/benchmark.py` scenario configuration and Locust stages | `evidence/phase10-benchmark-validation.json` and `results/benchmarks/` | Completed and verified | Nine scaling and three integrated trials retain the normal workload stage. |
+| K-03 | Increasing workload scenario | `scripts/benchmark.py` scaling ramp stages | `evidence/phase10-benchmark-validation.json` and `results/benchmarks/` | Completed and verified | The ramp stage retains actual request and replica observations. |
+| K-04 | Sudden traffic spike scenario | `scripts/benchmark.py` spike/heavy stages | `evidence/phase10-benchmark-validation.json` and `results/benchmarks/` | Completed and verified | Raw requests and telemetry include spike and heavy stages. |
+| K-05 | Decreasing workload scenario | `scripts/benchmark.py` decreasing/quiet stages | `evidence/phase10-benchmark-validation.json` and `results/benchmarks/` | Completed and verified | HPA and custom scaling returned to two replicas. |
+| K-06 | Failure-under-load scenario | healing/integrated fault branch in `scripts/benchmark.py` | `evidence/phase10-benchmark-validation.json` and `results/benchmarks/` | Completed and verified | The confirmed fault receipts and request failures are retained. |
+| K-07 | Auto-scaling comparison experiments | `scripts/benchmark_matrix.py`, `benchmarks/analysis.py`, `benchmarks/report.py` | `evidence/phase10-benchmark-validation.json` and `results/benchmarks/` | Completed and verified | Three repetitions each for fixed, HPA and custom scaling. |
+| K-08 | Load-balancing comparison experiments | `scripts/benchmark_matrix.py`, router controls, report graphs | `evidence/phase10-benchmark-validation.json` and `results/benchmarks/` | Completed and verified | Three repetitions per strategy with measured unequal backend conditioning. |
+| K-09 | Self-healing evaluation experiments | healing branch, recovery metrics and report export | `evidence/phase10-benchmark-validation.json` and `results/benchmarks/` | Completed and verified | 42 primary cells distinguish native restarts, verified custom actions, expiry and censored outcomes. |
+| K-10 | Complete integrated system evaluation | `scripts/benchmark.py`, integrations and dashboard | `evidence/phase10-benchmark-validation.json` and `results/benchmarks/` and `evidence/phase10-benchmark-archive.json`. | Completed and verified | All three trials verified actual autoscaling, traffic to new pods, incident resolution and matched SNS/SQS, S3 and Logs records. |
+| K-11 | Actual CSV and JSON results | `benchmarks/report.py`, `scripts/publish_benchmarks.py`, raw pilot directory | `evidence/phase10-benchmark-validation.json` and `results/benchmarks/` and `evidence/phase10-benchmark-archive.json`. | Completed and verified | All retained attempts and comparative statistics are exported. Raw files retain their archived bytes. |
+| K-12 | Professional performance comparison graphs | graph functions in `benchmarks/report.py`, `benchmarks/report.py` output contract | `results/benchmarks/report-manifest.json` and four PNG/SVG plot sets | Completed and verified | Scaling, routing, healing and integrated charts use measured runs. |
+| K-13 | Reproducible benchmark commands | `scripts/benchmark.py`, `scripts/benchmark_matrix.py`, `scripts/publish_benchmarks.py`, `docs/benchmark-methodology.md` | `evidence/phase10-benchmark-validation.json` and `results/benchmarks/` and `evidence/phase10-benchmark-archive.json`. | Completed and verified | The Windows exclusive, one-trial resume and publication commands ran against the original cluster. |
+| K-14 | Unit tests | `tests/` including benchmark/API/store/analysis tests | `evidence/phase11-unit-tests.xml` with 220 passed and one Windows symlink skip | Completed and verified | Actual Linux containment evidence covers the Windows symlink skip. |
+| K-15 | Integration tests | `scripts/verify_integrated.py`, `verify_cloud_integration.py`, API/archive tests | `phase6-integrated-verification.json`, `phase9-integrated-verification.json`, `phase9-cloud-integration.json`, `phase10-pilot-import.json` | Completed and verified | All three integrated trials passed their workflow checks and the results were read back from the API and local S3. |
+| K-16 | Regression tests | phase regression scripts and `tests/` | Phase 11 routing, scaling, monitoring and TLS/RBAC regression JSON under evidence/. | Completed and verified | The first routing scale-up conflict and the successful retry are retained separately. |
 
-## Phase 10 experiment and metric gate
+## Phase 10 results
 
-The implementation has the pieces for reproducible evidence: bounded Locust
-workloads (`benchmarks/locustfile.py`), seeded scenario configuration and
-exclusive execution (`scripts/benchmark.py`), offline calculations
-(`benchmarks/analysis.py`), CSV/JSON/graph export (`benchmarks/report.py`),
-durable result/artifact storage (`cloudops/benchmark_results.py`), protected
-API routes (`cloudops/backend/service.py`) and local Floci publishing
-(`scripts/publish_benchmarks.py`). The retained pilot has 166 measured HTTP
-200 requests and actual raw artifacts; its API import and local-S3 byte/hash
-check passed in `evidence/phase10-pilot-import.json`.
+All 63 primary cells passed offline raw-evidence validation. The 70 retained
+attempts include six failures or interruptions and one pilot. The populated
+API returned all imports, and 726 archived artifacts matched the local bytes
+and SHA-256 in Floci S3. The three integrated trials attempted 8,770 requests
+with four failures. Each verified autoscaling, new-pod traffic, incident recovery
+and matching local cloud delivery. See the [results guide](docs/benchmark-results-guide.md).
 
-The new Phase 10 routing, scaling, monitoring and security regression artifacts
-pass 18, 13, 40 and 7 checks respectively. The benchmark-storage artifact
-passes nine checks, including actual Linux containment, manager replacement
-persistence, authenticated CSV readback, safe attachment behavior, and the
-manager/router liveness plus restricted-Floci-PSA checks noted above. These
-gates strengthen the functional/storage baseline but do not turn the pilot
-into the required experiments A–D. No comparison claim is made. The following
-gates remain pending: fixed/HPA/custom repeated
-scaling, RR/least/adaptive repeated routing, native/custom matched healing,
-failure-under-load and complete integrated benchmark runs; three repetitions
-where feasible; CSV summary/comparison exports; graph files; final dashboard
-inspection with populated results; and final archive/viewer checks for the
-collection. Metric definitions and formulas are in `benchmarks/analysis.py`,
-`benchmarks/report.py` and `docs/benchmark-methodology.md`; no values are
-invented for unavailable p95/p99, coverage, recovery or resource observations.
+## Phase 11 verification
 
-## Phase 11 non-checkbox gates
+| Gate | Evidence | Status |
+| --- | --- | --- |
+| Populated dashboard and artifact inspection | `evidence/phase11-browser-verification.json` | Completed and verified |
+| Local Windows stop/start and persisted state | `evidence/phase11-lifecycle.json` | Completed and verified |
+| Clean checkout, pinned setup and raw byte hashes | `evidence/phase11-clean-checkout.json` | Completed and verified |
+| Python and frontend regressions | `evidence/phase11-unit-tests.xml` with 220 passed and one Windows symlink skip, six frontend tests and production build | Completed and verified |
+| Final actual routing, scaling, monitoring and TLS/RBAC regressions | Phase 11 regression JSON under evidence/ | Completed and verified |
+| Final healthy demonstration baseline | phase11-final-state.json | Completed and verified |
 
-| Gate | Implementation / evidence | Status |
-|---|---|---|
-| Final dashboard visual/functional inspection | Phase 8/9 screenshots and browser evidence cover the existing pages; the new populated evaluation page has not been inspected | Pending |
-| Security and reliability audit | Source review, RBAC/HTTP checks, `tests/test_backend.py`, `tests/test_local_cloud.py`, `phase9-security-regression.json`, `phase10-security-regression.json`, `phase10-benchmark-storage.json` | Completed for existing core/Floci/benchmark boundaries; benchmark-populated UI and final lifecycle recheck pending |
-| Windows setup/start/stop/cleanup automation | `scripts/Setup.ps1`, `Start-CloudOps.ps1`, `Stop-CloudOps.ps1`, `Cleanup.ps1`, `docs/operations.md`, `docs/platform-lifecycle.md` | Implemented but not verified by a clean final lifecycle run |
-| Restart persistence | Store/PVC and manager replacement are evidenced in Phase 5–9; benchmark store has restart-focused tests and pilot import | Implemented and partially verified; final service restart with imported benchmark/artifact readback pending |
-| Technical documentation | README, PROJECT_SPEC, PROJECT_STATUS, AGENTS, architecture/operations/backend/benchmark docs | Implemented; final status synchronization and populated benchmark results documentation pending |
-| GitHub finalization | Existing private repository metadata and repository files are present | Pending final review, commit, push and recorded final hash |
-| Final regression and safe restoration | Prior phase regressions and final-state evidence exist; no post-Phase-10 final regression/lifecycle artifact was read | Pending |
+## Technical limits
 
-## Explicit security, environment and optional limits
-
-- The project is local-only: kind, Docker Desktop/WSL2, local Prometheus,
-  Metrics Server and local Floci. No real AWS endpoint or credential is
-  accepted by the tested SDK boundary. This does not claim public-cloud
-  compatibility.
-- `phase10-infra-readonly.json` records zero NetworkPolicies, zero resource
-  quotas and zero LimitRanges. Exact endpoint/redirect/profile/proxy guards
-  remain the tested Floci boundary; kindnet egress isolation is not claimed.
-- The earlier `phase10-infra-readonly.json` source finding said manager/router
-  liveness probes were absent; the later `phase10-benchmark-storage.json`
-  runtime/source check verifies both readiness and liveness, so that finding is
-  historical rather than a current gap.
-- The earlier read-only snapshot also reported no restricted Pod Security label
-  on Floci; the later storage artifact verifies the restricted Floci PSA gate.
-- Local SQLite/PVC persistence is single-writer and local. Backups restore
-  validated management policy state, not Secrets, environment variables,
-  arbitrary manifests, disk images or disaster-recovery storage.
-- Logs/SNS delivery is at-least-once; emulator log ordering behavior and
-  bounded application log tails are documented. The SQS consumer is
-  notification-only and never performs core remediation.
-- The laptop/VM is shared and resource constrained. The local sample is
-  bounded to four replicas; no laptop-level HA, cost-saving, safe-resize or
-  general zero-loss claim is made.
-- Academic report, presentation and video deliverables are explicitly outside
-  the technical repository scope and remain deferred.
-
-## Required completion order
-
-1. Run the sequential benchmark matrix with matched resets, native/custom
-   executor isolation and at least three repetitions where feasible.
-2. Generate and retain validated CSV/JSON/graph artifacts, including failed,
-   interrupted and censored attempts, then verify API detail/list/readback and
-   local-S3 byte/hash equality for the collection.
-3. Inspect the populated dashboard at desktop/mobile sizes and check browser
-   console/API errors, graph nulls, artifact links and empty/error states.
-4. Retain the verified manager/router probes and restricted Floci PSA state;
-   complete the safe Windows lifecycle/restart/clean-checkout verification.
-5. Run the final regression suite and final-state audit, restore fixed-two /
-   adaptive / healing-enabled / testing-disabled safe state, review status and
-   secrets, then commit and push only the verified milestone.
-
-**Audit conclusion:** Phases 1–9 core, dashboard and local Floci contracts
-have strong retained implementation/runtime evidence. Phase 10 now has actual
-functional regression/storage gates, a pilot API import and all-pilot-artifact
-archive byte/hash proof, but not the required repeated comparative benchmark
-evidence or populated final evaluation proof. Therefore the repository is not
-yet entitled to a final-completion claim.
+The three kind nodes share a laptop and Docker VM. SQLite, S3 emulation and
+the PVCs remain local. Default kindnet has no verified egress policy. The
+Floci SDK uses guarded allowlisted local endpoints. Local-path storage
+requests do not enforce quotas. Independent run conditions, coverage gaps
+and the post-restart Floci cap change constrain comparative interpretation.

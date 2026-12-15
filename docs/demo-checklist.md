@@ -1,8 +1,8 @@
 # Technical demonstration checklist
 
 This is an operator runbook, not an academic report or a recording script.
-Phases 10–11 remain in progress until the actual matrix, browser, lifecycle and
-final audit gates pass. Do not run interactive workload/fault controls while the
+Phases 10–11 are complete: the actual matrix, browser, lifecycle and final audit
+gates have passed. Do not run interactive workload/fault controls while the
 sequential benchmark matrix owns the platform.
 
 1. From this checkout run `python -m scripts.platform check` using the repository
@@ -38,6 +38,6 @@ sequential benchmark matrix owns the platform.
    or use `.\scripts\Stop-CloudOps.ps1` for the owned persistent stop path.
 
 The populated Evaluation inspection, complete integrated Locust/browser proof,
-stop/start persistence and final clean-checkout gates require their own saved
-evidence before this checklist can be called fully verified. Consult
-`PROJECT_STATUS.md` and `FINAL_PROJECT_AUDIT.md` for actual status.
+stop/start persistence and final clean-checkout gates are covered by saved
+evidence. Consult `PROJECT_STATUS.md` and `FINAL_PROJECT_AUDIT.md` for the
+current verification record.

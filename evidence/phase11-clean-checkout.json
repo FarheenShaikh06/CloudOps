@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "verified_revision": "7f1a8c76796ca4f112c0687e8959bdb8d504dd82",
+  "pinned_setup": true,
+  "benchmark_dependencies": true,
+  "python_dependency_check": true,
+  "clean_production_build": true,
+  "frontend_tests_passed": 6,
+  "raw_artifact_sha256_matches": 726,
+  "raw_artifact_bytes": 67841559,
+  "checkout_source_and_artifacts_unchanged": true,
+  "expected_setup_receipts": [
+    {
+      "command": "setup",
+      "startedAt": "2026-12-15T18:09:36.407633+00:00",
+      "passed": true,
+      "finishedAt": "2026-12-15T18:11:44.095825+00:00"
+    },
+    {
+      "command": "install-tools",
+      "startedAt": "2026-12-15T18:11:44.345366+00:00",
+      "passed": true,
+      "finishedAt": "2026-12-15T18:11:49.340697+00:00"
+    }
+  ],
+  "excluded_project_credentials_and_work_files": true
+}
