@@ -30,6 +30,18 @@ unchanged. Results live under `results/benchmarks/<run-id>/` and include the run
 manifest, request CSV, telemetry JSONL, Locust exports, summary JSON and artifact
 hashes.
 
+
+Use `python -m scripts.benchmark_matrix --one` to run the first incomplete trial
+and pause after its success and cleanup. Review, commit and push the trial's
+artifact directory before invoking the command again. A failed acceptance check
+stops execution for diagnosis and leaves its measurements available.
+
+The resumed healing and integrated measurements follow the Dec 15 host restart.
+The persisted Floci workload did not fit the earlier 64 MiB cap, so the resumed
+runs use a 128 MiB cap on the same single-replica Floci deployment and persistent volume. The
+CloudOps runtime images and the Locust workload protocol remain fixed across
+this checkpoint. Treat shared-VM resource comparisons across it accordingly.
+
 ## Current load stages
 
 The authoritative stage schedule is the one in `scripts/benchmark.py`, not an older
