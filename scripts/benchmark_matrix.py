@@ -39,6 +39,8 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--only',choices=['scaling','routing','healing','integrated'])
     parser.add_argument('--repetitions',type=int,default=3,choices=[3])
+    parser.add_argument('--one',action='store_true',
+                        help='Run one incomplete trial successfully, then pause.')
     args=parser.parse_args()
     for gate in ('routing','scaling','monitoring','security'):
         path=ROOT/f'evidence/phase10-{gate}-regression.json'
@@ -58,7 +60,7 @@ def main():
                     raise RuntimeError('Retained integrated run has failed acceptance checks: '+report['id'])
                 if item[0]=='healing' and report.get('validation',{}).get('healing',{}).get('passed') is not True:
                     raise RuntimeError('Retained healing run has failed actual fault/incident checks: '+report['id'])
-                if (ROOT/'work/benchmarks.pause-after-trial').exists():
+                if args.one or (ROOT/'work/benchmarks.pause-after-trial').exists():
                     write_json(ROOT/'work/benchmark-matrix.json',{'state':'paused','at':utc(),'complete':sum(completed(reports(),i) for i in selected),'planned':len(selected)})
                     return
             write_json(ROOT/'work/benchmark-matrix.json',{'state':'completed','at':utc(),'complete':sum(completed(reports(),i) for i in selected),'planned':len(selected)})

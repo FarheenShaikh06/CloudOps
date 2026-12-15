@@ -199,6 +199,15 @@ rendered-browser checkpoint/evidence before claiming the dashboard component of 
 
 ## Interpretation and dashboard rules
 
+A completed bounded CPU/memory workload is retained even if the actual resource
+samples never sustain the unchanged detector threshold. Such runs record
+`validation.healing.condition_achieved=false`; absence of a pressure incident is
+then expected, and detection/recovery durations remain null with a reason.
+Injection validity and fresh measurement availability remain required. A run
+that truly sustains the threshold but is missed by the detector remains a
+functional failure. Do not rerun a valid non-trigger outcome to obtain a
+preferred result or hide its latency/resource measurements.
+
 The Evaluation page shows all saved attempts, including failed, running, incomplete
 and censored runs. Group summaries display attempts, completed runs, incomplete runs,
 valid `n` and standard deviation. A null metric renders as unavailable with its

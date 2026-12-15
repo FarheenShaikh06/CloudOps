@@ -18,7 +18,7 @@ def trial(mode='unhealthy', native=False):
     fault = {'mode': mode, 'requested_at': instant(30), 'elapsed_seconds': 30, 'deployment_uid': 'dep'}
     if mode == 'bad_rollout':
         fault.update(missing_local_image='cloudops-invalid:benchmark-fixture', applied_at=instant(31),
-                     rollback_enabled=not native)
+                     rollback_enabled=not native,patch_receipt={'deployment_uid':'dep','container':'sample','image':'cloudops-invalid:benchmark-fixture','image_pull_policy':'Never'})
     else:
         fault.update(pod='sample', pod_uid='target')
         if mode.endswith('_pressure'):
@@ -180,6 +180,17 @@ def test_assisted_rollout_needs_the_verified_template_digest():
     assert recovery_evidence(report)[1]['recovery_seconds'] is None
 
 
+def test_kubelet_event_proves_exact_bad_image_even_when_host_clock_differs():
+    value=trial('bad_rollout',native=True);value['fault'].pop('patch_receipt')
+    value['fault'].update(applied_at=instant(29),operator_restore_at=instant(123),automatic_recovery_censored_at_seconds=90)
+    child=incident(2,kind='configuration_failure',uid='child',detected=55)
+    child['data']['evidence']={'events':[{'reason':'ErrImageNeverPull','message':'Container image "cloudops-invalid:benchmark-fixture" is not present with pull policy of Never'}]}
+    value['events']['incidents']=[child,incident(kind='unhealthy_deployment',uid='dep',detected=80)]
+    assert recovery_evidence(value)[0]['protocol_passed']
+    child['data']['evidence']['events'][0]['message']='Another image failed'
+    assert not recovery_evidence(value)[0]['protocol_passed']
+
+
 @pytest.mark.parametrize('mode', ['cpu_pressure', 'memory_pressure'])
 def test_pressure_requires_checked_ownership_exit_and_fresh_threshold_incident(mode):
     report = trial(mode)
@@ -215,6 +226,15 @@ def test_independent_pressure_samples_can_reveal_a_detector_miss(tmp_path):
     report['validation'].update(pressure_samples=samples, pressure_exec_exit_code=0)
     evidence, metrics = recovery_evidence(report)
     assert evidence['protocol_passed'] and not evidence['passed']
+    assert metrics['failure_detection_seconds'] is None and metrics['recovery_seconds'] is None
+
+
+def test_completed_pressure_workload_below_sustained_threshold_is_retained():
+    value=trial('cpu_pressure',native=True)
+    value['validation'].update(pressure_exec_exit_code=0,pressure_samples={instant(40):.67,instant(55):1.0,instant(70):.78,instant(85):.89,instant(100):.54})
+    evidence,metrics=recovery_evidence(value)
+    assert evidence['protocol_passed'] and evidence['passed']
+    assert evidence['condition_achieved'] is False and evidence['not_applicable_reason']
     assert metrics['failure_detection_seconds'] is None and metrics['recovery_seconds'] is None
 
 

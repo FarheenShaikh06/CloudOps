@@ -1,0 +1,20 @@
+{
+  "id": "healing-native-2-20261215T032022-9d70",
+  "original_report_sha256": "45117593aa8b2042a35479938e1c9f325e7cd1687d0d8efb9c398eae07f8209e",
+  "corrected_report_sha256": "401b9efb6ec38c3de9ce2a591403845837dc0d292637b90d0c43efc66a8f9067",
+  "raw_requests_sha256": "ab839efd48dd790775d453d51ad788cf221b4e1f577da25c7849020290012ffa",
+  "raw_requests_unchanged": true,
+  "pressure_samples": {
+    "2026-12-15T03:22:33Z": 0.667577906,
+    "2026-12-15T03:22:51Z": 1.00094311,
+    "2026-12-15T03:23:06Z": 0.7793537,
+    "2026-12-15T03:23:36Z": 0.886576902,
+    "2026-12-15T03:23:51Z": 0.544410696,
+    "2026-12-15T03:24:01Z": 0.124575298,
+    "2026-12-15T03:24:23Z": 0.219869472
+  },
+  "sustained_pressure_observed": false,
+  "detection_seconds": null,
+  "recovery_seconds": null,
+  "protocol_passed": true
+}

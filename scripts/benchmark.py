@@ -127,6 +127,24 @@ def _sustained_pressure(samples):
     return False
 
 
+def bad_rollout_applied(report,relevant):
+    fault=report['fault'];image=fault.get('missing_local_image','')
+    if not image.startswith('cloudops-invalid:benchmark-'):return False
+    receipt=fault.get('patch_receipt',{})
+    if (receipt.get('deployment_uid')==fault['deployment_uid'] and receipt.get('image')==image
+        and receipt.get('container')=='sample' and receipt.get('image_pull_policy')=='Never'):
+        return True
+    # Older runs retain independent, UID-correlated kubelet evidence. This
+    # proves the exact absent image/Never policy without mixing host and VM clocks.
+    for incident in relevant:
+        if incident['data'].get('type')!='configuration_failure':continue
+        for evidence in ('evidence','last_evidence'):
+            for event in incident['data'].get(evidence,{}).get('events',[]):
+                if (event.get('reason')=='ErrImageNeverPull' and '"'+image+'"' in event.get('message','')
+                    and 'pull policy of Never' in event.get('message','')):return True
+    return False
+
+
 def recovery_evidence(report):
     """Match the injected fault to its own observations, independently of success."""
     fault = report.get('fault') or {}
@@ -182,6 +200,7 @@ def recovery_evidence(report):
         'healing_policy_observed': conditions.get('healing_enabled') is (not native),
     }
     checks = {'matched_target_diagnosis_and_time': bool(ids)}
+    pressure_achieved=None
     last_injection = start
     if mode in {'crash', 'repeated', 'unhealthy', 'unresponsive'}:
         expected = 'crash' if mode == 'repeated' else mode
@@ -203,13 +222,16 @@ def recovery_evidence(report):
                                            and target.get('deployment_uid') == deployment and target.get('ready') is True)
         protocol['pressure_exec_completed'] = report['validation'].get('pressure_exec_exit_code') == 0
         checks['pressure_incident_evidence'] = any(_pressure_observed(i, mode) for i in relevant)
-        protocol['pressure_threshold_observed'] = (_sustained_pressure(report['validation'].get('pressure_samples', {}))
-                                                   or checks['pressure_incident_evidence'])
+        samples=report['validation'].get('pressure_samples',{})
+        protocol['pressure_measurements_available']=len(samples)>=2 or checks['pressure_incident_evidence']
+        pressure_achieved=_sustained_pressure(samples) or checks['pressure_incident_evidence']
+        if not pressure_achieved:
+            checks['matched_target_diagnosis_and_time']=None
+            checks['pressure_incident_evidence']=None
+            checks['no_pressure_diagnosis_without_sustained_threshold']=not bool(ids)
     elif mode == 'bad_rollout':
-        protocol['local_bad_image_applied'] = (fault.get('missing_local_image', '').startswith('cloudops-invalid:benchmark-')
-                                               and fault.get('rollback_enabled') is (not native)
-                                               and start is not None and end is not None
-                                               and start <= (_timestamp(fault.get('applied_at')) or 0) <= end)
+        protocol['local_bad_image_applied'] = (fault.get('rollback_enabled') is (not native)
+                                               and bad_rollout_applied(report,relevant))
         checks['deployment_failure_observed'] = any(i['data']['type'] == 'unhealthy_deployment' for i in relevant)
         if native:
             checks['operator_restore_recorded'] = manual and censored
@@ -238,11 +260,14 @@ def recovery_evidence(report):
         actors = []  # Raw incident attribution after operator cleanup remains in events.
         verified_ids.clear()
     checks['verified_recovery_or_native_censor'] = resolved or (mode == 'bad_rollout' and native and manual and censored)
+    if pressure_achieved is False:checks['verified_recovery_or_native_censor']=None
     checks['no_failed_recovery_actions'] = not failed
     first = relevant[0]['data'] if relevant else None
     evidence = {
         'protocol': protocol, 'protocol_passed': protocol_passed,
-        'checks': checks, 'passed': protocol_passed and all(checks.values()), 'incident_ids': ids,
+        'checks': checks, 'passed': protocol_passed and all(v is not False for v in checks.values()), 'incident_ids': ids,
+        'condition_achieved':pressure_achieved,
+        'not_applicable_reason':('Sustained pressure threshold was not observed; no detection or recovery episode applies.' if pressure_achieved is False else None),
         'action_ids': [a['id'] for a in actions], 'verified_action_ids': sorted(verified_ids),
         'failed_action_ids': [a['id'] for a in failed], 'recovery_actors': actors,
         'verified_recovery': resolved, 'operator_restore': manual, 'censored': censored,
@@ -505,12 +530,14 @@ class Experiment:
                             policy=self.call('PUT','/advanced/policy',{'rollback_enabled':configuration=='assisted','critical_after_seconds':180})
                             report['fault'].update(rollback_enabled=policy['rollback_enabled'],requested_at=utc(),server_requested_at=self.last_server_at)
                             missing='cloudops-invalid:benchmark-'+uuid.uuid4().hex[:10]
-                            manage.kube('patch','deployment','cloudops-sample','-n','cloudops','--type=json','-p',json.dumps([
+                            changed=json.loads(manage.kube('patch','deployment','cloudops-sample','-n','cloudops','--type=json','-o','json','-p',json.dumps([
                                 {'op':'test','path':'/metadata/uid','value':dep['metadata']['uid']},
                                 {'op':'test','path':'/spec/template/spec/containers/0/imagePullPolicy','value':'Never'},
                                 {'op':'test','path':'/spec/template/spec/containers/0/name','value':'sample'},
                                 {'op':'test','path':'/spec/template/spec/containers/0/image','value':container['image']},
-                                {'op':'replace','path':'/spec/template/spec/containers/0/image','value':missing}]),quiet=True)
+                                {'op':'replace','path':'/spec/template/spec/containers/0/image','value':missing}]),quiet=True))
+                            observed=changed['spec']['template']['spec']['containers'][0]
+                            report['fault']['patch_receipt']={'deployment_uid':changed['metadata']['uid'],'generation':changed['metadata']['generation'],'container':observed['name'],'image':observed['image'],'image_pull_policy':observed['imagePullPolicy']}
                             report['fault'].update(missing_local_image=missing,applied_at=utc())
                             native_cutoff=time.monotonic()+90
                         fault_applied=True

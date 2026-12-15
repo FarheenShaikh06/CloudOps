@@ -1,0 +1,64 @@
+{
+  "run_id": "healing-assisted-3-20261215T035002-4ee5",
+  "matrix_checkpoint": {
+    "state": "running",
+    "next": [
+      "healing",
+      "assisted",
+      3,
+      "crash"
+    ],
+    "at": "2026-12-15T03:49:58.393106+00:00",
+    "complete": 47,
+    "planned": 63
+  },
+  "last_trial_checkpoint": {
+    "run_id": "healing-assisted-3-20261215T035002-4ee5",
+    "scenario": "healing",
+    "configuration": "assisted",
+    "repetition": 3,
+    "elapsed_seconds": 52.8,
+    "planned_seconds": 180,
+    "ready": 2,
+    "desired": 2,
+    "at": "2026-12-15T03:52:15.285647+00:00"
+  },
+  "original_report_sha256": "e206eae03644771f3d00e01d9b8ce728f2ead4785901e27b205a35ef6884cf77",
+  "interrupted_report_sha256": "be99f9d2addb1c0422cac9e23c21b4e29e64fde54b6a9ac33e5a1dc0047f1346",
+  "preserved_files": {
+    "config.json": {
+      "sha256": "60f7e1f4744193b82424bb548aab2c4909904bcf34efcfc995d36436d275f968",
+      "size": 953
+    },
+    "locust_exceptions.csv": {
+      "sha256": "3e73e8f665731ee4e45a6a91202a31b06999f2c53240f14aee2532e0e0b42b09",
+      "size": 31
+    },
+    "locust_failures.csv": {
+      "sha256": "97681f57522edd2a1c4bb59badedf15cee0e30763aecf586edfd8b49187d4d9d",
+      "size": 138
+    },
+    "locust_stats.csv": {
+      "sha256": "7a604186fb8b06a32fe0366e00ffd6d8e66e84241e51ed6cc4a320a07843f73d",
+      "size": 577
+    },
+    "locust_stats_history.csv": {
+      "sha256": "091f6c7e7c7d0b1f5229bc612a2cd05f3c31f0d9bf2cca24fc9e4d8b4d93c1fb",
+      "size": 19228
+    },
+    "requests.csv": {
+      "sha256": "e9abd18a5e806b21d744c91b1e66ccc1d1a62d8a16cbd070c78c1544c799b4a0",
+      "size": 202392
+    },
+    "started.json": {
+      "sha256": "5aca4e261c855948467f857744e78d7aa6ec234bafaeb4138e17c9ecf0d57d43",
+      "size": 120
+    },
+    "telemetry.jsonl": {
+      "sha256": "280a31f00e95420d18bafee700729077b908e9400f5b4af2cf0321a8315920ca",
+      "size": 54418
+    }
+  },
+  "fault_applications_recorded": 1,
+  "finished_receipt_present": false
+}

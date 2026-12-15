@@ -1,0 +1,519 @@
+{
+  "observed_at": "2026-12-15T03:46:38.220951+00:00",
+  "scope": "Saved local evidence inventory; no new live verification or performance claim",
+  "completed_primary_cells": 46,
+  "required_primary_cells": 63,
+  "attempt_status_counts": {
+    "completed": 47,
+    "interrupted": 1,
+    "running": 1,
+    "failed": 1
+  },
+  "completed_by_scenario": {
+    "scaling": 9,
+    "routing": 9,
+    "healing": 28,
+    "integrated": 0
+  },
+  "retained_attempt_ids": [
+    "healing-assisted-1-20261215T012845-e264",
+    "healing-assisted-1-20261215T013802-46a9",
+    "healing-assisted-1-20261215T015219-8523",
+    "healing-assisted-1-20261215T020157-f70f",
+    "healing-assisted-1-20261215T021124-42ca",
+    "healing-assisted-1-20261215T022132-78a5",
+    "healing-assisted-1-20261215T023256-988a",
+    "healing-assisted-2-20261215T023643-e757",
+    "healing-assisted-2-20261215T024651-14b8",
+    "healing-assisted-2-20261215T025632-dd8f",
+    "healing-assisted-2-20261215T030613-0944",
+    "healing-assisted-2-20261215T031537-3d79",
+    "healing-assisted-2-20261215T032751-34ef",
+    "healing-assisted-2-20261215T033733-3e88",
+    "healing-native-1-20261214T200822-7f14",
+    "healing-native-1-20261215T012402-134f",
+    "healing-native-1-20261215T013321-cc6c",
+    "healing-native-1-20261215T014724-6d54",
+    "healing-native-1-20261215T015700-ebdf",
+    "healing-native-1-20261215T020639-f740",
+    "healing-native-1-20261215T021623-7e34",
+    "healing-native-1-20261215T022616-faa1",
+    "healing-native-2-20261215T024150-9965",
+    "healing-native-2-20261215T025134-ee1d",
+    "healing-native-2-20261215T030133-94e7",
+    "healing-native-2-20261215T031058-307a",
+    "healing-native-2-20261215T032022-9d70",
+    "healing-native-2-20261215T033231-9fe9",
+    "healing-native-2-20261215T034123-fb4b",
+    "healing-native-3-20261215T034513-60f1",
+    "pilot-fixed-1-20261214T130434-f466",
+    "routing-adaptive-1-20261214T193852-fb0c",
+    "routing-adaptive-2-20261214T194716-9e15",
+    "routing-adaptive-3-20261214T195523-f8e4",
+    "routing-least_connections-1-20261214T193448-d2b1",
+    "routing-least_connections-2-20261214T194312-ad04",
+    "routing-least_connections-3-20261214T200402-7bbd",
+    "routing-round_robin-1-20261214T192457-7533",
+    "routing-round_robin-1-20261214T193047-97dc",
+    "routing-round_robin-2-20261214T195121-5b0c",
+    "routing-round_robin-3-20261214T195958-e17c",
+    "scaling-custom-1-20261214T141432-af18",
+    "scaling-custom-2-20261214T142825-c753",
+    "scaling-custom-3-20261214T144200-22d6",
+    "scaling-fixed-1-20261214T140034-2dad",
+    "scaling-fixed-2-20261214T143510-53cb",
+    "scaling-fixed-3-20261214T144850-04dd",
+    "scaling-hpa-1-20261214T140730-6ab3",
+    "scaling-hpa-2-20261214T142121-4d41",
+    "scaling-hpa-3-20261214T145537-e74f"
+  ],
+  "matrix": [
+    {
+      "scenario": "scaling",
+      "configuration": "fixed",
+      "repetition": 1,
+      "fault": null,
+      "completed": true
+    },
+    {
+      "scenario": "scaling",
+      "configuration": "hpa",
+      "repetition": 1,
+      "fault": null,
+      "completed": true
+    },
+    {
+      "scenario": "scaling",
+      "configuration": "custom",
+      "repetition": 1,
+      "fault": null,
+      "completed": true
+    },
+    {
+      "scenario": "scaling",
+      "configuration": "hpa",
+      "repetition": 2,
+      "fault": null,
+      "completed": true
+    },
+    {
+      "scenario": "scaling",
+      "configuration": "custom",
+      "repetition": 2,
+      "fault": null,
+      "completed": true
+    },
+    {
+      "scenario": "scaling",
+      "configuration": "fixed",
+      "repetition": 2,
+      "fault": null,
+      "completed": true
+    },
+    {
+      "scenario": "scaling",
+      "configuration": "custom",
+      "repetition": 3,
+      "fault": null,
+      "completed": true
+    },
+    {
+      "scenario": "scaling",
+      "configuration": "fixed",
+      "repetition": 3,
+      "fault": null,
+      "completed": true
+    },
+    {
+      "scenario": "scaling",
+      "configuration": "hpa",
+      "repetition": 3,
+      "fault": null,
+      "completed": true
+    },
+    {
+      "scenario": "routing",
+      "configuration": "round_robin",
+      "repetition": 1,
+      "fault": null,
+      "completed": true
+    },
+    {
+      "scenario": "routing",
+      "configuration": "least_connections",
+      "repetition": 1,
+      "fault": null,
+      "completed": true
+    },
+    {
+      "scenario": "routing",
+      "configuration": "adaptive",
+      "repetition": 1,
+      "fault": null,
+      "completed": true
+    },
+    {
+      "scenario": "routing",
+      "configuration": "least_connections",
+      "repetition": 2,
+      "fault": null,
+      "completed": true
+    },
+    {
+      "scenario": "routing",
+      "configuration": "adaptive",
+      "repetition": 2,
+      "fault": null,
+      "completed": true
+    },
+    {
+      "scenario": "routing",
+      "configuration": "round_robin",
+      "repetition": 2,
+      "fault": null,
+      "completed": true
+    },
+    {
+      "scenario": "routing",
+      "configuration": "adaptive",
+      "repetition": 3,
+      "fault": null,
+      "completed": true
+    },
+    {
+      "scenario": "routing",
+      "configuration": "round_robin",
+      "repetition": 3,
+      "fault": null,
+      "completed": true
+    },
+    {
+      "scenario": "routing",
+      "configuration": "least_connections",
+      "repetition": 3,
+      "fault": null,
+      "completed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "native",
+      "repetition": 1,
+      "fault": "crash",
+      "completed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "assisted",
+      "repetition": 1,
+      "fault": "crash",
+      "completed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "native",
+      "repetition": 1,
+      "fault": "unresponsive",
+      "completed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "assisted",
+      "repetition": 1,
+      "fault": "unresponsive",
+      "completed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "native",
+      "repetition": 1,
+      "fault": "unhealthy",
+      "completed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "assisted",
+      "repetition": 1,
+      "fault": "unhealthy",
+      "completed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "native",
+      "repetition": 1,
+      "fault": "repeated",
+      "completed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "assisted",
+      "repetition": 1,
+      "fault": "repeated",
+      "completed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "native",
+      "repetition": 1,
+      "fault": "cpu_pressure",
+      "completed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "assisted",
+      "repetition": 1,
+      "fault": "cpu_pressure",
+      "completed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "native",
+      "repetition": 1,
+      "fault": "memory_pressure",
+      "completed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "assisted",
+      "repetition": 1,
+      "fault": "memory_pressure",
+      "completed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "native",
+      "repetition": 1,
+      "fault": "bad_rollout",
+      "completed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "assisted",
+      "repetition": 1,
+      "fault": "bad_rollout",
+      "completed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "assisted",
+      "repetition": 2,
+      "fault": "crash",
+      "completed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "native",
+      "repetition": 2,
+      "fault": "crash",
+      "completed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "assisted",
+      "repetition": 2,
+      "fault": "unresponsive",
+      "completed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "native",
+      "repetition": 2,
+      "fault": "unresponsive",
+      "completed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "assisted",
+      "repetition": 2,
+      "fault": "unhealthy",
+      "completed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "native",
+      "repetition": 2,
+      "fault": "unhealthy",
+      "completed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "assisted",
+      "repetition": 2,
+      "fault": "repeated",
+      "completed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "native",
+      "repetition": 2,
+      "fault": "repeated",
+      "completed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "assisted",
+      "repetition": 2,
+      "fault": "cpu_pressure",
+      "completed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "native",
+      "repetition": 2,
+      "fault": "cpu_pressure",
+      "completed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "assisted",
+      "repetition": 2,
+      "fault": "memory_pressure",
+      "completed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "native",
+      "repetition": 2,
+      "fault": "memory_pressure",
+      "completed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "assisted",
+      "repetition": 2,
+      "fault": "bad_rollout",
+      "completed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "native",
+      "repetition": 2,
+      "fault": "bad_rollout",
+      "completed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "native",
+      "repetition": 3,
+      "fault": "crash",
+      "completed": false
+    },
+    {
+      "scenario": "healing",
+      "configuration": "assisted",
+      "repetition": 3,
+      "fault": "crash",
+      "completed": false
+    },
+    {
+      "scenario": "healing",
+      "configuration": "native",
+      "repetition": 3,
+      "fault": "unresponsive",
+      "completed": false
+    },
+    {
+      "scenario": "healing",
+      "configuration": "assisted",
+      "repetition": 3,
+      "fault": "unresponsive",
+      "completed": false
+    },
+    {
+      "scenario": "healing",
+      "configuration": "native",
+      "repetition": 3,
+      "fault": "unhealthy",
+      "completed": false
+    },
+    {
+      "scenario": "healing",
+      "configuration": "assisted",
+      "repetition": 3,
+      "fault": "unhealthy",
+      "completed": false
+    },
+    {
+      "scenario": "healing",
+      "configuration": "native",
+      "repetition": 3,
+      "fault": "repeated",
+      "completed": false
+    },
+    {
+      "scenario": "healing",
+      "configuration": "assisted",
+      "repetition": 3,
+      "fault": "repeated",
+      "completed": false
+    },
+    {
+      "scenario": "healing",
+      "configuration": "native",
+      "repetition": 3,
+      "fault": "cpu_pressure",
+      "completed": false
+    },
+    {
+      "scenario": "healing",
+      "configuration": "assisted",
+      "repetition": 3,
+      "fault": "cpu_pressure",
+      "completed": false
+    },
+    {
+      "scenario": "healing",
+      "configuration": "native",
+      "repetition": 3,
+      "fault": "memory_pressure",
+      "completed": false
+    },
+    {
+      "scenario": "healing",
+      "configuration": "assisted",
+      "repetition": 3,
+      "fault": "memory_pressure",
+      "completed": false
+    },
+    {
+      "scenario": "healing",
+      "configuration": "native",
+      "repetition": 3,
+      "fault": "bad_rollout",
+      "completed": false
+    },
+    {
+      "scenario": "healing",
+      "configuration": "assisted",
+      "repetition": 3,
+      "fault": "bad_rollout",
+      "completed": false
+    },
+    {
+      "scenario": "integrated",
+      "configuration": "adaptive",
+      "repetition": 1,
+      "fault": null,
+      "completed": false
+    },
+    {
+      "scenario": "integrated",
+      "configuration": "adaptive",
+      "repetition": 2,
+      "fault": null,
+      "completed": false
+    },
+    {
+      "scenario": "integrated",
+      "configuration": "adaptive",
+      "repetition": 3,
+      "fault": null,
+      "completed": false
+    }
+  ],
+  "keepawake": {
+    "pid": 23680,
+    "active": true,
+    "observed_at": "2026-12-15T03:46:34.130988+00:00",
+    "scope": "temporary system idle-sleep prevention; no permanent power changes"
+  }
+}

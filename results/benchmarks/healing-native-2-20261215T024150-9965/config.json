@@ -1,0 +1,22 @@
+{
+  "host": "http://127.0.0.1:18085",
+  "path": "/work?delay_ms=100&cpu_ms=5",
+  "stages": [
+    {
+      "name": "warmup",
+      "seconds": 20,
+      "users": 4
+    },
+    {
+      "name": "failure_under_load",
+      "seconds": 160,
+      "users": 4
+    }
+  ],
+  "warmup_seconds": 20,
+  "wait_seconds": 0.05,
+  "seed": 20261216,
+  "requests_csv": "C:\\Users\\hp\\Documents\\Codex\\2026-12-13\\https-github-com-goharbor-harbor-https\\outputs\\CloudOps\\results\\benchmarks\\healing-native-2-20261215T024150-9965\\requests.csv",
+  "started_json": "C:\\Users\\hp\\Documents\\Codex\\2026-12-13\\https-github-com-goharbor-harbor-https\\outputs\\CloudOps\\results\\benchmarks\\healing-native-2-20261215T024150-9965\\started.json",
+  "finished_json": "C:\\Users\\hp\\Documents\\Codex\\2026-12-13\\https-github-com-goharbor-harbor-https\\outputs\\CloudOps\\results\\benchmarks\\healing-native-2-20261215T024150-9965\\finished.json"
+}

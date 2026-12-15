@@ -1,0 +1,13 @@
+{
+  "id": "healing-native-1-20261215T022616-faa1",
+  "original_report_sha256": "d1ffd6a0ce52a4472e1262e153682ba47787505970c46e1abfb7bfed118fdd3f",
+  "corrected_report_sha256": "de8ddc1621004cdb2ac8144084d22a1f6a5ee59836d239a93dbe22dbc7262cf4",
+  "raw_requests_sha256_before": "f4ae7a82e20313703c1a21e47b14c1f4131013f6cf6ddede1880820c691bf4d9",
+  "raw_requests_sha256_after": "f4ae7a82e20313703c1a21e47b14c1f4131013f6cf6ddede1880820c691bf4d9",
+  "kubelet_incident_id": 82,
+  "verified_image": "cloudops-invalid:benchmark-8c69adb56b",
+  "automatic_recovery_seconds": null,
+  "native_censored_seconds": 90,
+  "protocol_passed": true,
+  "functional_passed": true
+}
