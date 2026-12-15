@@ -19,3 +19,10 @@ def observe(root):
         import psutil
         memory=psutil.virtual_memory();data.update(host_available_bytes=memory.available,host_total_bytes=memory.total)
     return data
+
+
+def matched_worker_placement(pods):
+    """Check the measured two-replica topology used by the primary matrix."""
+    return len(pods) == 2 and {pod.get("node") for pod in pods} == {
+        "cloudops-worker", "cloudops-worker2",
+    }

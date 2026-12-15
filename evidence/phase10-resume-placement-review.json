@@ -1,0 +1,104 @@
+{
+  "validated_complete_cells": 47,
+  "reviewed_attempts": [
+    {
+      "id": "healing-assisted-3-20261215T155830-ae08",
+      "original_report": "result-before-placement-review.json",
+      "original_status": "completed",
+      "comparison_eligible": false,
+      "observed_initial_placement": [
+        {
+          "uid": "e0488e56-32d9-40b1-902b-c780739d4f4a",
+          "node": "cloudops-worker2"
+        },
+        {
+          "uid": "f8043a76-8ded-4d0c-9d09-0dafe33f65b4",
+          "node": "cloudops-worker2"
+        }
+      ],
+      "expected_workers": [
+        "cloudops-worker",
+        "cloudops-worker2"
+      ],
+      "original_report_sha256": "b8cf54b200f428324d41e4abb441ff6629327e81af9839cefdf6ed2102a4544b",
+      "reclassified_report_sha256": "49b6e8766e6ddea63fdac16290d20aa9ffba56713503850988af1222d8293703",
+      "unchanged_raw_artifact_sha256": {
+        "config.json": "e4f6037689d23a934fef4dd6584fb18baf0151b81dfd197f4e9d1b6fdb15f8fb",
+        "finished.json": "62ace51c98f74b9daba78bf09506525f14ac55e62009e92307edc965202c5e01",
+        "locust_exceptions.csv": "3e73e8f665731ee4e45a6a91202a31b06999f2c53240f14aee2532e0e0b42b09",
+        "locust_failures.csv": "aea767dc8530cddc2f14bd8ef2c6c1575a3a46e5e3fbfa045447a8b4ed019563",
+        "locust_stats.csv": "880cd73db1d3aefb5dfff7d74f41dc0ed1091b58e9262a3e2057055345ef8f61",
+        "locust_stats_history.csv": "f2d7bad3d898e4df7fb3b04c61720b47f2db91a34e1eb06ae8711226f826d952",
+        "requests.csv": "75a3a160a2973ad619334fd3e176ef524ec90379e8873bd11b4ff451d02cb5f0",
+        "started.json": "ba53574f873a7ba413634da29212f6e7d8016eb45500ea8e252b51409fdffa75",
+        "telemetry.jsonl": "124b90a5a9862be1cf60cd391532393df105762008016713f4918a47204d979f"
+      }
+    },
+    {
+      "id": "healing-native-3-20261215T160350-0beb",
+      "original_report": "result-before-placement-review.json",
+      "original_status": "completed",
+      "comparison_eligible": false,
+      "observed_initial_placement": [
+        {
+          "uid": "f461c1dc-2f16-4c08-a7a2-c0ae3664b024",
+          "node": "cloudops-worker2"
+        },
+        {
+          "uid": "9beaa117-e012-442b-abf7-2dd508f8c1ef",
+          "node": "cloudops-worker2"
+        }
+      ],
+      "expected_workers": [
+        "cloudops-worker",
+        "cloudops-worker2"
+      ],
+      "original_report_sha256": "a3597f633d4fb348742147c17f73c46979986d10943822201bf8895f158c54a0",
+      "reclassified_report_sha256": "bfe3fd8a120a4a998168f1d428d22fa4db1a23993266c5390909f1c78b3a7797",
+      "unchanged_raw_artifact_sha256": {
+        "config.json": "1d58bd262e716c0f3995c71a0c55726b7f2db5bf329ba3a180e247edf7c02e73",
+        "finished.json": "faf4223c26d160cbf249f70009dd21dbfcc3f6f79384d2546b24fab7b577f351",
+        "locust_exceptions.csv": "3e73e8f665731ee4e45a6a91202a31b06999f2c53240f14aee2532e0e0b42b09",
+        "locust_failures.csv": "004ce1bb95a2d1838301317189057457dca516536e1662853bffc55428e40f38",
+        "locust_stats.csv": "e71e41b7f1b3420a613e477509ee831fe07990fd54b88be5fc8b037d6760c62a",
+        "locust_stats_history.csv": "c8e5337fde19f4434b9737998d30faa573106e1c9795c5343ae2bbee76d51ce2",
+        "requests.csv": "af4a4f12ed899b36280902f68403a70c41e3ff4de9b8b0536bb336f3f5097c1f",
+        "started.json": "707d59efccbae45751ca896adeaa161a502525cc4ae0d254afc6971289f03056",
+        "telemetry.jsonl": "e53d40b82f39b1f5814ba37049ed5b707faaae07c13b5847065e97eb992fa6a0"
+      }
+    },
+    {
+      "id": "healing-assisted-3-20261215T160909-ea71",
+      "original_report": "result-before-placement-review.json",
+      "original_status": "completed",
+      "comparison_eligible": false,
+      "observed_initial_placement": [
+        {
+          "uid": "3c6ecc28-3fe8-4088-8108-895543e35c84",
+          "node": "cloudops-worker2"
+        },
+        {
+          "uid": "b799c6cf-ef55-40b4-8459-886f3419131b",
+          "node": "cloudops-worker2"
+        }
+      ],
+      "expected_workers": [
+        "cloudops-worker",
+        "cloudops-worker2"
+      ],
+      "original_report_sha256": "aac8fe679e602359fb59c2fdb9858dc367e233272f179aab5c07e161fe1bdeda",
+      "reclassified_report_sha256": "8642e334635df6b02a072f3f95635aea1347202eb425308a02cbe747e3895021",
+      "unchanged_raw_artifact_sha256": {
+        "config.json": "dc9c987f92905c2956dabd4042765bda749182b6185bd6f77790ad4bcb9a6c57",
+        "finished.json": "9a497274ab6739e494c3973cbbc203f15a234c297fe13e46a73de8edd4a27312",
+        "locust_exceptions.csv": "3e73e8f665731ee4e45a6a91202a31b06999f2c53240f14aee2532e0e0b42b09",
+        "locust_failures.csv": "ce26d14ef2c80bf0eff7b2c655988ae80e7f6ee16f0bef1f835b48284b659f64",
+        "locust_stats.csv": "3dcbc2489a3a7ca5daaaf39e8e872737752708cdb54e2e030518036708584467",
+        "locust_stats_history.csv": "f4afb587543bea6de7212db83dc9accdcd03a67983554ac28b5d1a09efa100c5",
+        "requests.csv": "6b7d7e310b40294908d4a7b7cbeb0051b0f0f5815be786260dd2e414f7989243",
+        "started.json": "b9f3ad15251df886d4057d1bc2c649f6d2bc8c68e6079f2988d798b661b643b6",
+        "telemetry.jsonl": "1a71a7981f94756251517fa42cad92f5fb35632578253b43317593211da5a2e6"
+      }
+    }
+  ]
+}

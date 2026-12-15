@@ -7,6 +7,7 @@ import math
 from pathlib import Path
 
 from benchmarks.analysis import calculate
+from benchmarks.environment import matched_worker_placement
 
 
 def validate_run(directory):
@@ -44,7 +45,7 @@ def validate_run(directory):
             successes=[r for r in rows if r['success']=='1']
             check('Every successful request has actual pod UID and expected strategy',bool(successes) and all(r.get('backend_uid') not in {None,'','none'} and r.get('routing_strategy')==strategy for r in successes))
             pods=report['conditions']['initial_pods']
-            check('Matched two-pod start spans both workers',len(pods)==2 and {p['node'] for p in pods}=={'cloudops-worker','cloudops-worker2'})
+            check('Matched two-pod start spans both workers',matched_worker_placement(pods))
             check('Immutable runtime image identities were captured',bool(report['conditions'].get('runtime_image_ids')))
         if report['scenario'] in {'healing','integrated'}:
             block=report['validation'].get(report['scenario'],{})

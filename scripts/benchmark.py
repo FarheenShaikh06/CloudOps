@@ -21,7 +21,7 @@ import httpx
 from scripts import manage
 from scripts.runtime_support import admin_token,tunnel
 from benchmarks.analysis import calculate
-from benchmarks.environment import observe
+from benchmarks.environment import matched_worker_placement, observe
 
 RESULTS=ROOT/'results/benchmarks'
 RESTORE_PLAN=manage.WORK/'benchmark-template-restore.json'
@@ -131,6 +131,18 @@ def bad_rollout_applied(report,relevant):
     fault=report['fault'];image=fault.get('missing_local_image','')
     if not image.startswith('cloudops-invalid:benchmark-'):return False
     receipt=fault.get('patch_receipt',{})
+    load = report['conditions']['load']
+    active_end = sum(stage['seconds'] for stage in load['stages'] if stage['name'] != 'quiet')
+    applied_elapsed = receipt.get('elapsed_seconds')
+    if applied_elapsed is None:
+        # Historical reports saved both of these timestamps on the Locust host.
+        started = _timestamp(report.get('workload_started_at'))
+        applied = _timestamp(fault.get('applied_at'))
+        if started is None or applied is None:
+            return False
+        applied_elapsed = applied - started
+    if not load['warmup_seconds'] <= applied_elapsed < active_end:
+        return False
     if (receipt.get('deployment_uid')==fault['deployment_uid'] and receipt.get('image')==image
         and receipt.get('container')=='sample' and receipt.get('image_pull_policy')=='Never'):
         return True
@@ -331,6 +343,48 @@ class Experiment:
                 and len(pods)==len(routed)==count and routed=={p['uid'] for p in pods if p['ready']}
                 and data['active_incidents']==0)
         return data if stable else None
+    def matched_baseline(self, data):
+        """Repair one misplaced replica before measurement, using a UID-bound eviction."""
+        infrastructure = data['infrastructure']
+        pods = infrastructure['pods']
+        if matched_worker_placement(pods):
+            return data, None
+        if len(pods) != 2 or len({p['node'] for p in pods}) != 1:
+            raise RuntimeError('Unexpected sample topology; refusing placement repair')
+        pod = min(pods, key=lambda entry: entry['name'])
+        if pod['node'] not in {'cloudops-worker', 'cloudops-worker2'}:
+            raise RuntimeError('Neither sample replica is on an expected worker')
+        self.check_pod(pod['name'], pod['uid'], infrastructure['deployment']['uid'])
+        eviction = {
+            'apiVersion': 'policy/v1', 'kind': 'Eviction',
+            'metadata': {'name': pod['name'], 'namespace': 'cloudops'},
+            'deleteOptions': {'preconditions': {'uid': pod['uid']}},
+        }
+        uri = '/api/v1/namespaces/cloudops/pods/' + pod['name'] + '/eviction'
+        subprocess.run([*manage.KUBE, 'create', '--raw', uri, '-f', '-'],
+                       input=json.dumps(eviction), text=True, capture_output=True,
+                       cwd=ROOT, timeout=40, check=True)
+
+        def observe_spread():
+            baseline = self.baseline()
+            if baseline and matched_worker_placement(baseline['infrastructure']['pods']):
+                return baseline
+            return None
+
+        self.wait(observe_spread, 120)
+        # Expire pretrial traffic and reset router counters after the replacement.
+        time.sleep(40)
+        self.reset_routing_observations()
+        return self.wait(observe_spread, 70), {
+            'evicted_uid': pod['uid'], 'previous_node': pod['node'], 'observed_at': utc(),
+        }
+
+    def reset_routing_observations(self):
+        receipt = httpx.post(self.router_url + '/admin/reset-observations',
+                             headers={'X-CloudOps-Token': self.token}, trust_env=False, timeout=10)
+        receipt.raise_for_status()
+        self.routing_reset = receipt.json()
+
     def policy(self,mode='fixed',**kwargs):return self.call('PUT','/scaling',{'mode':mode,**POLICY,**kwargs})
     def prepare(self,scenario,configuration):
         if RESTORE_PLAN.exists():
@@ -351,8 +405,7 @@ class Experiment:
         # Old 30s Prometheus rates/EWMA expire; no historical records are erased.
         quiet_until=time.monotonic()+(8 if scenario=='pilot' else 40)
         while time.monotonic()<quiet_until:time.sleep(2)
-        receipt=httpx.post(self.router_url+'/admin/reset-observations',headers={'X-CloudOps-Token':self.token},trust_env=False,timeout=10)
-        receipt.raise_for_status();self.routing_reset=receipt.json()
+        self.reset_routing_observations()
         return self.wait(self.baseline,90)
 
     def snapshot(self,elapsed):
@@ -441,7 +494,10 @@ class Experiment:
                 self.call('POST','/tests/window',{'enabled':True,'confirm':True,'duration_seconds':300})
                 self.wait(self.baseline,90)
             if scenario in {'scaling','integrated'}:self.policy(configuration if scenario=='scaling' else 'custom')
-            actual_baseline=self.wait(self.baseline,90)
+            actual_baseline, placement_repair = self.matched_baseline(self.wait(self.baseline,90))
+            report['conditions']['routing_reset'] = self.routing_reset
+            if placement_repair:
+                report['conditions']['placement_repair'] = placement_repair
             report['conditions']['initial_pods']=actual_baseline['infrastructure']['pods']
             report['conditions']['initial_deployment']=actual_baseline['infrastructure']['deployment']
             if actual_baseline['healing_enabled']!=report['conditions']['healing_enabled']:
@@ -459,7 +515,7 @@ class Experiment:
             if scenario=='routing':
                 # Real bounded CPU contention on one known owned pod creates
                 # heterogeneous service times without invented per-pod metrics.
-                pod=next(p for p in before['infrastructure']['pods'] if p['node']=='cloudops-worker')
+                pod=next(p for p in actual_baseline['infrastructure']['pods'] if p['node']=='cloudops-worker')
                 self.check_pod(pod['name'],pod['uid'])
                 code='import hashlib,time,json; started=time.monotonic(); end=started+145; value=b"cloudops-conditioning"\nprint(json.dumps({"stage":"started","at":time.time()}),flush=True)\nwhile time.monotonic()<end: value=hashlib.sha256(value).digest()\nprint(json.dumps({"stage":"finished","at":time.time(),"elapsed_seconds":time.monotonic()-started}),flush=True)'
                 conditioning_started=time.monotonic()
@@ -537,7 +593,7 @@ class Experiment:
                                 {'op':'test','path':'/spec/template/spec/containers/0/image','value':container['image']},
                                 {'op':'replace','path':'/spec/template/spec/containers/0/image','value':missing}]),quiet=True))
                             observed=changed['spec']['template']['spec']['containers'][0]
-                            report['fault']['patch_receipt']={'deployment_uid':changed['metadata']['uid'],'generation':changed['metadata']['generation'],'container':observed['name'],'image':observed['image'],'image_pull_policy':observed['imagePullPolicy']}
+                            report['fault']['patch_receipt']={'deployment_uid':changed['metadata']['uid'],'generation':changed['metadata']['generation'],'container':observed['name'],'image':observed['image'],'image_pull_policy':observed['imagePullPolicy'],'elapsed_seconds':time.time()-start_epoch}
                             report['fault'].update(missing_local_image=missing,applied_at=utc())
                             native_cutoff=time.monotonic()+90
                         fault_applied=True

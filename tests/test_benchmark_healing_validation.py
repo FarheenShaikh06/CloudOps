@@ -28,7 +28,7 @@ def trial(mode='unhealthy', native=False):
                               'pod': 'sample', 'pod_uid': 'target', 'status': 'applied', 'applied_at': instant(31)}]
     return {
         'scenario': 'healing', 'configuration': ('native_' if native else 'assisted_') + mode,
-        'status': 'completed', 'ended_at': instant(181), 'fault': fault, 'limitations': [],
+        'status': 'completed', 'workload_started_at': instant(0), 'ended_at': instant(181), 'fault': fault, 'limitations': [],
         'conditions': {'healing_enabled': not native, 'initial_deployment': {'uid': 'dep'},
                        'initial_pods': [{'uid': 'target'}, {'uid': 'second'}],
                        'load': {'warmup_seconds': 20, 'stages': [{'name': 'warmup', 'seconds': 20},
@@ -282,3 +282,11 @@ def test_interrupted_preflight_is_importable_without_a_measurement(tmp_path, mon
     saved = validate_report(json.loads(next(tmp_path.glob('*/result.json')).read_text(encoding='utf-8')))
     assert saved['status'] == 'interrupted' and saved['configuration'] == 'native_crash'
     assert not saved['validation']['experiment_started'] and not saved['metrics']
+
+
+
+def test_rollout_patch_receipt_must_be_inside_active_workload():
+    report = trial('bad_rollout')
+    report['fault']['patch_receipt']['elapsed_seconds'] = 181
+    evidence, _ = recovery_evidence(report)
+    assert not evidence['protocol']['local_bad_image_applied']

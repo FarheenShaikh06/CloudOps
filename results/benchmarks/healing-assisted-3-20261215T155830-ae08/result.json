@@ -6,7 +6,7 @@
   "repetition": 3,
   "started_at": "2026-12-15T15:59:11.233485+00:00",
   "ended_at": "2026-12-15T16:02:42.885337+00:00",
-  "status": "completed",
+  "status": "failed",
   "duration_seconds": 160,
   "conditions": {
     "protocol_version": "cloudops-laptop-v2-recovery-evidence",
@@ -194,7 +194,8 @@
   "limitations": [
     "Single laptop/shared Docker VM; closed-loop users provide matched concurrency, not a fixed offered request arrival rate.",
     "Availability is sampled /identity success, distinct from workload request success and Kubernetes readiness.",
-    "CPU/memory integrals use fresh application-pod observations only; gaps retain explicit coverage."
+    "CPU/memory integrals use fresh application-pod observations only; gaps retain explicit coverage.",
+    "The full measured attempt is retained with its original functional results. It is excluded from matched comparisons because the starting replicas did not span both workers."
   ],
   "metrics": {
     "requests": 3383,
@@ -1387,7 +1388,26 @@
     },
     "incident_ids": [
       110
-    ]
+    ],
+    "placement_review": {
+      "original_report": "result-before-placement-review.json",
+      "original_status": "completed",
+      "comparison_eligible": false,
+      "observed_initial_placement": [
+        {
+          "uid": "e0488e56-32d9-40b1-902b-c780739d4f4a",
+          "node": "cloudops-worker2"
+        },
+        {
+          "uid": "f8043a76-8ded-4d0c-9d09-0dafe33f65b4",
+          "node": "cloudops-worker2"
+        }
+      ],
+      "expected_workers": [
+        "cloudops-worker",
+        "cloudops-worker2"
+      ]
+    }
   },
   "workload_started_at": "2026-12-15T15:59:37.234992+00:00",
   "fault": {
@@ -1861,5 +1881,6 @@
     "locust_requests": 3815,
     "locust_failures": 2
   },
-  "server_ended_at": "2026-12-15T16:02:43.406310+00:00"
+  "server_ended_at": "2026-12-15T16:02:43.406310+00:00",
+  "error": "Trial placement protocol failed: both starting replicas ran on one worker."
 }

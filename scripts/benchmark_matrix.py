@@ -2,6 +2,7 @@
 import argparse
 import json
 from pathlib import Path
+from benchmarks.environment import matched_worker_placement
 from scripts.benchmark import Experiment,RESULTS,ROOT,exclusive,utc,write_json
 
 FAULTS=('crash','unresponsive','unhealthy','repeated','cpu_pressure','memory_pressure','bad_rollout')
@@ -31,6 +32,7 @@ def completed(rows,item):
     expected=configuration+'_'+fault if scenario=='healing' else configuration
     return any(r['scenario']==scenario and r['configuration']==expected and r['repetition']==repetition
                and r['status']=='completed' and not r.get('cleanup_error')
+               and matched_worker_placement(r.get('conditions', {}).get('initial_pods', []))
                and (scenario!='healing' or r.get('validation',{}).get('healing',{}).get('protocol_passed') is True)
                and (scenario!='integrated' or r.get('validation',{}).get('integrated',{}).get('protocol_passed') is True) for r in rows)
 
