@@ -121,3 +121,47 @@ events, telemetry and raw evidence. A `not_run` state means no readable run
 report was found; parser warnings identify malformed reports without hiding
 the attempt from `runs.csv`. Rerunning the command refreshes only derived
 root exports. It never mutates a cluster or the retained per-run evidence.
+
+## Measured matrix results
+
+Offline validation reproduced the request and resource calculations for all
+63 primary cells. The collection includes 64 completed attempts (including
+the pilot), four failed attempts and two interrupted attempts. It includes
+original reports and hashes for the three post-restart trials excluded for
+same-worker placement. The pilot and six failed or interrupted attempts are
+excluded from comparative statistics.
+
+| Experiment | Configuration | Repetitions | Mean run p95 (ms) | Sample SD (ms) |
+| --- | --- | ---: | ---: | ---: |
+| Scaling | fixed | 3 | 417.46 | 3.88 |
+| Scaling | hpa | 3 | 429.56 | 45.23 |
+| Scaling | custom | 3 | 412.35 | 109.08 |
+| Routing | round robin | 3 | 374.65 | 5.67 |
+| Routing | least connections | 3 | 370.39 | 7.18 |
+| Routing | adaptive | 3 | 371.30 | 30.79 |
+| Integrated | adaptive | 3 | 289.95 | 63.20 |
+
+All scaling and routing trials returned zero measured request failures.
+HPA and custom scaling reached four replicas and returned to two. The
+custom scaling dispersion and the small routing differences limit any ranking
+on this laptop. The routing figure retains the conditioned backend's traffic
+share separately from overall latency.
+
+All three assisted bad rollouts produced a verified CloudOps rollback. Mean
+recovery after detection was 39.53 seconds (n=3). All three native bad rollouts
+were censored at their 90-second observation cutoff before operator cleanup.
+Crash and repeated-failure reports distinguish Kubernetes recovery from
+CloudOps actions. Pressure reports retain trials below the detection threshold
+and omit inapplicable recovery measurements.
+
+The integrated runs measured 8,770 requests and four failures in total. Each
+reached four replicas, served successful requests from newly created pods,
+returned to two under the custom controller, resolved the injected incident
+and verified its matching SNS/SQS, Logs and S3 records.
+
+See [the summary](../results/benchmarks/summary.json),
+[all attempts](../results/benchmarks/runs.csv),
+[comparison statistics](../results/benchmarks/comparisons.csv) and
+[offline validation](../evidence/phase10-benchmark-validation.json). Changes
+in node placement at the checkpoint and the measured Floci memory-cap
+adjustment are documented with the [benchmark methodology](benchmark-methodology.md).

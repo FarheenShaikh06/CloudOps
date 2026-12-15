@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-15T17:45:05.846034+00:00",
+  "root": "C:\\Users\\hp\\Documents\\Codex\\2026-12-13\\https-github-com-goharbor-harbor-https\\outputs\\CloudOps\\results\\benchmarks",
+  "exports": [
+    "summary.json",
+    "runs.csv",
+    "comparisons.csv",
+    "comparison-scaling.png",
+    "comparison-scaling.svg",
+    "comparison-routing.png",
+    "comparison-routing.svg",
+    "comparison-healing.png",
+    "comparison-healing.svg",
+    "integrated-timelines.png",
+    "integrated-timelines.svg"
+  ],
+  "warnings": []
+}

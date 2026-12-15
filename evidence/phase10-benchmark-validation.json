@@ -1,0 +1,5444 @@
+{
+  "observed_at": "2026-12-15T17:44:58.750144+00:00",
+  "passed": true,
+  "scope": "offline raw-evidence validation; no workload or dashboard execution",
+  "runs": [
+    {
+      "id": "healing-assisted-1-20261215T012845-e264",
+      "status": "completed",
+      "checks": [
+        {
+          "name": "Actual Locust duration covers the full configured profile",
+          "passed": true,
+          "detail": {
+            "actual": 180.42409890001,
+            "planned": 180
+          }
+        },
+        {
+          "name": "Target is the exact loopback router",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual completion has no cleanup error",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw request count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw failure count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Saved request/resource metrics reproduce from actual raw observations",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "name": "Saved pod distribution reproduces from raw observations",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Coverage is explicit and bounded",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Every successful request has actual pod UID and expected strategy",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Matched two-pod start spans both workers",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Immutable runtime image identities were captured",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual experiment execution protocol passed",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "eligible_for_comparison": true,
+      "functional_passed": true,
+      "functional_checks": {
+        "matched_target_diagnosis_and_time": true,
+        "verified_recovery_or_native_censor": true,
+        "no_failed_recovery_actions": true
+      },
+      "passed": true
+    },
+    {
+      "id": "healing-assisted-1-20261215T013802-46a9",
+      "status": "completed",
+      "checks": [
+        {
+          "name": "Actual Locust duration covers the full configured profile",
+          "passed": true,
+          "detail": {
+            "actual": 180.57205040000554,
+            "planned": 180
+          }
+        },
+        {
+          "name": "Target is the exact loopback router",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual completion has no cleanup error",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw request count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw failure count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Saved request/resource metrics reproduce from actual raw observations",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "name": "Saved pod distribution reproduces from raw observations",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Coverage is explicit and bounded",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Every successful request has actual pod UID and expected strategy",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Matched two-pod start spans both workers",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Immutable runtime image identities were captured",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual experiment execution protocol passed",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "eligible_for_comparison": true,
+      "functional_passed": true,
+      "functional_checks": {
+        "matched_target_diagnosis_and_time": true,
+        "verified_recovery_or_native_censor": true,
+        "no_failed_recovery_actions": true
+      },
+      "passed": true
+    },
+    {
+      "id": "healing-assisted-1-20261215T015219-8523",
+      "status": "completed",
+      "checks": [
+        {
+          "name": "Actual Locust duration covers the full configured profile",
+          "passed": true,
+          "detail": {
+            "actual": 180.5939723999909,
+            "planned": 180
+          }
+        },
+        {
+          "name": "Target is the exact loopback router",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual completion has no cleanup error",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw request count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw failure count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Saved request/resource metrics reproduce from actual raw observations",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "name": "Saved pod distribution reproduces from raw observations",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Coverage is explicit and bounded",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Every successful request has actual pod UID and expected strategy",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Matched two-pod start spans both workers",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Immutable runtime image identities were captured",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual experiment execution protocol passed",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "eligible_for_comparison": true,
+      "functional_passed": true,
+      "functional_checks": {
+        "matched_target_diagnosis_and_time": true,
+        "verified_recovery_or_native_censor": true,
+        "no_failed_recovery_actions": true
+      },
+      "passed": true
+    },
+    {
+      "id": "healing-assisted-1-20261215T020157-f70f",
+      "status": "completed",
+      "checks": [
+        {
+          "name": "Actual Locust duration covers the full configured profile",
+          "passed": true,
+          "detail": {
+            "actual": 180.4421876999986,
+            "planned": 180
+          }
+        },
+        {
+          "name": "Target is the exact loopback router",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual completion has no cleanup error",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw request count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw failure count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Saved request/resource metrics reproduce from actual raw observations",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "name": "Saved pod distribution reproduces from raw observations",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Coverage is explicit and bounded",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Every successful request has actual pod UID and expected strategy",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Matched two-pod start spans both workers",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Immutable runtime image identities were captured",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual experiment execution protocol passed",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "eligible_for_comparison": true,
+      "functional_passed": true,
+      "functional_checks": {
+        "matched_target_diagnosis_and_time": true,
+        "repeated_failure_diagnosed": true,
+        "verified_recovery_or_native_censor": true,
+        "no_failed_recovery_actions": true
+      },
+      "passed": true
+    },
+    {
+      "id": "healing-assisted-1-20261215T021124-42ca",
+      "status": "completed",
+      "checks": [
+        {
+          "name": "Actual Locust duration covers the full configured profile",
+          "passed": true,
+          "detail": {
+            "actual": 180.47317209999892,
+            "planned": 180
+          }
+        },
+        {
+          "name": "Target is the exact loopback router",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual completion has no cleanup error",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw request count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw failure count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Saved request/resource metrics reproduce from actual raw observations",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "name": "Saved pod distribution reproduces from raw observations",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Coverage is explicit and bounded",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Every successful request has actual pod UID and expected strategy",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Matched two-pod start spans both workers",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Immutable runtime image identities were captured",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual experiment execution protocol passed",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "eligible_for_comparison": true,
+      "functional_passed": true,
+      "functional_checks": {
+        "matched_target_diagnosis_and_time": true,
+        "pressure_incident_evidence": true,
+        "verified_recovery_or_native_censor": true,
+        "no_failed_recovery_actions": true
+      },
+      "passed": true
+    },
+    {
+      "id": "healing-assisted-1-20261215T022132-78a5",
+      "status": "completed",
+      "checks": [
+        {
+          "name": "Actual Locust duration covers the full configured profile",
+          "passed": true,
+          "detail": {
+            "actual": 180.75513079999655,
+            "planned": 180
+          }
+        },
+        {
+          "name": "Target is the exact loopback router",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual completion has no cleanup error",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw request count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw failure count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Saved request/resource metrics reproduce from actual raw observations",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "name": "Saved pod distribution reproduces from raw observations",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Coverage is explicit and bounded",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Every successful request has actual pod UID and expected strategy",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Matched two-pod start spans both workers",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Immutable runtime image identities were captured",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual experiment execution protocol passed",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "eligible_for_comparison": true,
+      "functional_passed": true,
+      "functional_checks": {
+        "matched_target_diagnosis_and_time": true,
+        "pressure_incident_evidence": true,
+        "verified_recovery_or_native_censor": true,
+        "no_failed_recovery_actions": true
+      },
+      "passed": true
+    },
+    {
+      "id": "healing-assisted-1-20261215T023256-988a",
+      "status": "completed",
+      "checks": [
+        {
+          "name": "Actual Locust duration covers the full configured profile",
+          "passed": true,
+          "detail": {
+            "actual": 180.3527796999988,
+            "planned": 180
+          }
+        },
+        {
+          "name": "Target is the exact loopback router",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual completion has no cleanup error",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw request count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw failure count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Saved request/resource metrics reproduce from actual raw observations",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "name": "Saved pod distribution reproduces from raw observations",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Coverage is explicit and bounded",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Every successful request has actual pod UID and expected strategy",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Matched two-pod start spans both workers",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Immutable runtime image identities were captured",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual experiment execution protocol passed",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "eligible_for_comparison": true,
+      "functional_passed": true,
+      "functional_checks": {
+        "matched_target_diagnosis_and_time": true,
+        "deployment_failure_observed": true,
+        "verified_recovery_or_native_censor": true,
+        "no_failed_recovery_actions": true
+      },
+      "passed": true
+    },
+    {
+      "id": "healing-assisted-2-20261215T023643-e757",
+      "status": "completed",
+      "checks": [
+        {
+          "name": "Actual Locust duration covers the full configured profile",
+          "passed": true,
+          "detail": {
+            "actual": 180.31405640000594,
+            "planned": 180
+          }
+        },
+        {
+          "name": "Target is the exact loopback router",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual completion has no cleanup error",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw request count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw failure count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Saved request/resource metrics reproduce from actual raw observations",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "name": "Saved pod distribution reproduces from raw observations",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Coverage is explicit and bounded",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Every successful request has actual pod UID and expected strategy",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Matched two-pod start spans both workers",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Immutable runtime image identities were captured",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual experiment execution protocol passed",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "eligible_for_comparison": true,
+      "functional_passed": true,
+      "functional_checks": {
+        "matched_target_diagnosis_and_time": true,
+        "verified_recovery_or_native_censor": true,
+        "no_failed_recovery_actions": true
+      },
+      "passed": true
+    },
+    {
+      "id": "healing-assisted-2-20261215T024651-14b8",
+      "status": "completed",
+      "checks": [
+        {
+          "name": "Actual Locust duration covers the full configured profile",
+          "passed": true,
+          "detail": {
+            "actual": 180.40282049999223,
+            "planned": 180
+          }
+        },
+        {
+          "name": "Target is the exact loopback router",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual completion has no cleanup error",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw request count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw failure count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Saved request/resource metrics reproduce from actual raw observations",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "name": "Saved pod distribution reproduces from raw observations",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Coverage is explicit and bounded",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Every successful request has actual pod UID and expected strategy",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Matched two-pod start spans both workers",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Immutable runtime image identities were captured",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual experiment execution protocol passed",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "eligible_for_comparison": true,
+      "functional_passed": true,
+      "functional_checks": {
+        "matched_target_diagnosis_and_time": true,
+        "verified_recovery_or_native_censor": true,
+        "no_failed_recovery_actions": true
+      },
+      "passed": true
+    },
+    {
+      "id": "healing-assisted-2-20261215T025632-dd8f",
+      "status": "completed",
+      "checks": [
+        {
+          "name": "Actual Locust duration covers the full configured profile",
+          "passed": true,
+          "detail": {
+            "actual": 180.73740080000425,
+            "planned": 180
+          }
+        },
+        {
+          "name": "Target is the exact loopback router",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual completion has no cleanup error",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw request count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw failure count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Saved request/resource metrics reproduce from actual raw observations",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "name": "Saved pod distribution reproduces from raw observations",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Coverage is explicit and bounded",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Every successful request has actual pod UID and expected strategy",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Matched two-pod start spans both workers",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Immutable runtime image identities were captured",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual experiment execution protocol passed",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "eligible_for_comparison": true,
+      "functional_passed": true,
+      "functional_checks": {
+        "matched_target_diagnosis_and_time": true,
+        "verified_recovery_or_native_censor": true,
+        "no_failed_recovery_actions": true
+      },
+      "passed": true
+    },
+    {
+      "id": "healing-assisted-2-20261215T030613-0944",
+      "status": "completed",
+      "checks": [
+        {
+          "name": "Actual Locust duration covers the full configured profile",
+          "passed": true,
+          "detail": {
+            "actual": 180.56837019999512,
+            "planned": 180
+          }
+        },
+        {
+          "name": "Target is the exact loopback router",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual completion has no cleanup error",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw request count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw failure count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Saved request/resource metrics reproduce from actual raw observations",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "name": "Saved pod distribution reproduces from raw observations",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Coverage is explicit and bounded",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Every successful request has actual pod UID and expected strategy",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Matched two-pod start spans both workers",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Immutable runtime image identities were captured",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual experiment execution protocol passed",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "eligible_for_comparison": true,
+      "functional_passed": true,
+      "functional_checks": {
+        "matched_target_diagnosis_and_time": true,
+        "repeated_failure_diagnosed": true,
+        "verified_recovery_or_native_censor": true,
+        "no_failed_recovery_actions": true
+      },
+      "passed": true
+    },
+    {
+      "id": "healing-assisted-2-20261215T031537-3d79",
+      "status": "completed",
+      "checks": [
+        {
+          "name": "Actual Locust duration covers the full configured profile",
+          "passed": true,
+          "detail": {
+            "actual": 180.4886250999989,
+            "planned": 180
+          }
+        },
+        {
+          "name": "Target is the exact loopback router",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual completion has no cleanup error",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw request count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw failure count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Saved request/resource metrics reproduce from actual raw observations",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "name": "Saved pod distribution reproduces from raw observations",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Coverage is explicit and bounded",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Every successful request has actual pod UID and expected strategy",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Matched two-pod start spans both workers",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Immutable runtime image identities were captured",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual experiment execution protocol passed",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "eligible_for_comparison": true,
+      "functional_passed": true,
+      "functional_checks": {
+        "matched_target_diagnosis_and_time": true,
+        "pressure_incident_evidence": true,
+        "verified_recovery_or_native_censor": true,
+        "no_failed_recovery_actions": true
+      },
+      "passed": true
+    },
+    {
+      "id": "healing-assisted-2-20261215T032751-34ef",
+      "status": "completed",
+      "checks": [
+        {
+          "name": "Actual Locust duration covers the full configured profile",
+          "passed": true,
+          "detail": {
+            "actual": 180.74081230000593,
+            "planned": 180
+          }
+        },
+        {
+          "name": "Target is the exact loopback router",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual completion has no cleanup error",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw request count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw failure count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Saved request/resource metrics reproduce from actual raw observations",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "name": "Saved pod distribution reproduces from raw observations",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Coverage is explicit and bounded",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Every successful request has actual pod UID and expected strategy",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Matched two-pod start spans both workers",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Immutable runtime image identities were captured",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual experiment execution protocol passed",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "eligible_for_comparison": true,
+      "functional_passed": true,
+      "functional_checks": {
+        "matched_target_diagnosis_and_time": true,
+        "pressure_incident_evidence": true,
+        "verified_recovery_or_native_censor": true,
+        "no_failed_recovery_actions": true
+      },
+      "passed": true
+    },
+    {
+      "id": "healing-assisted-2-20261215T033733-3e88",
+      "status": "completed",
+      "checks": [
+        {
+          "name": "Actual Locust duration covers the full configured profile",
+          "passed": true,
+          "detail": {
+            "actual": 180.56384449999314,
+            "planned": 180
+          }
+        },
+        {
+          "name": "Target is the exact loopback router",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual completion has no cleanup error",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw request count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw failure count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Saved request/resource metrics reproduce from actual raw observations",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "name": "Saved pod distribution reproduces from raw observations",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Coverage is explicit and bounded",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Every successful request has actual pod UID and expected strategy",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Matched two-pod start spans both workers",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Immutable runtime image identities were captured",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual experiment execution protocol passed",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "eligible_for_comparison": true,
+      "functional_passed": true,
+      "functional_checks": {
+        "matched_target_diagnosis_and_time": true,
+        "deployment_failure_observed": true,
+        "verified_recovery_or_native_censor": true,
+        "no_failed_recovery_actions": true
+      },
+      "passed": true
+    },
+    {
+      "id": "healing-assisted-3-20261215T035002-4ee5",
+      "status": "interrupted",
+      "checks": [],
+      "eligible_for_comparison": false,
+      "retained_failure_or_interruption": true,
+      "passed": true
+    },
+    {
+      "id": "healing-assisted-3-20261215T155830-ae08",
+      "status": "failed",
+      "checks": [],
+      "eligible_for_comparison": false,
+      "retained_failure_or_interruption": true,
+      "passed": true
+    },
+    {
+      "id": "healing-assisted-3-20261215T160909-ea71",
+      "status": "failed",
+      "checks": [],
+      "eligible_for_comparison": false,
+      "retained_failure_or_interruption": true,
+      "passed": true
+    },
+    {
+      "id": "healing-assisted-3-20261215T161431-d418",
+      "status": "completed",
+      "checks": [
+        {
+          "name": "Actual Locust duration covers the full configured profile",
+          "passed": true,
+          "detail": {
+            "actual": 180.48860909999985,
+            "planned": 180
+          }
+        },
+        {
+          "name": "Target is the exact loopback router",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual completion has no cleanup error",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw request count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw failure count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Saved request/resource metrics reproduce from actual raw observations",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "name": "Saved pod distribution reproduces from raw observations",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Coverage is explicit and bounded",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Every successful request has actual pod UID and expected strategy",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Matched two-pod start spans both workers",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Immutable runtime image identities were captured",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual experiment execution protocol passed",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "eligible_for_comparison": true,
+      "functional_passed": true,
+      "functional_checks": {
+        "matched_target_diagnosis_and_time": true,
+        "verified_recovery_or_native_censor": true,
+        "no_failed_recovery_actions": true
+      },
+      "passed": true
+    },
+    {
+      "id": "healing-assisted-3-20261215T162619-50f8",
+      "status": "completed",
+      "checks": [
+        {
+          "name": "Actual Locust duration covers the full configured profile",
+          "passed": true,
+          "detail": {
+            "actual": 180.23032469999998,
+            "planned": 180
+          }
+        },
+        {
+          "name": "Target is the exact loopback router",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual completion has no cleanup error",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw request count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw failure count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Saved request/resource metrics reproduce from actual raw observations",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "name": "Saved pod distribution reproduces from raw observations",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Coverage is explicit and bounded",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Every successful request has actual pod UID and expected strategy",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Matched two-pod start spans both workers",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Immutable runtime image identities were captured",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual experiment execution protocol passed",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "eligible_for_comparison": true,
+      "functional_passed": true,
+      "functional_checks": {
+        "matched_target_diagnosis_and_time": true,
+        "verified_recovery_or_native_censor": true,
+        "no_failed_recovery_actions": true
+      },
+      "passed": true
+    },
+    {
+      "id": "healing-assisted-3-20261215T163656-2173",
+      "status": "completed",
+      "checks": [
+        {
+          "name": "Actual Locust duration covers the full configured profile",
+          "passed": true,
+          "detail": {
+            "actual": 180.4122513000002,
+            "planned": 180
+          }
+        },
+        {
+          "name": "Target is the exact loopback router",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual completion has no cleanup error",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw request count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw failure count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Saved request/resource metrics reproduce from actual raw observations",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "name": "Saved pod distribution reproduces from raw observations",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Coverage is explicit and bounded",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Every successful request has actual pod UID and expected strategy",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Matched two-pod start spans both workers",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Immutable runtime image identities were captured",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual experiment execution protocol passed",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "eligible_for_comparison": true,
+      "functional_passed": true,
+      "functional_checks": {
+        "matched_target_diagnosis_and_time": true,
+        "verified_recovery_or_native_censor": true,
+        "no_failed_recovery_actions": true
+      },
+      "passed": true
+    },
+    {
+      "id": "healing-assisted-3-20261215T164728-6cb0",
+      "status": "completed",
+      "checks": [
+        {
+          "name": "Actual Locust duration covers the full configured profile",
+          "passed": true,
+          "detail": {
+            "actual": 180.4155722000005,
+            "planned": 180
+          }
+        },
+        {
+          "name": "Target is the exact loopback router",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual completion has no cleanup error",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw request count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw failure count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Saved request/resource metrics reproduce from actual raw observations",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "name": "Saved pod distribution reproduces from raw observations",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Coverage is explicit and bounded",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Every successful request has actual pod UID and expected strategy",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Matched two-pod start spans both workers",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Immutable runtime image identities were captured",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual experiment execution protocol passed",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "eligible_for_comparison": true,
+      "functional_passed": true,
+      "functional_checks": {
+        "matched_target_diagnosis_and_time": true,
+        "repeated_failure_diagnosed": true,
+        "verified_recovery_or_native_censor": true,
+        "no_failed_recovery_actions": true
+      },
+      "passed": true
+    },
+    {
+      "id": "healing-assisted-3-20261215T165732-d2e5",
+      "status": "completed",
+      "checks": [
+        {
+          "name": "Actual Locust duration covers the full configured profile",
+          "passed": true,
+          "detail": {
+            "actual": 180.31369429999995,
+            "planned": 180
+          }
+        },
+        {
+          "name": "Target is the exact loopback router",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual completion has no cleanup error",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw request count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw failure count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Saved request/resource metrics reproduce from actual raw observations",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "name": "Saved pod distribution reproduces from raw observations",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Coverage is explicit and bounded",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Every successful request has actual pod UID and expected strategy",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Matched two-pod start spans both workers",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Immutable runtime image identities were captured",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual experiment execution protocol passed",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "eligible_for_comparison": true,
+      "functional_passed": true,
+      "functional_checks": {
+        "matched_target_diagnosis_and_time": true,
+        "pressure_incident_evidence": true,
+        "verified_recovery_or_native_censor": true,
+        "no_failed_recovery_actions": true
+      },
+      "passed": true
+    },
+    {
+      "id": "healing-assisted-3-20261215T170948-5559",
+      "status": "completed",
+      "checks": [
+        {
+          "name": "Actual Locust duration covers the full configured profile",
+          "passed": true,
+          "detail": {
+            "actual": 180.4553022,
+            "planned": 180
+          }
+        },
+        {
+          "name": "Target is the exact loopback router",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual completion has no cleanup error",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw request count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw failure count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Saved request/resource metrics reproduce from actual raw observations",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "name": "Saved pod distribution reproduces from raw observations",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Coverage is explicit and bounded",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Every successful request has actual pod UID and expected strategy",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Matched two-pod start spans both workers",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Immutable runtime image identities were captured",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual experiment execution protocol passed",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "eligible_for_comparison": true,
+      "functional_passed": true,
+      "functional_checks": {
+        "matched_target_diagnosis_and_time": true,
+        "pressure_incident_evidence": true,
+        "verified_recovery_or_native_censor": true,
+        "no_failed_recovery_actions": true
+      },
+      "passed": true
+    },
+    {
+      "id": "healing-assisted-3-20261215T172019-ca09",
+      "status": "completed",
+      "checks": [
+        {
+          "name": "Actual Locust duration covers the full configured profile",
+          "passed": true,
+          "detail": {
+            "actual": 180.28959659999964,
+            "planned": 180
+          }
+        },
+        {
+          "name": "Target is the exact loopback router",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual completion has no cleanup error",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw request count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw failure count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Saved request/resource metrics reproduce from actual raw observations",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "name": "Saved pod distribution reproduces from raw observations",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Coverage is explicit and bounded",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Every successful request has actual pod UID and expected strategy",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Matched two-pod start spans both workers",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Immutable runtime image identities were captured",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual experiment execution protocol passed",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "eligible_for_comparison": true,
+      "functional_passed": true,
+      "functional_checks": {
+        "matched_target_diagnosis_and_time": true,
+        "deployment_failure_observed": true,
+        "verified_recovery_or_native_censor": true,
+        "no_failed_recovery_actions": true
+      },
+      "passed": true
+    },
+    {
+      "id": "healing-native-1-20261214T200822-7f14",
+      "status": "interrupted",
+      "checks": [],
+      "eligible_for_comparison": false,
+      "retained_failure_or_interruption": true,
+      "passed": true
+    },
+    {
+      "id": "healing-native-1-20261215T012402-134f",
+      "status": "completed",
+      "checks": [
+        {
+          "name": "Actual Locust duration covers the full configured profile",
+          "passed": true,
+          "detail": {
+            "actual": 180.34863600000972,
+            "planned": 180
+          }
+        },
+        {
+          "name": "Target is the exact loopback router",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual completion has no cleanup error",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw request count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw failure count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Saved request/resource metrics reproduce from actual raw observations",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "name": "Saved pod distribution reproduces from raw observations",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Coverage is explicit and bounded",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Every successful request has actual pod UID and expected strategy",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Matched two-pod start spans both workers",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Immutable runtime image identities were captured",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual experiment execution protocol passed",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "eligible_for_comparison": true,
+      "functional_passed": true,
+      "functional_checks": {
+        "matched_target_diagnosis_and_time": true,
+        "native_no_custom_remediation": true,
+        "verified_recovery_or_native_censor": true,
+        "no_failed_recovery_actions": true
+      },
+      "passed": true
+    },
+    {
+      "id": "healing-native-1-20261215T013321-cc6c",
+      "status": "completed",
+      "checks": [
+        {
+          "name": "Actual Locust duration covers the full configured profile",
+          "passed": true,
+          "detail": {
+            "actual": 180.28762819999247,
+            "planned": 180
+          }
+        },
+        {
+          "name": "Target is the exact loopback router",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual completion has no cleanup error",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw request count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw failure count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Saved request/resource metrics reproduce from actual raw observations",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "name": "Saved pod distribution reproduces from raw observations",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Coverage is explicit and bounded",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Every successful request has actual pod UID and expected strategy",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Matched two-pod start spans both workers",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Immutable runtime image identities were captured",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual experiment execution protocol passed",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "eligible_for_comparison": true,
+      "functional_passed": true,
+      "functional_checks": {
+        "matched_target_diagnosis_and_time": true,
+        "native_no_custom_remediation": true,
+        "verified_recovery_or_native_censor": true,
+        "no_failed_recovery_actions": true
+      },
+      "passed": true
+    },
+    {
+      "id": "healing-native-1-20261215T014724-6d54",
+      "status": "completed",
+      "checks": [
+        {
+          "name": "Actual Locust duration covers the full configured profile",
+          "passed": true,
+          "detail": {
+            "actual": 180.34026620000077,
+            "planned": 180
+          }
+        },
+        {
+          "name": "Target is the exact loopback router",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual completion has no cleanup error",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw request count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw failure count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Saved request/resource metrics reproduce from actual raw observations",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "name": "Saved pod distribution reproduces from raw observations",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Coverage is explicit and bounded",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Every successful request has actual pod UID and expected strategy",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Matched two-pod start spans both workers",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Immutable runtime image identities were captured",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual experiment execution protocol passed",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "eligible_for_comparison": true,
+      "functional_passed": true,
+      "functional_checks": {
+        "matched_target_diagnosis_and_time": true,
+        "native_no_custom_remediation": true,
+        "verified_recovery_or_native_censor": true,
+        "no_failed_recovery_actions": true
+      },
+      "passed": true
+    },
+    {
+      "id": "healing-native-1-20261215T015700-ebdf",
+      "status": "completed",
+      "checks": [
+        {
+          "name": "Actual Locust duration covers the full configured profile",
+          "passed": true,
+          "detail": {
+            "actual": 180.42859520000638,
+            "planned": 180
+          }
+        },
+        {
+          "name": "Target is the exact loopback router",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual completion has no cleanup error",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw request count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw failure count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Saved request/resource metrics reproduce from actual raw observations",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "name": "Saved pod distribution reproduces from raw observations",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Coverage is explicit and bounded",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Every successful request has actual pod UID and expected strategy",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Matched two-pod start spans both workers",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Immutable runtime image identities were captured",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual experiment execution protocol passed",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "eligible_for_comparison": true,
+      "functional_passed": true,
+      "functional_checks": {
+        "matched_target_diagnosis_and_time": true,
+        "repeated_failure_diagnosed": true,
+        "native_no_custom_remediation": true,
+        "verified_recovery_or_native_censor": true,
+        "no_failed_recovery_actions": true
+      },
+      "passed": true
+    },
+    {
+      "id": "healing-native-1-20261215T020639-f740",
+      "status": "completed",
+      "checks": [
+        {
+          "name": "Actual Locust duration covers the full configured profile",
+          "passed": true,
+          "detail": {
+            "actual": 180.57443849999981,
+            "planned": 180
+          }
+        },
+        {
+          "name": "Target is the exact loopback router",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual completion has no cleanup error",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw request count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw failure count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Saved request/resource metrics reproduce from actual raw observations",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "name": "Saved pod distribution reproduces from raw observations",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Coverage is explicit and bounded",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Every successful request has actual pod UID and expected strategy",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Matched two-pod start spans both workers",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Immutable runtime image identities were captured",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual experiment execution protocol passed",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "eligible_for_comparison": true,
+      "functional_passed": true,
+      "functional_checks": {
+        "matched_target_diagnosis_and_time": true,
+        "pressure_incident_evidence": true,
+        "native_no_custom_remediation": true,
+        "verified_recovery_or_native_censor": true,
+        "no_failed_recovery_actions": true
+      },
+      "passed": true
+    },
+    {
+      "id": "healing-native-1-20261215T021623-7e34",
+      "status": "completed",
+      "checks": [
+        {
+          "name": "Actual Locust duration covers the full configured profile",
+          "passed": true,
+          "detail": {
+            "actual": 180.30581320000056,
+            "planned": 180
+          }
+        },
+        {
+          "name": "Target is the exact loopback router",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual completion has no cleanup error",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw request count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw failure count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Saved request/resource metrics reproduce from actual raw observations",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "name": "Saved pod distribution reproduces from raw observations",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Coverage is explicit and bounded",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Every successful request has actual pod UID and expected strategy",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Matched two-pod start spans both workers",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Immutable runtime image identities were captured",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual experiment execution protocol passed",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "eligible_for_comparison": true,
+      "functional_passed": true,
+      "functional_checks": {
+        "matched_target_diagnosis_and_time": true,
+        "pressure_incident_evidence": true,
+        "native_no_custom_remediation": true,
+        "verified_recovery_or_native_censor": true,
+        "no_failed_recovery_actions": true
+      },
+      "passed": true
+    },
+    {
+      "id": "healing-native-1-20261215T022616-faa1",
+      "status": "completed",
+      "checks": [
+        {
+          "name": "Actual Locust duration covers the full configured profile",
+          "passed": true,
+          "detail": {
+            "actual": 180.41232310001215,
+            "planned": 180
+          }
+        },
+        {
+          "name": "Target is the exact loopback router",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual completion has no cleanup error",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw request count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw failure count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Saved request/resource metrics reproduce from actual raw observations",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "name": "Saved pod distribution reproduces from raw observations",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Coverage is explicit and bounded",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Every successful request has actual pod UID and expected strategy",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Matched two-pod start spans both workers",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Immutable runtime image identities were captured",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual experiment execution protocol passed",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Censored native rollback is never reported as automatic recovery",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "eligible_for_comparison": true,
+      "functional_passed": true,
+      "functional_checks": {
+        "matched_target_diagnosis_and_time": true,
+        "deployment_failure_observed": true,
+        "operator_restore_recorded": true,
+        "native_no_custom_remediation": true,
+        "verified_recovery_or_native_censor": true,
+        "no_failed_recovery_actions": true
+      },
+      "passed": true
+    },
+    {
+      "id": "healing-native-2-20261215T024150-9965",
+      "status": "completed",
+      "checks": [
+        {
+          "name": "Actual Locust duration covers the full configured profile",
+          "passed": true,
+          "detail": {
+            "actual": 180.37077940000745,
+            "planned": 180
+          }
+        },
+        {
+          "name": "Target is the exact loopback router",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual completion has no cleanup error",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw request count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw failure count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Saved request/resource metrics reproduce from actual raw observations",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "name": "Saved pod distribution reproduces from raw observations",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Coverage is explicit and bounded",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Every successful request has actual pod UID and expected strategy",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Matched two-pod start spans both workers",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Immutable runtime image identities were captured",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual experiment execution protocol passed",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "eligible_for_comparison": true,
+      "functional_passed": true,
+      "functional_checks": {
+        "matched_target_diagnosis_and_time": true,
+        "native_no_custom_remediation": true,
+        "verified_recovery_or_native_censor": true,
+        "no_failed_recovery_actions": true
+      },
+      "passed": true
+    },
+    {
+      "id": "healing-native-2-20261215T025134-ee1d",
+      "status": "completed",
+      "checks": [
+        {
+          "name": "Actual Locust duration covers the full configured profile",
+          "passed": true,
+          "detail": {
+            "actual": 180.67370679999294,
+            "planned": 180
+          }
+        },
+        {
+          "name": "Target is the exact loopback router",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual completion has no cleanup error",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw request count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw failure count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Saved request/resource metrics reproduce from actual raw observations",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "name": "Saved pod distribution reproduces from raw observations",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Coverage is explicit and bounded",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Every successful request has actual pod UID and expected strategy",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Matched two-pod start spans both workers",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Immutable runtime image identities were captured",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual experiment execution protocol passed",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "eligible_for_comparison": true,
+      "functional_passed": true,
+      "functional_checks": {
+        "matched_target_diagnosis_and_time": true,
+        "native_no_custom_remediation": true,
+        "verified_recovery_or_native_censor": true,
+        "no_failed_recovery_actions": true
+      },
+      "passed": true
+    },
+    {
+      "id": "healing-native-2-20261215T030133-94e7",
+      "status": "completed",
+      "checks": [
+        {
+          "name": "Actual Locust duration covers the full configured profile",
+          "passed": true,
+          "detail": {
+            "actual": 180.4221424999996,
+            "planned": 180
+          }
+        },
+        {
+          "name": "Target is the exact loopback router",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual completion has no cleanup error",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw request count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw failure count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Saved request/resource metrics reproduce from actual raw observations",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "name": "Saved pod distribution reproduces from raw observations",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Coverage is explicit and bounded",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Every successful request has actual pod UID and expected strategy",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Matched two-pod start spans both workers",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Immutable runtime image identities were captured",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual experiment execution protocol passed",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "eligible_for_comparison": true,
+      "functional_passed": true,
+      "functional_checks": {
+        "matched_target_diagnosis_and_time": true,
+        "native_no_custom_remediation": true,
+        "verified_recovery_or_native_censor": true,
+        "no_failed_recovery_actions": true
+      },
+      "passed": true
+    },
+    {
+      "id": "healing-native-2-20261215T031058-307a",
+      "status": "completed",
+      "checks": [
+        {
+          "name": "Actual Locust duration covers the full configured profile",
+          "passed": true,
+          "detail": {
+            "actual": 180.45933240000159,
+            "planned": 180
+          }
+        },
+        {
+          "name": "Target is the exact loopback router",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual completion has no cleanup error",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw request count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw failure count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Saved request/resource metrics reproduce from actual raw observations",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "name": "Saved pod distribution reproduces from raw observations",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Coverage is explicit and bounded",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Every successful request has actual pod UID and expected strategy",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Matched two-pod start spans both workers",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Immutable runtime image identities were captured",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual experiment execution protocol passed",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "eligible_for_comparison": true,
+      "functional_passed": true,
+      "functional_checks": {
+        "matched_target_diagnosis_and_time": true,
+        "repeated_failure_diagnosed": true,
+        "native_no_custom_remediation": true,
+        "verified_recovery_or_native_censor": true,
+        "no_failed_recovery_actions": true
+      },
+      "passed": true
+    },
+    {
+      "id": "healing-native-2-20261215T032022-9d70",
+      "status": "completed",
+      "checks": [
+        {
+          "name": "Actual Locust duration covers the full configured profile",
+          "passed": true,
+          "detail": {
+            "actual": 180.51782609999646,
+            "planned": 180
+          }
+        },
+        {
+          "name": "Target is the exact loopback router",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual completion has no cleanup error",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw request count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw failure count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Saved request/resource metrics reproduce from actual raw observations",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "name": "Saved pod distribution reproduces from raw observations",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Coverage is explicit and bounded",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Every successful request has actual pod UID and expected strategy",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Matched two-pod start spans both workers",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Immutable runtime image identities were captured",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual experiment execution protocol passed",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "eligible_for_comparison": true,
+      "functional_passed": true,
+      "functional_checks": {
+        "matched_target_diagnosis_and_time": null,
+        "pressure_incident_evidence": null,
+        "no_pressure_diagnosis_without_sustained_threshold": true,
+        "native_no_custom_remediation": true,
+        "verified_recovery_or_native_censor": null,
+        "no_failed_recovery_actions": true
+      },
+      "passed": true
+    },
+    {
+      "id": "healing-native-2-20261215T033231-9fe9",
+      "status": "completed",
+      "checks": [
+        {
+          "name": "Actual Locust duration covers the full configured profile",
+          "passed": true,
+          "detail": {
+            "actual": 180.45680630000425,
+            "planned": 180
+          }
+        },
+        {
+          "name": "Target is the exact loopback router",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual completion has no cleanup error",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw request count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw failure count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Saved request/resource metrics reproduce from actual raw observations",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "name": "Saved pod distribution reproduces from raw observations",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Coverage is explicit and bounded",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Every successful request has actual pod UID and expected strategy",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Matched two-pod start spans both workers",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Immutable runtime image identities were captured",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual experiment execution protocol passed",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "eligible_for_comparison": true,
+      "functional_passed": true,
+      "functional_checks": {
+        "matched_target_diagnosis_and_time": true,
+        "pressure_incident_evidence": true,
+        "native_no_custom_remediation": true,
+        "verified_recovery_or_native_censor": true,
+        "no_failed_recovery_actions": true
+      },
+      "passed": true
+    },
+    {
+      "id": "healing-native-2-20261215T034123-fb4b",
+      "status": "completed",
+      "checks": [
+        {
+          "name": "Actual Locust duration covers the full configured profile",
+          "passed": true,
+          "detail": {
+            "actual": 180.3476329999976,
+            "planned": 180
+          }
+        },
+        {
+          "name": "Target is the exact loopback router",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual completion has no cleanup error",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw request count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw failure count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Saved request/resource metrics reproduce from actual raw observations",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "name": "Saved pod distribution reproduces from raw observations",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Coverage is explicit and bounded",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Every successful request has actual pod UID and expected strategy",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Matched two-pod start spans both workers",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Immutable runtime image identities were captured",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual experiment execution protocol passed",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Censored native rollback is never reported as automatic recovery",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "eligible_for_comparison": true,
+      "functional_passed": true,
+      "functional_checks": {
+        "matched_target_diagnosis_and_time": true,
+        "deployment_failure_observed": true,
+        "operator_restore_recorded": true,
+        "native_no_custom_remediation": true,
+        "verified_recovery_or_native_censor": true,
+        "no_failed_recovery_actions": true
+      },
+      "passed": true
+    },
+    {
+      "id": "healing-native-3-20261215T034513-60f1",
+      "status": "completed",
+      "checks": [
+        {
+          "name": "Actual Locust duration covers the full configured profile",
+          "passed": true,
+          "detail": {
+            "actual": 181.21392700000433,
+            "planned": 180
+          }
+        },
+        {
+          "name": "Target is the exact loopback router",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual completion has no cleanup error",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw request count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw failure count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Saved request/resource metrics reproduce from actual raw observations",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "name": "Saved pod distribution reproduces from raw observations",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Coverage is explicit and bounded",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Every successful request has actual pod UID and expected strategy",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Matched two-pod start spans both workers",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Immutable runtime image identities were captured",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual experiment execution protocol passed",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "eligible_for_comparison": true,
+      "functional_passed": true,
+      "functional_checks": {
+        "matched_target_diagnosis_and_time": true,
+        "native_no_custom_remediation": true,
+        "verified_recovery_or_native_censor": true,
+        "no_failed_recovery_actions": true
+      },
+      "passed": true
+    },
+    {
+      "id": "healing-native-3-20261215T160350-0beb",
+      "status": "failed",
+      "checks": [],
+      "eligible_for_comparison": false,
+      "retained_failure_or_interruption": true,
+      "passed": true
+    },
+    {
+      "id": "healing-native-3-20261215T162109-ade6",
+      "status": "completed",
+      "checks": [
+        {
+          "name": "Actual Locust duration covers the full configured profile",
+          "passed": true,
+          "detail": {
+            "actual": 180.1671563,
+            "planned": 180
+          }
+        },
+        {
+          "name": "Target is the exact loopback router",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual completion has no cleanup error",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw request count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw failure count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Saved request/resource metrics reproduce from actual raw observations",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "name": "Saved pod distribution reproduces from raw observations",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Coverage is explicit and bounded",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Every successful request has actual pod UID and expected strategy",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Matched two-pod start spans both workers",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Immutable runtime image identities were captured",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual experiment execution protocol passed",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "eligible_for_comparison": true,
+      "functional_passed": true,
+      "functional_checks": {
+        "matched_target_diagnosis_and_time": true,
+        "native_no_custom_remediation": true,
+        "verified_recovery_or_native_censor": true,
+        "no_failed_recovery_actions": true
+      },
+      "passed": true
+    },
+    {
+      "id": "healing-native-3-20261215T163114-dd27",
+      "status": "completed",
+      "checks": [
+        {
+          "name": "Actual Locust duration covers the full configured profile",
+          "passed": true,
+          "detail": {
+            "actual": 180.2850951999999,
+            "planned": 180
+          }
+        },
+        {
+          "name": "Target is the exact loopback router",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual completion has no cleanup error",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw request count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw failure count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Saved request/resource metrics reproduce from actual raw observations",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "name": "Saved pod distribution reproduces from raw observations",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Coverage is explicit and bounded",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Every successful request has actual pod UID and expected strategy",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Matched two-pod start spans both workers",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Immutable runtime image identities were captured",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual experiment execution protocol passed",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "eligible_for_comparison": true,
+      "functional_passed": true,
+      "functional_checks": {
+        "matched_target_diagnosis_and_time": true,
+        "native_no_custom_remediation": true,
+        "verified_recovery_or_native_censor": true,
+        "no_failed_recovery_actions": true
+      },
+      "passed": true
+    },
+    {
+      "id": "healing-native-3-20261215T164140-1862",
+      "status": "completed",
+      "checks": [
+        {
+          "name": "Actual Locust duration covers the full configured profile",
+          "passed": true,
+          "detail": {
+            "actual": 180.33088359999965,
+            "planned": 180
+          }
+        },
+        {
+          "name": "Target is the exact loopback router",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual completion has no cleanup error",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw request count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw failure count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Saved request/resource metrics reproduce from actual raw observations",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "name": "Saved pod distribution reproduces from raw observations",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Coverage is explicit and bounded",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Every successful request has actual pod UID and expected strategy",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Matched two-pod start spans both workers",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Immutable runtime image identities were captured",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual experiment execution protocol passed",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "eligible_for_comparison": true,
+      "functional_passed": true,
+      "functional_checks": {
+        "matched_target_diagnosis_and_time": true,
+        "repeated_failure_diagnosed": true,
+        "native_no_custom_remediation": true,
+        "verified_recovery_or_native_censor": true,
+        "no_failed_recovery_actions": true
+      },
+      "passed": true
+    },
+    {
+      "id": "healing-native-3-20261215T165237-5d1b",
+      "status": "completed",
+      "checks": [
+        {
+          "name": "Actual Locust duration covers the full configured profile",
+          "passed": true,
+          "detail": {
+            "actual": 180.30185150000034,
+            "planned": 180
+          }
+        },
+        {
+          "name": "Target is the exact loopback router",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual completion has no cleanup error",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw request count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw failure count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Saved request/resource metrics reproduce from actual raw observations",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "name": "Saved pod distribution reproduces from raw observations",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Coverage is explicit and bounded",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Every successful request has actual pod UID and expected strategy",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Matched two-pod start spans both workers",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Immutable runtime image identities were captured",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual experiment execution protocol passed",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "eligible_for_comparison": true,
+      "functional_passed": true,
+      "functional_checks": {
+        "matched_target_diagnosis_and_time": true,
+        "pressure_incident_evidence": true,
+        "native_no_custom_remediation": true,
+        "verified_recovery_or_native_censor": true,
+        "no_failed_recovery_actions": true
+      },
+      "passed": true
+    },
+    {
+      "id": "healing-native-3-20261215T170324-85d7",
+      "status": "completed",
+      "checks": [
+        {
+          "name": "Actual Locust duration covers the full configured profile",
+          "passed": true,
+          "detail": {
+            "actual": 180.4007304000006,
+            "planned": 180
+          }
+        },
+        {
+          "name": "Target is the exact loopback router",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual completion has no cleanup error",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw request count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw failure count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Saved request/resource metrics reproduce from actual raw observations",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "name": "Saved pod distribution reproduces from raw observations",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Coverage is explicit and bounded",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Every successful request has actual pod UID and expected strategy",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Matched two-pod start spans both workers",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Immutable runtime image identities were captured",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual experiment execution protocol passed",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "eligible_for_comparison": true,
+      "functional_passed": true,
+      "functional_checks": {
+        "matched_target_diagnosis_and_time": true,
+        "pressure_incident_evidence": true,
+        "native_no_custom_remediation": true,
+        "verified_recovery_or_native_censor": true,
+        "no_failed_recovery_actions": true
+      },
+      "passed": true
+    },
+    {
+      "id": "healing-native-3-20261215T171527-2f1c",
+      "status": "completed",
+      "checks": [
+        {
+          "name": "Actual Locust duration covers the full configured profile",
+          "passed": true,
+          "detail": {
+            "actual": 180.20985440000004,
+            "planned": 180
+          }
+        },
+        {
+          "name": "Target is the exact loopback router",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual completion has no cleanup error",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw request count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw failure count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Saved request/resource metrics reproduce from actual raw observations",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "name": "Saved pod distribution reproduces from raw observations",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Coverage is explicit and bounded",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Every successful request has actual pod UID and expected strategy",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Matched two-pod start spans both workers",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Immutable runtime image identities were captured",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual experiment execution protocol passed",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Censored native rollback is never reported as automatic recovery",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "eligible_for_comparison": true,
+      "functional_passed": true,
+      "functional_checks": {
+        "matched_target_diagnosis_and_time": true,
+        "deployment_failure_observed": true,
+        "operator_restore_recorded": true,
+        "native_no_custom_remediation": true,
+        "verified_recovery_or_native_censor": true,
+        "no_failed_recovery_actions": true
+      },
+      "passed": true
+    },
+    {
+      "id": "integrated-adaptive-1-20261215T172424-f892",
+      "status": "completed",
+      "checks": [
+        {
+          "name": "Actual Locust duration covers the full configured profile",
+          "passed": true,
+          "detail": {
+            "actual": 270.9779226999999,
+            "planned": 270
+          }
+        },
+        {
+          "name": "Target is the exact loopback router",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual completion has no cleanup error",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw request count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw failure count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Saved request/resource metrics reproduce from actual raw observations",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "name": "Saved pod distribution reproduces from raw observations",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Coverage is explicit and bounded",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Every successful request has actual pod UID and expected strategy",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Matched two-pod start spans both workers",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Immutable runtime image identities were captured",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual experiment execution protocol passed",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "eligible_for_comparison": true,
+      "functional_passed": true,
+      "functional_checks": {
+        "protocol_passed": true,
+        "passed": true,
+        "automatic_scale_up_observed": true,
+        "new_pod_received_successful_requests": true,
+        "custom_automatic_scale_down": true,
+        "persisted_verified_custom_scale_up": true,
+        "persisted_verified_custom_scale_down": true,
+        "matching_incident_resolved": true,
+        "healing_checks_passed": true,
+        "recovery_actors": [
+          "cloudops_requested_deletion_then_kubernetes_replacement"
+        ],
+        "verified_recovery_action_ids": [
+          52
+        ],
+        "sns_sqs_processed": true,
+        "published_delivery_stages": true,
+        "s3_matching_pod_uid": true,
+        "cloudwatch_matching_event": true
+      },
+      "passed": true
+    },
+    {
+      "id": "integrated-adaptive-2-20261215T173045-83d1",
+      "status": "completed",
+      "checks": [
+        {
+          "name": "Actual Locust duration covers the full configured profile",
+          "passed": true,
+          "detail": {
+            "actual": 270.90086859999974,
+            "planned": 270
+          }
+        },
+        {
+          "name": "Target is the exact loopback router",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual completion has no cleanup error",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw request count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw failure count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Saved request/resource metrics reproduce from actual raw observations",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "name": "Saved pod distribution reproduces from raw observations",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Coverage is explicit and bounded",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Every successful request has actual pod UID and expected strategy",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Matched two-pod start spans both workers",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Immutable runtime image identities were captured",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual experiment execution protocol passed",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "eligible_for_comparison": true,
+      "functional_passed": true,
+      "functional_checks": {
+        "protocol_passed": true,
+        "passed": true,
+        "automatic_scale_up_observed": true,
+        "new_pod_received_successful_requests": true,
+        "custom_automatic_scale_down": true,
+        "persisted_verified_custom_scale_up": true,
+        "persisted_verified_custom_scale_down": true,
+        "matching_incident_resolved": true,
+        "healing_checks_passed": true,
+        "recovery_actors": [
+          "cloudops_requested_deletion_then_kubernetes_replacement"
+        ],
+        "verified_recovery_action_ids": [
+          53
+        ],
+        "sns_sqs_processed": true,
+        "published_delivery_stages": true,
+        "s3_matching_pod_uid": true,
+        "cloudwatch_matching_event": true
+      },
+      "passed": true
+    },
+    {
+      "id": "integrated-adaptive-3-20261215T173812-ec56",
+      "status": "completed",
+      "checks": [
+        {
+          "name": "Actual Locust duration covers the full configured profile",
+          "passed": true,
+          "detail": {
+            "actual": 270.91635229999883,
+            "planned": 270
+          }
+        },
+        {
+          "name": "Target is the exact loopback router",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual completion has no cleanup error",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw request count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw failure count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Saved request/resource metrics reproduce from actual raw observations",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "name": "Saved pod distribution reproduces from raw observations",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Coverage is explicit and bounded",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Every successful request has actual pod UID and expected strategy",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Matched two-pod start spans both workers",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Immutable runtime image identities were captured",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual experiment execution protocol passed",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "eligible_for_comparison": true,
+      "functional_passed": true,
+      "functional_checks": {
+        "protocol_passed": true,
+        "passed": true,
+        "automatic_scale_up_observed": true,
+        "new_pod_received_successful_requests": true,
+        "custom_automatic_scale_down": true,
+        "persisted_verified_custom_scale_up": true,
+        "persisted_verified_custom_scale_down": true,
+        "matching_incident_resolved": true,
+        "healing_checks_passed": true,
+        "recovery_actors": [
+          "cloudops_requested_deletion_then_kubernetes_replacement"
+        ],
+        "verified_recovery_action_ids": [
+          54
+        ],
+        "sns_sqs_processed": true,
+        "published_delivery_stages": true,
+        "s3_matching_pod_uid": true,
+        "cloudwatch_matching_event": true
+      },
+      "passed": true
+    },
+    {
+      "id": "pilot-fixed-1-20261214T130434-f466",
+      "status": "completed",
+      "checks": [
+        {
+          "name": "Actual Locust duration covers the full configured profile",
+          "passed": true,
+          "detail": {
+            "actual": 20.35675330000231,
+            "planned": 20
+          }
+        },
+        {
+          "name": "Target is the exact loopback router",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual completion has no cleanup error",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw request count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw failure count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Saved request/resource metrics reproduce from actual raw observations",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "name": "Saved pod distribution reproduces from raw observations",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Coverage is explicit and bounded",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "eligible_for_comparison": false,
+      "passed": true
+    },
+    {
+      "id": "routing-adaptive-1-20261214T193852-fb0c",
+      "status": "completed",
+      "checks": [
+        {
+          "name": "Actual Locust duration covers the full configured profile",
+          "passed": true,
+          "detail": {
+            "actual": 121.08651980001014,
+            "planned": 120
+          }
+        },
+        {
+          "name": "Target is the exact loopback router",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual completion has no cleanup error",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw request count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw failure count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Saved request/resource metrics reproduce from actual raw observations",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "name": "Saved pod distribution reproduces from raw observations",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Coverage is explicit and bounded",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Every successful request has actual pod UID and expected strategy",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Matched two-pod start spans both workers",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Immutable runtime image identities were captured",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "eligible_for_comparison": true,
+      "passed": true
+    },
+    {
+      "id": "routing-adaptive-2-20261214T194716-9e15",
+      "status": "completed",
+      "checks": [
+        {
+          "name": "Actual Locust duration covers the full configured profile",
+          "passed": true,
+          "detail": {
+            "actual": 123.73454130000027,
+            "planned": 120
+          }
+        },
+        {
+          "name": "Target is the exact loopback router",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual completion has no cleanup error",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw request count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw failure count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Saved request/resource metrics reproduce from actual raw observations",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "name": "Saved pod distribution reproduces from raw observations",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Coverage is explicit and bounded",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Every successful request has actual pod UID and expected strategy",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Matched two-pod start spans both workers",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Immutable runtime image identities were captured",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "eligible_for_comparison": true,
+      "passed": true
+    },
+    {
+      "id": "routing-adaptive-3-20261214T195523-f8e4",
+      "status": "completed",
+      "checks": [
+        {
+          "name": "Actual Locust duration covers the full configured profile",
+          "passed": true,
+          "detail": {
+            "actual": 120.99622990000353,
+            "planned": 120
+          }
+        },
+        {
+          "name": "Target is the exact loopback router",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual completion has no cleanup error",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw request count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw failure count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Saved request/resource metrics reproduce from actual raw observations",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "name": "Saved pod distribution reproduces from raw observations",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Coverage is explicit and bounded",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Every successful request has actual pod UID and expected strategy",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Matched two-pod start spans both workers",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Immutable runtime image identities were captured",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "eligible_for_comparison": true,
+      "passed": true
+    },
+    {
+      "id": "routing-least_connections-1-20261214T193448-d2b1",
+      "status": "completed",
+      "checks": [
+        {
+          "name": "Actual Locust duration covers the full configured profile",
+          "passed": true,
+          "detail": {
+            "actual": 121.06900109999697,
+            "planned": 120
+          }
+        },
+        {
+          "name": "Target is the exact loopback router",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual completion has no cleanup error",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw request count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw failure count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Saved request/resource metrics reproduce from actual raw observations",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "name": "Saved pod distribution reproduces from raw observations",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Coverage is explicit and bounded",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Every successful request has actual pod UID and expected strategy",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Matched two-pod start spans both workers",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Immutable runtime image identities were captured",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "eligible_for_comparison": true,
+      "passed": true
+    },
+    {
+      "id": "routing-least_connections-2-20261214T194312-ad04",
+      "status": "completed",
+      "checks": [
+        {
+          "name": "Actual Locust duration covers the full configured profile",
+          "passed": true,
+          "detail": {
+            "actual": 121.12412069999846,
+            "planned": 120
+          }
+        },
+        {
+          "name": "Target is the exact loopback router",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual completion has no cleanup error",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw request count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw failure count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Saved request/resource metrics reproduce from actual raw observations",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "name": "Saved pod distribution reproduces from raw observations",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Coverage is explicit and bounded",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Every successful request has actual pod UID and expected strategy",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Matched two-pod start spans both workers",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Immutable runtime image identities were captured",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "eligible_for_comparison": true,
+      "passed": true
+    },
+    {
+      "id": "routing-least_connections-3-20261214T200402-7bbd",
+      "status": "completed",
+      "checks": [
+        {
+          "name": "Actual Locust duration covers the full configured profile",
+          "passed": true,
+          "detail": {
+            "actual": 120.91869900000165,
+            "planned": 120
+          }
+        },
+        {
+          "name": "Target is the exact loopback router",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual completion has no cleanup error",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw request count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw failure count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Saved request/resource metrics reproduce from actual raw observations",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "name": "Saved pod distribution reproduces from raw observations",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Coverage is explicit and bounded",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Every successful request has actual pod UID and expected strategy",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Matched two-pod start spans both workers",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Immutable runtime image identities were captured",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "eligible_for_comparison": true,
+      "passed": true
+    },
+    {
+      "id": "routing-round_robin-1-20261214T192457-7533",
+      "status": "failed",
+      "checks": [],
+      "eligible_for_comparison": false,
+      "retained_failure_or_interruption": true,
+      "passed": true
+    },
+    {
+      "id": "routing-round_robin-1-20261214T193047-97dc",
+      "status": "completed",
+      "checks": [
+        {
+          "name": "Actual Locust duration covers the full configured profile",
+          "passed": true,
+          "detail": {
+            "actual": 121.00102939999488,
+            "planned": 120
+          }
+        },
+        {
+          "name": "Target is the exact loopback router",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual completion has no cleanup error",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw request count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw failure count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Saved request/resource metrics reproduce from actual raw observations",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "name": "Saved pod distribution reproduces from raw observations",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Coverage is explicit and bounded",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Every successful request has actual pod UID and expected strategy",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Matched two-pod start spans both workers",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Immutable runtime image identities were captured",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "eligible_for_comparison": true,
+      "passed": true
+    },
+    {
+      "id": "routing-round_robin-2-20261214T195121-5b0c",
+      "status": "completed",
+      "checks": [
+        {
+          "name": "Actual Locust duration covers the full configured profile",
+          "passed": true,
+          "detail": {
+            "actual": 121.35920500000066,
+            "planned": 120
+          }
+        },
+        {
+          "name": "Target is the exact loopback router",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual completion has no cleanup error",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw request count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw failure count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Saved request/resource metrics reproduce from actual raw observations",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "name": "Saved pod distribution reproduces from raw observations",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Coverage is explicit and bounded",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Every successful request has actual pod UID and expected strategy",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Matched two-pod start spans both workers",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Immutable runtime image identities were captured",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "eligible_for_comparison": true,
+      "passed": true
+    },
+    {
+      "id": "routing-round_robin-3-20261214T195958-e17c",
+      "status": "completed",
+      "checks": [
+        {
+          "name": "Actual Locust duration covers the full configured profile",
+          "passed": true,
+          "detail": {
+            "actual": 120.88006039999891,
+            "planned": 120
+          }
+        },
+        {
+          "name": "Target is the exact loopback router",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual completion has no cleanup error",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw request count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw failure count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Saved request/resource metrics reproduce from actual raw observations",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "name": "Saved pod distribution reproduces from raw observations",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Coverage is explicit and bounded",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Every successful request has actual pod UID and expected strategy",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Matched two-pod start spans both workers",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Immutable runtime image identities were captured",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "eligible_for_comparison": true,
+      "passed": true
+    },
+    {
+      "id": "scaling-custom-1-20261214T141432-af18",
+      "status": "completed",
+      "checks": [
+        {
+          "name": "Actual Locust duration covers the full configured profile",
+          "passed": true,
+          "detail": {
+            "actual": 360.583449400001,
+            "planned": 360
+          }
+        },
+        {
+          "name": "Target is the exact loopback router",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual completion has no cleanup error",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw request count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw failure count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Saved request/resource metrics reproduce from actual raw observations",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "name": "Saved pod distribution reproduces from raw observations",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Coverage is explicit and bounded",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Every successful request has actual pod UID and expected strategy",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Matched two-pod start spans both workers",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Immutable runtime image identities were captured",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "eligible_for_comparison": true,
+      "passed": true
+    },
+    {
+      "id": "scaling-custom-2-20261214T142825-c753",
+      "status": "completed",
+      "checks": [
+        {
+          "name": "Actual Locust duration covers the full configured profile",
+          "passed": true,
+          "detail": {
+            "actual": 360.65875820000656,
+            "planned": 360
+          }
+        },
+        {
+          "name": "Target is the exact loopback router",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual completion has no cleanup error",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw request count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw failure count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Saved request/resource metrics reproduce from actual raw observations",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "name": "Saved pod distribution reproduces from raw observations",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Coverage is explicit and bounded",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Every successful request has actual pod UID and expected strategy",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Matched two-pod start spans both workers",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Immutable runtime image identities were captured",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "eligible_for_comparison": true,
+      "passed": true
+    },
+    {
+      "id": "scaling-custom-3-20261214T144200-22d6",
+      "status": "completed",
+      "checks": [
+        {
+          "name": "Actual Locust duration covers the full configured profile",
+          "passed": true,
+          "detail": {
+            "actual": 360.8259732000006,
+            "planned": 360
+          }
+        },
+        {
+          "name": "Target is the exact loopback router",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual completion has no cleanup error",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw request count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw failure count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Saved request/resource metrics reproduce from actual raw observations",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "name": "Saved pod distribution reproduces from raw observations",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Coverage is explicit and bounded",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Every successful request has actual pod UID and expected strategy",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Matched two-pod start spans both workers",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Immutable runtime image identities were captured",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "eligible_for_comparison": true,
+      "passed": true
+    },
+    {
+      "id": "scaling-fixed-1-20261214T140034-2dad",
+      "status": "completed",
+      "checks": [
+        {
+          "name": "Actual Locust duration covers the full configured profile",
+          "passed": true,
+          "detail": {
+            "actual": 361.2458762000024,
+            "planned": 360
+          }
+        },
+        {
+          "name": "Target is the exact loopback router",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual completion has no cleanup error",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw request count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw failure count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Saved request/resource metrics reproduce from actual raw observations",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "name": "Saved pod distribution reproduces from raw observations",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Coverage is explicit and bounded",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Every successful request has actual pod UID and expected strategy",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Matched two-pod start spans both workers",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Immutable runtime image identities were captured",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "eligible_for_comparison": true,
+      "passed": true
+    },
+    {
+      "id": "scaling-fixed-2-20261214T143510-53cb",
+      "status": "completed",
+      "checks": [
+        {
+          "name": "Actual Locust duration covers the full configured profile",
+          "passed": true,
+          "detail": {
+            "actual": 360.91522719999193,
+            "planned": 360
+          }
+        },
+        {
+          "name": "Target is the exact loopback router",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual completion has no cleanup error",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw request count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw failure count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Saved request/resource metrics reproduce from actual raw observations",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "name": "Saved pod distribution reproduces from raw observations",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Coverage is explicit and bounded",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Every successful request has actual pod UID and expected strategy",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Matched two-pod start spans both workers",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Immutable runtime image identities were captured",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "eligible_for_comparison": true,
+      "passed": true
+    },
+    {
+      "id": "scaling-fixed-3-20261214T144850-04dd",
+      "status": "completed",
+      "checks": [
+        {
+          "name": "Actual Locust duration covers the full configured profile",
+          "passed": true,
+          "detail": {
+            "actual": 360.4050028000056,
+            "planned": 360
+          }
+        },
+        {
+          "name": "Target is the exact loopback router",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual completion has no cleanup error",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw request count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw failure count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Saved request/resource metrics reproduce from actual raw observations",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "name": "Saved pod distribution reproduces from raw observations",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Coverage is explicit and bounded",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Every successful request has actual pod UID and expected strategy",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Matched two-pod start spans both workers",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Immutable runtime image identities were captured",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "eligible_for_comparison": true,
+      "passed": true
+    },
+    {
+      "id": "scaling-hpa-1-20261214T140730-6ab3",
+      "status": "completed",
+      "checks": [
+        {
+          "name": "Actual Locust duration covers the full configured profile",
+          "passed": true,
+          "detail": {
+            "actual": 360.7197279999964,
+            "planned": 360
+          }
+        },
+        {
+          "name": "Target is the exact loopback router",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual completion has no cleanup error",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw request count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw failure count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Saved request/resource metrics reproduce from actual raw observations",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "name": "Saved pod distribution reproduces from raw observations",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Coverage is explicit and bounded",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Every successful request has actual pod UID and expected strategy",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Matched two-pod start spans both workers",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Immutable runtime image identities were captured",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "eligible_for_comparison": true,
+      "passed": true
+    },
+    {
+      "id": "scaling-hpa-2-20261214T142121-4d41",
+      "status": "completed",
+      "checks": [
+        {
+          "name": "Actual Locust duration covers the full configured profile",
+          "passed": true,
+          "detail": {
+            "actual": 360.6760007999983,
+            "planned": 360
+          }
+        },
+        {
+          "name": "Target is the exact loopback router",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual completion has no cleanup error",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw request count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw failure count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Saved request/resource metrics reproduce from actual raw observations",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "name": "Saved pod distribution reproduces from raw observations",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Coverage is explicit and bounded",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Every successful request has actual pod UID and expected strategy",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Matched two-pod start spans both workers",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Immutable runtime image identities were captured",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "eligible_for_comparison": true,
+      "passed": true
+    },
+    {
+      "id": "scaling-hpa-3-20261214T145537-e74f",
+      "status": "completed",
+      "checks": [
+        {
+          "name": "Actual Locust duration covers the full configured profile",
+          "passed": true,
+          "detail": {
+            "actual": 360.85020950000035,
+            "planned": 360
+          }
+        },
+        {
+          "name": "Target is the exact loopback router",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Actual completion has no cleanup error",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw request count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Raw failure count matches actual Locust completion",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Saved request/resource metrics reproduce from actual raw observations",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "name": "Saved pod distribution reproduces from raw observations",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Coverage is explicit and bounded",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Every successful request has actual pod UID and expected strategy",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Matched two-pod start spans both workers",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "Immutable runtime image identities were captured",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "eligible_for_comparison": true,
+      "passed": true
+    }
+  ],
+  "matrix": [
+    {
+      "scenario": "scaling",
+      "configuration": "fixed",
+      "repetition": 1,
+      "verified_run_ids": [
+        "scaling-fixed-1-20261214T140034-2dad"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "scaling",
+      "configuration": "hpa",
+      "repetition": 1,
+      "verified_run_ids": [
+        "scaling-hpa-1-20261214T140730-6ab3"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "scaling",
+      "configuration": "custom",
+      "repetition": 1,
+      "verified_run_ids": [
+        "scaling-custom-1-20261214T141432-af18"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "scaling",
+      "configuration": "hpa",
+      "repetition": 2,
+      "verified_run_ids": [
+        "scaling-hpa-2-20261214T142121-4d41"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "scaling",
+      "configuration": "custom",
+      "repetition": 2,
+      "verified_run_ids": [
+        "scaling-custom-2-20261214T142825-c753"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "scaling",
+      "configuration": "fixed",
+      "repetition": 2,
+      "verified_run_ids": [
+        "scaling-fixed-2-20261214T143510-53cb"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "scaling",
+      "configuration": "custom",
+      "repetition": 3,
+      "verified_run_ids": [
+        "scaling-custom-3-20261214T144200-22d6"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "scaling",
+      "configuration": "fixed",
+      "repetition": 3,
+      "verified_run_ids": [
+        "scaling-fixed-3-20261214T144850-04dd"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "scaling",
+      "configuration": "hpa",
+      "repetition": 3,
+      "verified_run_ids": [
+        "scaling-hpa-3-20261214T145537-e74f"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "routing",
+      "configuration": "round_robin",
+      "repetition": 1,
+      "verified_run_ids": [
+        "routing-round_robin-1-20261214T193047-97dc"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "routing",
+      "configuration": "least_connections",
+      "repetition": 1,
+      "verified_run_ids": [
+        "routing-least_connections-1-20261214T193448-d2b1"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "routing",
+      "configuration": "adaptive",
+      "repetition": 1,
+      "verified_run_ids": [
+        "routing-adaptive-1-20261214T193852-fb0c"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "routing",
+      "configuration": "least_connections",
+      "repetition": 2,
+      "verified_run_ids": [
+        "routing-least_connections-2-20261214T194312-ad04"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "routing",
+      "configuration": "adaptive",
+      "repetition": 2,
+      "verified_run_ids": [
+        "routing-adaptive-2-20261214T194716-9e15"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "routing",
+      "configuration": "round_robin",
+      "repetition": 2,
+      "verified_run_ids": [
+        "routing-round_robin-2-20261214T195121-5b0c"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "routing",
+      "configuration": "adaptive",
+      "repetition": 3,
+      "verified_run_ids": [
+        "routing-adaptive-3-20261214T195523-f8e4"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "routing",
+      "configuration": "round_robin",
+      "repetition": 3,
+      "verified_run_ids": [
+        "routing-round_robin-3-20261214T195958-e17c"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "routing",
+      "configuration": "least_connections",
+      "repetition": 3,
+      "verified_run_ids": [
+        "routing-least_connections-3-20261214T200402-7bbd"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "native_crash",
+      "repetition": 1,
+      "verified_run_ids": [
+        "healing-native-1-20261215T012402-134f"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "assisted_crash",
+      "repetition": 1,
+      "verified_run_ids": [
+        "healing-assisted-1-20261215T012845-e264"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "native_unresponsive",
+      "repetition": 1,
+      "verified_run_ids": [
+        "healing-native-1-20261215T013321-cc6c"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "assisted_unresponsive",
+      "repetition": 1,
+      "verified_run_ids": [
+        "healing-assisted-1-20261215T013802-46a9"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "native_unhealthy",
+      "repetition": 1,
+      "verified_run_ids": [
+        "healing-native-1-20261215T014724-6d54"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "assisted_unhealthy",
+      "repetition": 1,
+      "verified_run_ids": [
+        "healing-assisted-1-20261215T015219-8523"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "native_repeated",
+      "repetition": 1,
+      "verified_run_ids": [
+        "healing-native-1-20261215T015700-ebdf"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "assisted_repeated",
+      "repetition": 1,
+      "verified_run_ids": [
+        "healing-assisted-1-20261215T020157-f70f"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "native_cpu_pressure",
+      "repetition": 1,
+      "verified_run_ids": [
+        "healing-native-1-20261215T020639-f740"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "assisted_cpu_pressure",
+      "repetition": 1,
+      "verified_run_ids": [
+        "healing-assisted-1-20261215T021124-42ca"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "native_memory_pressure",
+      "repetition": 1,
+      "verified_run_ids": [
+        "healing-native-1-20261215T021623-7e34"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "assisted_memory_pressure",
+      "repetition": 1,
+      "verified_run_ids": [
+        "healing-assisted-1-20261215T022132-78a5"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "native_bad_rollout",
+      "repetition": 1,
+      "verified_run_ids": [
+        "healing-native-1-20261215T022616-faa1"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "assisted_bad_rollout",
+      "repetition": 1,
+      "verified_run_ids": [
+        "healing-assisted-1-20261215T023256-988a"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "assisted_crash",
+      "repetition": 2,
+      "verified_run_ids": [
+        "healing-assisted-2-20261215T023643-e757"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "native_crash",
+      "repetition": 2,
+      "verified_run_ids": [
+        "healing-native-2-20261215T024150-9965"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "assisted_unresponsive",
+      "repetition": 2,
+      "verified_run_ids": [
+        "healing-assisted-2-20261215T024651-14b8"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "native_unresponsive",
+      "repetition": 2,
+      "verified_run_ids": [
+        "healing-native-2-20261215T025134-ee1d"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "assisted_unhealthy",
+      "repetition": 2,
+      "verified_run_ids": [
+        "healing-assisted-2-20261215T025632-dd8f"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "native_unhealthy",
+      "repetition": 2,
+      "verified_run_ids": [
+        "healing-native-2-20261215T030133-94e7"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "assisted_repeated",
+      "repetition": 2,
+      "verified_run_ids": [
+        "healing-assisted-2-20261215T030613-0944"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "native_repeated",
+      "repetition": 2,
+      "verified_run_ids": [
+        "healing-native-2-20261215T031058-307a"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "assisted_cpu_pressure",
+      "repetition": 2,
+      "verified_run_ids": [
+        "healing-assisted-2-20261215T031537-3d79"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "native_cpu_pressure",
+      "repetition": 2,
+      "verified_run_ids": [
+        "healing-native-2-20261215T032022-9d70"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "assisted_memory_pressure",
+      "repetition": 2,
+      "verified_run_ids": [
+        "healing-assisted-2-20261215T032751-34ef"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "native_memory_pressure",
+      "repetition": 2,
+      "verified_run_ids": [
+        "healing-native-2-20261215T033231-9fe9"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "assisted_bad_rollout",
+      "repetition": 2,
+      "verified_run_ids": [
+        "healing-assisted-2-20261215T033733-3e88"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "native_bad_rollout",
+      "repetition": 2,
+      "verified_run_ids": [
+        "healing-native-2-20261215T034123-fb4b"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "native_crash",
+      "repetition": 3,
+      "verified_run_ids": [
+        "healing-native-3-20261215T034513-60f1"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "assisted_crash",
+      "repetition": 3,
+      "verified_run_ids": [
+        "healing-assisted-3-20261215T161431-d418"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "native_unresponsive",
+      "repetition": 3,
+      "verified_run_ids": [
+        "healing-native-3-20261215T162109-ade6"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "assisted_unresponsive",
+      "repetition": 3,
+      "verified_run_ids": [
+        "healing-assisted-3-20261215T162619-50f8"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "native_unhealthy",
+      "repetition": 3,
+      "verified_run_ids": [
+        "healing-native-3-20261215T163114-dd27"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "assisted_unhealthy",
+      "repetition": 3,
+      "verified_run_ids": [
+        "healing-assisted-3-20261215T163656-2173"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "native_repeated",
+      "repetition": 3,
+      "verified_run_ids": [
+        "healing-native-3-20261215T164140-1862"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "assisted_repeated",
+      "repetition": 3,
+      "verified_run_ids": [
+        "healing-assisted-3-20261215T164728-6cb0"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "native_cpu_pressure",
+      "repetition": 3,
+      "verified_run_ids": [
+        "healing-native-3-20261215T165237-5d1b"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "assisted_cpu_pressure",
+      "repetition": 3,
+      "verified_run_ids": [
+        "healing-assisted-3-20261215T165732-d2e5"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "native_memory_pressure",
+      "repetition": 3,
+      "verified_run_ids": [
+        "healing-native-3-20261215T170324-85d7"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "assisted_memory_pressure",
+      "repetition": 3,
+      "verified_run_ids": [
+        "healing-assisted-3-20261215T170948-5559"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "native_bad_rollout",
+      "repetition": 3,
+      "verified_run_ids": [
+        "healing-native-3-20261215T171527-2f1c"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "healing",
+      "configuration": "assisted_bad_rollout",
+      "repetition": 3,
+      "verified_run_ids": [
+        "healing-assisted-3-20261215T172019-ca09"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "integrated",
+      "configuration": "adaptive",
+      "repetition": 1,
+      "verified_run_ids": [
+        "integrated-adaptive-1-20261215T172424-f892"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "integrated",
+      "configuration": "adaptive",
+      "repetition": 2,
+      "verified_run_ids": [
+        "integrated-adaptive-2-20261215T173045-83d1"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "integrated",
+      "configuration": "adaptive",
+      "repetition": 3,
+      "verified_run_ids": [
+        "integrated-adaptive-3-20261215T173812-ec56"
+      ],
+      "passed": true
+    }
+  ],
+  "functional_acceptance_passed": true,
+  "matrix_verified_cells": 63,
+  "matrix_required_cells": 63,
+  "all_attempts_retained": 70
+}

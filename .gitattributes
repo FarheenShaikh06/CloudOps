@@ -4,3 +4,4 @@
 Dockerfile text eol=lf
 *.yaml text eol=lf
 results/benchmarks/** -text whitespace=cr-at-eol
+results/benchmarks/**/*.svg -text whitespace=cr-at-eol,-blank-at-eol

@@ -4,25 +4,51 @@ Updated 2026-12-15 PKT.
 
 ## Current checkpoint
 
-Phase 10–11 work started on 2026-12-14 PKT under docs/phase10-11-request.md, superseding the earlier Phase 9 stop. Shared mutations and benchmark runs remain serialized. The recovery evidence through repetition 2 and the restart checkpoint were pushed as `33b7e7f`.
+Phases 1–9 are verified. Phase 10 measured all 63 primary Locust cells and
+the complete attempt collection is retained. Phase 11 verification is in
+progress. The current runtime is cloudops-runtime:0.10.1. The original
+three kind nodes, sample workload image and persistent claims remain.
+Academic report, slides and recording are deferred.
 
-The restart health gate verified the original three node UIDs, all project deployments, seven healthy Prometheus targets and the Metrics API. Floci's previous container was OOM-killed at 64 MiB while reopening its persisted data. With 1.73 GiB available in the Docker VM, the single Floci pod's memory cap was raised to 128 MiB. The replacement used 93 MiB with zero restarts at the health checkpoint and retained the same PVC. The first normal start failed during monitoring address reconciliation. The retry restored all four loopback endpoints. See `evidence/phase10-restart-health-initial.json` and `evidence/phase10-restart-health-verified.json`.
+## Phase 10 benchmark and restart evidence
 
-**Phases 1–9 are verified.** Phase 7 ccbc43d, Phase 8 991f979 and Phase 9 8d82c97 remain retained milestones. Current authorization continues through Phase 11 under docs/phase10-11-request.md. Academic report, slides and recording remain deferred.
-
-## Phase 10 — retained benchmark checkpoint, not complete
-
-After validating placement, the retained evidence supports **47 of 63 primary cells complete**: nine scaling cells (three each fixed/HPA/custom), nine routing cells (three each round-robin/least-connections/adaptive), and 29 healing cells. The 13 remaining healing cells are the unfinished third repetitions, and all three integrated cells remain outstanding. The assisted-crash repetition-3 attempt is recorded as interrupted. A real crash was applied and the last progress sample is 52.8 seconds into the workload. The original running record and all partial files are retained with hashes in `evidence/phase10-0852-restart-interruption.json`. An earlier routing conditioner attempt failed and an earlier native-crash attempt was also interrupted. No attempt was removed. The separate pilot remains excluded from primary groups.
-
-All nine scaling cells have zero measured request failures; their run-level p95 means are 417.459 ms fixed (SD 3.880), 429.557 ms HPA (45.227) and 412.348 ms custom (109.080). HPA and custom runs observed four replicas and returned to two. The custom variability is substantial, so these retained values do not support a superiority claim. All nine completed routing cells also have zero measured request failures. The first round-robin attempt remains separately failed because conditioner closure was not confirmed within its initial grace; the replacement repetition is retained with conditioner start/finish receipts and zero exit.
-
-Completed healing artifacts retain raw Locust requests, telemetry, fault receipts, incident/action rows, actor attribution and protocol/functional outcomes. Native restarts, CloudOps actions, censored bad-rollout recovery and pressure non-trigger observations remain distinct; a pressure row whose unchanged detector threshold was not sustained is retained rather than rerun. Clock, rollout and pressure reviews preserve the original request CSV hashes; the initial failing XML evidence remains alongside corrected focused evidence. The latest retained recovery-harness XML records 210 tests with 209 passed and one Windows symlink-privilege skip. Benchmark manifests identify `cloudops-runtime:0.10.0`. The restart-focused run passed 50 checks in `evidence/phase10-restart-focused-tests.xml`.
-
-The host-only Locust harness and resumable exclusive matrix retain raw CSV/JSON/telemetry, conditions, artifact hashes and failed/incomplete attempts under `results/benchmarks/`. Calculation/export, protected benchmark API/storage, Evaluation UI and optional outbox archival are implemented in source; actual populated graph/API/dashboard/archive inspection remains pending.
-
-Outstanding Phase 10/11 gates are the remaining healing/integrated cells, actual integrated Floci acceptance, populated graph/API/dashboard/browser inspection, final regressions, live lifecycle stop/start/restart persistence, clean-checkout byte/hash verification, all-row requirements audit and reviewed publication.
-
-Three full post-restart trials started with both sample replicas on one worker. The placement review retains the original reports and exact raw hashes in `evidence/phase10-resume-placement-review.json`. The matrix now requires the two-worker placement, and the runner checks that placement before Locust starts. If both replicas are on one worker, it requests one UID-guarded eviction before measurement and waits for the recovered two-worker baseline.
+- 9 scaling, 9 routing, 42 healing and 3 integrated primary cells passed
+  offline evidence validation. The 70 retained attempts include the early
+  pilot, four failures and two interruptions. Raw evidence, an index, CSV
+  exports and four plot sets are under results/benchmarks. Each valid trial
+  from this resume was pushed before starting the next.
+- The 08:52 restart interrupted assisted crash repetition 3 after an actual
+  injected crash. Its original report, 52.8-second checkpoint and artifact
+  hashes are retained in evidence/phase10-0852-restart-interruption.json.
+  Three full post-restart runs started with both replicas on one worker.
+  Their measurements and original reports remain in Git. The three trials
+  were repeated with one replica per worker after a UID-bound preflight
+  placement repair was added. See evidence/phase10-resume-placement-review.json.
+- The initial recovery found Floci OOM-killed at its 64 MiB cap while
+  reopening persisted data. A 128 MiB cap restored the same persistent
+  deployment. The recovered pod used 93 MiB at the restart checkpoint.
+  Original node UIDs, all deployment readiness, resource metrics, scoped
+  RBAC and all seven Prometheus targets were verified.
+- All scaling and routing trials had zero measured request failures. HPA
+  and custom scaling reached four replicas and returned to two. Their
+  mean run p95 values were 429.56 and 412.35 ms respectively, with sample
+  SDs of 45.23 and 109.08 ms. Fixed mean p95 was 417.46 ms (SD 3.88).
+  The routing means ranged from 370.39 to 374.65 ms. Variation and shared
+  laptop resources constrain interpretation.
+- All three integrated trials passed scaling, new-pod traffic, recovery,
+  incident persistence and matching local SNS/SQS, S3 and CloudWatch Logs
+  validation. They attempted 8,770 requests with four failures. Three
+  assisted bad rolls recorded verified automated rollback. Native bad
+  rolls were censored before operator restoration. See the
+  [results guide](docs/benchmark-results-guide.md).
+- The populated API returned all 70 imported reports unchanged. All 726
+  artifacts matched local bytes and SHA-256 in Floci S3. See
+  evidence/phase10-benchmark-archive.json. Runtime 0.10.1 was deployed
+  after the measurements, which used 0.10.0.
+- Final source checks so far passed 220 Python tests, six frontend tests
+  and a production frontend build, with one Windows symlink-privilege skip.
+  Prior live Linux evidence covers symlink containment. Final live
+  regressions, restart and dashboard inspection are in progress.
 
 ## Phase 9 — verified
 

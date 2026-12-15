@@ -14,7 +14,7 @@ Pinned release: [Floci 2.6.0](https://github.com/floci-io/floci/releases/tag/2.6
 
 Only S3, SQS, SNS and cloudwatchlogs are enabled from the pinned source configuration. Service-link environment injection is disabled and FLOCI_PORT is explicit; otherwise Kubernetes injected a tcp:// value into the port setting. No Docker socket, cloud account or public cloud endpoint is used.
 
-The resource gate measured Windows physical RAM and actual shared Docker-VM MemAvailable before deployment. It requires 384MiB host and 512MiB VM headroom. Floci requests 16Mi/20m and is limited to 64Mi/300m; running memory was about 42–47Mi. Its PVC requests 256Mi; local-path requests are not disk quotas. Monitor host disk and archive growth. The three existing nodes and core components were preserved.
+The resource gate measured Windows physical RAM and actual shared Docker-VM MemAvailable before deployment. It requires 384MiB host and 512MiB VM headroom. The Phase 9 baseline requested 16 MiB/20m and used a 64 MiB/300m cap, with about 42–47 MiB observed. During Phase 10, reopening persisted data hit the 64 MiB cap. The active cap is 128 MiB/300m, with 93 MiB observed after the recovery. See evidence/phase10-restart-health-verified.json. Its PVC requests 256Mi; local-path requests are not disk quotas. Monitor host disk and archive growth. The three existing nodes and core components were preserved.
 
 ## SDK boundary
 

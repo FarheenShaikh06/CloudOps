@@ -1,0 +1,314 @@
+{
+  "checks": {
+    "context": {
+      "context": "kind-cloudops",
+      "ok": true
+    },
+    "deployments": {
+      "deployments": {
+        "cloudops": [
+          {
+            "available": 2,
+            "desired": 2,
+            "name": "cloudops-sample",
+            "ready": true,
+            "updated": 2
+          }
+        ],
+        "cloudops-management": [
+          {
+            "available": 1,
+            "desired": 1,
+            "name": "cloudops-manager",
+            "ready": true,
+            "updated": 1
+          },
+          {
+            "available": 1,
+            "desired": 1,
+            "name": "cloudops-router",
+            "ready": true,
+            "updated": 1
+          }
+        ],
+        "cloudops-monitoring": [
+          {
+            "available": 1,
+            "desired": 1,
+            "name": "metrics-server",
+            "ready": true,
+            "updated": 1
+          },
+          {
+            "available": 1,
+            "desired": 1,
+            "name": "prometheus",
+            "ready": true,
+            "updated": 1
+          }
+        ],
+        "cloudops-services": [
+          {
+            "available": 1,
+            "desired": 1,
+            "name": "floci",
+            "ready": true,
+            "updated": 1
+          }
+        ]
+      },
+      "ok": true,
+      "ready": true
+    },
+    "docker": {
+      "cpus": 12,
+      "memory_bytes": 3933425664,
+      "ok": true,
+      "os": "linux",
+      "server": "29.1.3"
+    },
+    "http": {
+      "ok": true,
+      "ready": true,
+      "services": {
+        "manager": {
+          "ready": true,
+          "status": 200
+        },
+        "prometheus": {
+          "ready": true,
+          "status": 200
+        },
+        "router": {
+          "ready": true,
+          "status": 200
+        },
+        "sample": {
+          "ready": true,
+          "status": 200
+        }
+      },
+      "targets": {
+        "active": 7,
+        "available": true,
+        "jobs": [
+          "cloudops-app",
+          "cloudops-router",
+          "kubelet-resource",
+          "prometheus"
+        ],
+        "status": 200,
+        "up": 7
+      }
+    },
+    "metrics_api": {
+      "available": true,
+      "nodes": 3,
+      "ok": true,
+      "owned_pods": 7
+    },
+    "node_containers": {
+      "nodes": [
+        {
+          "name": "cloudops-control-plane",
+          "running": true,
+          "status": "running"
+        },
+        {
+          "name": "cloudops-worker",
+          "running": true,
+          "status": "running"
+        },
+        {
+          "name": "cloudops-worker2",
+          "running": true,
+          "status": "running"
+        }
+      ],
+      "ok": true
+    },
+    "nodes": {
+      "nodes": [
+        {
+          "internal_ip": "172.18.0.4",
+          "kubelet_version": "v1.34.11",
+          "name": "cloudops-control-plane",
+          "ready": true,
+          "role": "control-plane",
+          "uid": "06de8457-abd1-4019-af91-76c68d2884e5"
+        },
+        {
+          "internal_ip": "172.18.0.3",
+          "kubelet_version": "v1.34.11",
+          "name": "cloudops-worker",
+          "ready": true,
+          "role": "workload",
+          "uid": "aa4b9d1d-af9a-4286-a721-3586c6e1d66a"
+        },
+        {
+          "internal_ip": "172.18.0.2",
+          "kubelet_version": "v1.34.11",
+          "name": "cloudops-worker2",
+          "ready": true,
+          "role": "workload",
+          "uid": "076dceaf-8a28-43bf-b9e5-b33c48df1abd"
+        }
+      ],
+      "ok": true
+    },
+    "ownership": {
+      "cluster": "cloudops",
+      "context": "kind-cloudops",
+      "ok": true
+    },
+    "pods": {
+      "namespaces": {
+        "cloudops": {
+          "count": 2,
+          "missing_required_apps": [],
+          "pods": [
+            {
+              "name": "cloudops-sample-548f5c777-fcmvr",
+              "namespace": "cloudops",
+              "node": "cloudops-worker2",
+              "phase": "Running",
+              "ready": true,
+              "restarts": 0
+            },
+            {
+              "name": "cloudops-sample-548f5c777-zvtwq",
+              "namespace": "cloudops",
+              "node": "cloudops-worker",
+              "phase": "Running",
+              "ready": true,
+              "restarts": 0
+            }
+          ],
+          "ready": 2
+        },
+        "cloudops-management": {
+          "count": 2,
+          "missing_required_apps": [],
+          "pods": [
+            {
+              "name": "cloudops-manager-55696d9fb4-j82x8",
+              "namespace": "cloudops-management",
+              "node": "cloudops-worker",
+              "phase": "Running",
+              "ready": true,
+              "restarts": 0
+            },
+            {
+              "name": "cloudops-router-6f77dfcfff-5spng",
+              "namespace": "cloudops-management",
+              "node": "cloudops-worker",
+              "phase": "Running",
+              "ready": true,
+              "restarts": 0
+            }
+          ],
+          "ready": 2
+        },
+        "cloudops-monitoring": {
+          "count": 2,
+          "missing_required_apps": [],
+          "pods": [
+            {
+              "name": "metrics-server-745b6b9db6-d5xm5",
+              "namespace": "cloudops-monitoring",
+              "node": "cloudops-worker",
+              "phase": "Running",
+              "ready": true,
+              "restarts": 0
+            },
+            {
+              "name": "prometheus-78db679f45-7pttl",
+              "namespace": "cloudops-monitoring",
+              "node": "cloudops-worker2",
+              "phase": "Running",
+              "ready": true,
+              "restarts": 0
+            }
+          ],
+          "ready": 2
+        },
+        "cloudops-services": {
+          "count": 1,
+          "missing_required_apps": [],
+          "pods": [
+            {
+              "name": "floci-89b686648-7s82d",
+              "namespace": "cloudops-services",
+              "node": "cloudops-worker",
+              "phase": "Running",
+              "ready": true,
+              "restarts": 0
+            }
+          ],
+          "ready": 1
+        }
+      },
+      "ok": true,
+      "placements": [
+        {
+          "name": "cloudops-sample-548f5c777-fcmvr",
+          "node": "cloudops-worker2",
+          "ready": true
+        },
+        {
+          "name": "cloudops-sample-548f5c777-zvtwq",
+          "node": "cloudops-worker",
+          "ready": true
+        }
+      ],
+      "probes": true,
+      "ready": true,
+      "required_apps": true,
+      "resources": true
+    },
+    "rbac": {
+      "checks": [
+        {
+          "expected": "yes",
+          "name": "observer_list_pods",
+          "observed": "yes",
+          "passed": true
+        },
+        {
+          "expected": "no",
+          "name": "observer_get_secrets",
+          "observed": "no",
+          "passed": true
+        },
+        {
+          "expected": "no",
+          "name": "observer_delete_pods",
+          "observed": "no",
+          "passed": true
+        },
+        {
+          "expected": "yes",
+          "name": "manager_get_pod_logs",
+          "observed": "yes",
+          "passed": true
+        },
+        {
+          "expected": "yes",
+          "name": "manager_delete_workload_pods",
+          "observed": "yes",
+          "passed": true
+        },
+        {
+          "expected": "no",
+          "name": "manager_cannot_delete_system_pods",
+          "observed": "no",
+          "passed": true
+        }
+      ],
+      "ok": true,
+      "passed": true
+    }
+  },
+  "observed_at": "2026-12-15T17:46:28.690851+00:00",
+  "ok": true
+}
