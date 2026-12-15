@@ -2,7 +2,7 @@
 
 Local cloud-native infrastructure management for CE408. Kubernetes and the custom management engine are the core; Floci is an optional AWS-compatible service layer after the core is stable. No real cloud resources or accounts are used.
 
-**Development status:** Phases 1–9 are verified. Phase 10 validated all 63 primary Locust trials. The 70 retained attempts and 726 S3-verified artifacts are documented in the [benchmark results guide](docs/benchmark-results-guide.md). The current runtime is cloudops-runtime:0.10.1. Phase 11 verification is in progress. See [PROJECT_STATUS.md](PROJECT_STATUS.md) and [FINAL_PROJECT_AUDIT.md](FINAL_PROJECT_AUDIT.md).
+**Development status:** Phases 1–9 are verified. Phase 10 validated all 63 primary Locust trials. The 70 retained attempts and 726 S3-verified artifacts are documented in the [benchmark results guide](docs/benchmark-results-guide.md). The current runtime is cloudops-runtime:0.10.2. Phase 11 verification is in progress. See [PROJECT_STATUS.md](PROJECT_STATUS.md) and [FINAL_PROJECT_AUDIT.md](FINAL_PROJECT_AUDIT.md).
 
 - [Unified requirements](PROJECT_SPEC.md)
 - [Architecture diagram](docs/architecture.md)

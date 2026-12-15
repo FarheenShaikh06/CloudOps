@@ -1,0 +1,395 @@
+{
+  "observed_at": "2026-12-15T17:55:12.327716+00:00",
+  "passed": true,
+  "failures": {},
+  "before": {
+    "readiness_retries": [],
+    "health": {
+      "at": "2026-12-15T17:55:16.617073+00:00",
+      "node_uids": {
+        "cloudops-control-plane": "06de8457-abd1-4019-af91-76c68d2884e5",
+        "cloudops-worker": "aa4b9d1d-af9a-4286-a721-3586c6e1d66a",
+        "cloudops-worker2": "076dceaf-8a28-43bf-b9e5-b33c48df1abd"
+      },
+      "platform": {
+        "ownership": true,
+        "context": true,
+        "docker": true,
+        "node_containers": true,
+        "nodes": true,
+        "pods": true,
+        "deployments": true,
+        "metrics_api": true,
+        "rbac": true,
+        "http": true
+      },
+      "metrics": {
+        "available": true,
+        "nodes": 3,
+        "owned_pods": 7,
+        "ok": true
+      },
+      "targets": {
+        "available": true,
+        "status": 200,
+        "active": 7,
+        "up": 7,
+        "jobs": [
+          "cloudops-app",
+          "cloudops-router",
+          "kubelet-resource",
+          "prometheus"
+        ]
+      },
+      "loopback": {
+        "http://127.0.0.1:18080/identity": 200,
+        "http://127.0.0.1:18081/identity": 200,
+        "http://127.0.0.1:18083/": 200,
+        "http://127.0.0.1:18083/docs": 200,
+        "http://127.0.0.1:18090/-/ready": 200
+      },
+      "identities": {
+        "http://127.0.0.1:18080/identity": "cloudops-sample-548f5c777-fcmvr",
+        "http://127.0.0.1:18081/identity": "cloudops-sample-548f5c777-zvtwq"
+      },
+      "floci_connected": true,
+      "manager_leader": true,
+      "healing_enabled": true,
+      "available_replicas": 2,
+      "policy": {
+        "mode": "fixed",
+        "fixed_replicas": 2,
+        "min_replicas": 2,
+        "max_replicas": 4,
+        "cpu_target_percent": 70.0,
+        "memory_target_fraction": 0.75,
+        "rps_per_pod": 4.0,
+        "latency_target_seconds": 0.3,
+        "failure_target_fraction": 0.05,
+        "scale_up_cooldown": 10,
+        "scale_down_cooldown": 15,
+        "stabilization_seconds": 20
+      },
+      "routing": "adaptive",
+      "fault_window": "disabled",
+      "active_incidents": 0
+    },
+    "pvcs": {
+      "cloudops-management/cloudops-manager-data": {
+        "uid": "0030d21d-6257-4952-b35a-fe6d0680585d",
+        "volume": "pvc-0030d21d-6257-4952-b35a-fe6d0680585d"
+      },
+      "cloudops-monitoring/prometheus-data": {
+        "uid": "130ca3e6-0606-448c-830a-ac9ef504f3fb",
+        "volume": "pvc-130ca3e6-0606-448c-830a-ac9ef504f3fb"
+      },
+      "cloudops-services/floci-data": {
+        "uid": "cdb679c5-bf31-4dba-bed3-dc8a81484de3",
+        "volume": "pvc-cdb679c5-bf31-4dba-bed3-dc8a81484de3"
+      }
+    },
+    "sqlite": {
+      "history": {
+        "incidents": {
+          "count": 133,
+          "latest_id": 133,
+          "sha256": "bdda82a99a5a36e895eedfe28c8672ba199188b217188f5b27309b9558f5cef1"
+        },
+        "actions": {
+          "count": 54,
+          "latest_id": 54,
+          "sha256": "9314d324c221256f10d8cbd4d3aab1959f553ff488e84588e87a1a6968070bea"
+        },
+        "events": {
+          "count": 100,
+          "latest_id": 1646,
+          "sha256": "ceb5536108c955a41f86a9ded5a04e24a9093e97da56f837dea5531c6138450d"
+        },
+        "decisions": {
+          "count": 100,
+          "latest_id": 14766,
+          "sha256": "aacf77a35b85e0fa8a194134aae0739ad2cc107e78ad33bfd45d4511b22192b9"
+        }
+      },
+      "benchmarks": 70,
+      "pilot_sha256": "a323010aec38e47fb09125450381c89e26d85f0b428e25432fb241141a67f58d",
+      "reports_sha256": "c2aa80fb52ab1af391d3218e787c6a9660fe832d89e6e97a962b291fe3f2a284"
+    },
+    "benchmark": {
+      "id": "pilot-fixed-1-20261214T130434-f466",
+      "requests": 166,
+      "artifact": {
+        "name": "requests.csv",
+        "sha256": "47dc358ee8295b178180a671b968fb03bd00002083ea2485b198b524a3af8549",
+        "size": 22028
+      },
+      "sha256": {
+        "local": "47dc358ee8295b178180a671b968fb03bd00002083ea2485b198b524a3af8549",
+        "api": "47dc358ee8295b178180a671b968fb03bd00002083ea2485b198b524a3af8549",
+        "s3": "47dc358ee8295b178180a671b968fb03bd00002083ea2485b198b524a3af8549"
+      }
+    },
+    "docker": {
+      "at": "2026-12-15T17:55:18.551338+00:00",
+      "ids": {
+        "cloudops-control-plane": "5e1fe53e5634bc9738e9ee5d1a86df17ded97d7d9c96df22acf2e77a2994b054",
+        "cloudops-worker": "a5da02f896e1491a39a584a41e8b31779460dbc36d9206d1ceaebef9800390a0",
+        "cloudops-worker2": "05fc9dd150135353673221fe8306856cedc1fb7e4bf7d1f9e10d250a51de29ea"
+      },
+      "nodes": {
+        "cloudops-control-plane": {
+          "status": "running",
+          "started_at": "2026-12-15T15:50:08.453820918Z",
+          "restarts": 0
+        },
+        "cloudops-worker": {
+          "status": "running",
+          "started_at": "2026-12-15T15:50:08.45108028Z",
+          "restarts": 0
+        },
+        "cloudops-worker2": {
+          "status": "running",
+          "started_at": "2026-12-15T15:50:08.448697078Z",
+          "restarts": 0
+        }
+      },
+      "unrelated_running": {
+        "count": 0,
+        "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+      }
+    }
+  },
+  "stop": {
+    "at": "2026-12-15T17:55:26.237861+00:00",
+    "ok": true,
+    "disarmed": true,
+    "action_status": {
+      "stop_traffic": 200,
+      "disable_fault_window": 200,
+      "fixed_two_replicas": 200
+    },
+    "helper": "stopped",
+    "nodes": {
+      "stopped": [
+        "cloudops-control-plane",
+        "cloudops-worker",
+        "cloudops-worker2"
+      ],
+      "already_stopped": []
+    }
+  },
+  "stopped": {
+    "at": "2026-12-15T17:55:26.517458+00:00",
+    "ids": {
+      "cloudops-control-plane": "5e1fe53e5634bc9738e9ee5d1a86df17ded97d7d9c96df22acf2e77a2994b054",
+      "cloudops-worker": "a5da02f896e1491a39a584a41e8b31779460dbc36d9206d1ceaebef9800390a0",
+      "cloudops-worker2": "05fc9dd150135353673221fe8306856cedc1fb7e4bf7d1f9e10d250a51de29ea"
+    },
+    "nodes": {
+      "cloudops-control-plane": {
+        "status": "exited",
+        "started_at": "2026-12-15T15:50:08.453820918Z",
+        "restarts": 0
+      },
+      "cloudops-worker": {
+        "status": "exited",
+        "started_at": "2026-12-15T15:50:08.45108028Z",
+        "restarts": 0
+      },
+      "cloudops-worker2": {
+        "status": "exited",
+        "started_at": "2026-12-15T15:50:08.448697078Z",
+        "restarts": 0
+      }
+    },
+    "unrelated_running": {
+      "count": 0,
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    }
+  },
+  "start_attempts": [
+    {
+      "at": "2026-12-15T17:56:34.677684+00:00",
+      "started": [
+        "cloudops-control-plane",
+        "cloudops-worker",
+        "cloudops-worker2"
+      ],
+      "access": "started"
+    }
+  ],
+  "after": {
+    "readiness_retries": [
+      {
+        "at": "2026-12-15T17:56:37.364516+00:00",
+        "error": "CheckFailed",
+        "check": "seven Prometheus targets and fresh resource coverage"
+      },
+      {
+        "at": "2026-12-15T17:56:44.595153+00:00",
+        "error": "CheckFailed",
+        "check": "seven Prometheus targets and fresh resource coverage"
+      },
+      {
+        "at": "2026-12-15T17:56:51.930193+00:00",
+        "error": "CheckFailed",
+        "check": "seven Prometheus targets and fresh resource coverage"
+      }
+    ],
+    "docker": {
+      "at": "2026-12-15T17:56:34.985480+00:00",
+      "ids": {
+        "cloudops-control-plane": "5e1fe53e5634bc9738e9ee5d1a86df17ded97d7d9c96df22acf2e77a2994b054",
+        "cloudops-worker": "a5da02f896e1491a39a584a41e8b31779460dbc36d9206d1ceaebef9800390a0",
+        "cloudops-worker2": "05fc9dd150135353673221fe8306856cedc1fb7e4bf7d1f9e10d250a51de29ea"
+      },
+      "nodes": {
+        "cloudops-control-plane": {
+          "status": "running",
+          "started_at": "2026-12-15T17:55:29.895990656Z",
+          "restarts": 0
+        },
+        "cloudops-worker": {
+          "status": "running",
+          "started_at": "2026-12-15T17:55:30.272920207Z",
+          "restarts": 0
+        },
+        "cloudops-worker2": {
+          "status": "running",
+          "started_at": "2026-12-15T17:55:30.558783605Z",
+          "restarts": 0
+        }
+      },
+      "unrelated_running": {
+        "count": 0,
+        "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+      }
+    },
+    "health": {
+      "at": "2026-12-15T17:56:59.940975+00:00",
+      "node_uids": {
+        "cloudops-control-plane": "06de8457-abd1-4019-af91-76c68d2884e5",
+        "cloudops-worker": "aa4b9d1d-af9a-4286-a721-3586c6e1d66a",
+        "cloudops-worker2": "076dceaf-8a28-43bf-b9e5-b33c48df1abd"
+      },
+      "platform": {
+        "ownership": true,
+        "context": true,
+        "docker": true,
+        "node_containers": true,
+        "nodes": true,
+        "pods": true,
+        "deployments": true,
+        "metrics_api": true,
+        "rbac": true,
+        "http": true
+      },
+      "metrics": {
+        "available": true,
+        "nodes": 3,
+        "owned_pods": 7,
+        "ok": true
+      },
+      "targets": {
+        "available": true,
+        "status": 200,
+        "active": 7,
+        "up": 7,
+        "jobs": [
+          "cloudops-app",
+          "cloudops-router",
+          "kubelet-resource",
+          "prometheus"
+        ]
+      },
+      "loopback": {
+        "http://127.0.0.1:18080/identity": 200,
+        "http://127.0.0.1:18081/identity": 200,
+        "http://127.0.0.1:18083/": 200,
+        "http://127.0.0.1:18083/docs": 200,
+        "http://127.0.0.1:18090/-/ready": 200
+      },
+      "identities": {
+        "http://127.0.0.1:18080/identity": "cloudops-sample-548f5c777-zvtwq",
+        "http://127.0.0.1:18081/identity": "cloudops-sample-548f5c777-zvtwq"
+      },
+      "floci_connected": true,
+      "manager_leader": true,
+      "healing_enabled": true,
+      "available_replicas": 2,
+      "policy": {
+        "mode": "fixed",
+        "fixed_replicas": 2,
+        "min_replicas": 2,
+        "max_replicas": 4,
+        "cpu_target_percent": 70.0,
+        "memory_target_fraction": 0.75,
+        "rps_per_pod": 4.0,
+        "latency_target_seconds": 0.3,
+        "failure_target_fraction": 0.05,
+        "scale_up_cooldown": 15,
+        "scale_down_cooldown": 30,
+        "stabilization_seconds": 60
+      },
+      "routing": "adaptive",
+      "fault_window": "disabled",
+      "active_incidents": 0
+    },
+    "pvcs": {
+      "cloudops-management/cloudops-manager-data": {
+        "uid": "0030d21d-6257-4952-b35a-fe6d0680585d",
+        "volume": "pvc-0030d21d-6257-4952-b35a-fe6d0680585d"
+      },
+      "cloudops-monitoring/prometheus-data": {
+        "uid": "130ca3e6-0606-448c-830a-ac9ef504f3fb",
+        "volume": "pvc-130ca3e6-0606-448c-830a-ac9ef504f3fb"
+      },
+      "cloudops-services/floci-data": {
+        "uid": "cdb679c5-bf31-4dba-bed3-dc8a81484de3",
+        "volume": "pvc-cdb679c5-bf31-4dba-bed3-dc8a81484de3"
+      }
+    },
+    "sqlite": {
+      "history": {
+        "incidents": {
+          "count": 133,
+          "latest_id": 133,
+          "sha256": "bdda82a99a5a36e895eedfe28c8672ba199188b217188f5b27309b9558f5cef1"
+        },
+        "actions": {
+          "count": 54,
+          "latest_id": 54,
+          "sha256": "9314d324c221256f10d8cbd4d3aab1959f553ff488e84588e87a1a6968070bea"
+        },
+        "events": {
+          "count": 100,
+          "latest_id": 1646,
+          "sha256": "ceb5536108c955a41f86a9ded5a04e24a9093e97da56f837dea5531c6138450d"
+        },
+        "decisions": {
+          "count": 100,
+          "latest_id": 14766,
+          "sha256": "aacf77a35b85e0fa8a194134aae0739ad2cc107e78ad33bfd45d4511b22192b9"
+        }
+      },
+      "benchmarks": 70,
+      "pilot_sha256": "a323010aec38e47fb09125450381c89e26d85f0b428e25432fb241141a67f58d",
+      "reports_sha256": "c2aa80fb52ab1af391d3218e787c6a9660fe832d89e6e97a962b291fe3f2a284"
+    },
+    "benchmark": {
+      "id": "pilot-fixed-1-20261214T130434-f466",
+      "requests": 166,
+      "artifact": {
+        "name": "requests.csv",
+        "sha256": "47dc358ee8295b178180a671b968fb03bd00002083ea2485b198b524a3af8549",
+        "size": 22028
+      },
+      "sha256": {
+        "local": "47dc358ee8295b178180a671b968fb03bd00002083ea2485b198b524a3af8549",
+        "api": "47dc358ee8295b178180a671b968fb03bd00002083ea2485b198b524a3af8549",
+        "s3": "47dc358ee8295b178180a671b968fb03bd00002083ea2485b198b524a3af8549"
+      }
+    }
+  },
+  "finished_at": "2026-12-15T17:57:01.348225+00:00"
+}

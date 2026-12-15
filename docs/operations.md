@@ -6,7 +6,7 @@ dedicated cluster. The normal lifecycle preserves its node containers,
 volumes/PVCs and unrelated Docker workloads. It never recreates a functioning
 cluster.
 
-The source/runtime target is `cloudops-runtime:0.10.1`. The measured Phase 10 matrix used `0.10.0`. A retained live
+The source/runtime target is `cloudops-runtime:0.10.2`. The measured Phase 10 matrix used `0.10.0`. A retained live
 installation can still report manager `0.9.4` until a deliberate fresh
 installation/deployment; normal `start` does not rebuild or silently replace
 healthy components.

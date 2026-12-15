@@ -135,7 +135,7 @@ spec:
             claimName: cloudops-manager-data
       containers:
         - name: manager
-          image: cloudops-runtime:0.10.1
+          image: cloudops-runtime:0.10.2
           imagePullPolicy: Never
           command: [python, -m, cloudops.manager]
           ports:

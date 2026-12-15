@@ -1,0 +1,86 @@
+{
+  "passed": true,
+  "observed_at": "2026-12-15T18:09:26.691404+00:00",
+  "runtime": "cloudops-runtime:0.10.2",
+  "dashboard_sections": [
+    "Overview",
+    "Infrastructure",
+    "Auto-Scaling",
+    "Load Balancing",
+    "Incidents & Recovery",
+    "Testing & Simulation",
+    "Performance Evaluation",
+    "Cloud Services"
+  ],
+  "indexed_attempts": 70,
+  "completed_with_pilot": 64,
+  "failed_or_interrupted": 6,
+  "desktop": {
+    "observed": true,
+    "configuration_comparison": true,
+    "four_comparison_images": true,
+    "run_filter_result_count": 1,
+    "run_detail": "integrated-adaptive-3-20261215T173812-ec56",
+    "run_detail_panels": [
+      "measured metrics",
+      "resource coverage",
+      "replica and resource timeline",
+      "artifacts"
+    ],
+    "unavailable_metric_indicator_seen": true
+  },
+  "responsive": {
+    "browser": "Chrome",
+    "emulated_width_css_px": 400,
+    "evaluation_summary_and_navigation_rendered": true
+  },
+  "console": {
+    "earlier_missing_favicon_requests": 2,
+    "earlier_connection_refusals": 4,
+    "linked_existing_icon": {
+      "runtime": "cloudops-runtime:0.10.2",
+      "filename": "/cloudops.svg",
+      "status": 200,
+      "content_type": "image/svg+xml"
+    },
+    "fresh_evaluation_failed_resource_messages": [],
+    "fresh_evaluation_uncaught_messages": []
+  },
+  "authenticated_artifact_readback": [
+    {
+      "run_id": "integrated-adaptive-3-20261215T173812-ec56",
+      "artifact": "requests.csv",
+      "sha256": "648cdb85c8d8b59dccfce59875d49b0878c976cf290d5e8e87cd715e75c648b3",
+      "bytes": 495188,
+      "status": 200
+    },
+    {
+      "run_id": "healing-assisted-1-20261215T012845-e264",
+      "artifact": "comparison-healing.png",
+      "sha256": "dc683f20d7e6b8ad31076ed861b41fd70ab65bcb3c493dddcf1e0a4a662550c6",
+      "bytes": 118287,
+      "status": 200
+    },
+    {
+      "run_id": "healing-assisted-1-20261215T012845-e264",
+      "artifact": "comparison-routing.png",
+      "sha256": "aae0f52d910432563544f26b387d3cda22998e347d9b0b7eb86b70cb9d053efa",
+      "bytes": 137999,
+      "status": 200
+    },
+    {
+      "run_id": "healing-assisted-1-20261215T012845-e264",
+      "artifact": "comparison-scaling.png",
+      "sha256": "83134eade78fd57089e62642ed04d776380e31b3b76fe87d9cd92ce6f9b81e55",
+      "bytes": 179814,
+      "status": 200
+    },
+    {
+      "run_id": "healing-assisted-1-20261215T012845-e264",
+      "artifact": "integrated-timelines.png",
+      "sha256": "61d55a7d83d9dffea4e6046eadcab0ae93ceb702b00d2326721f051ace9cec2a",
+      "bytes": 173268,
+      "status": 200
+    }
+  ]
+}

@@ -6,7 +6,7 @@ Updated 2026-12-15 PKT.
 
 Phases 1–9 are verified. Phase 10 measured all 63 primary Locust cells and
 the complete attempt collection is retained. Phase 11 verification is in
-progress. The current runtime is cloudops-runtime:0.10.1. The original
+progress. The current runtime is cloudops-runtime:0.10.2. The original
 three kind nodes, sample workload image and persistent claims remain.
 Academic report, slides and recording are deferred.
 
