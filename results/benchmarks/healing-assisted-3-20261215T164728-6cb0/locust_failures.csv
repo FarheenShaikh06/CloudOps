@@ -1,0 +1,2 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+GET,/work,CatchResponseError('HTTP 502'),2,2026-12-15T16:49:25Z,2026-12-15T16:49:45Z
