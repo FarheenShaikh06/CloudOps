@@ -6,6 +6,7 @@ from pathlib import Path
 import secrets
 import time
 import json
+import hashlib
 import tempfile
 from typing import Any, Literal
 
@@ -352,12 +353,14 @@ async def benchmark_result(identifier:str,request:Request):
 @api.post('/benchmarks',response_model=Envelope,tags=['Evaluation'])
 async def import_benchmark(request:Request):
     data=bytearray()
-    async with asyncio.timeout(30):
-        async for chunk in request.stream():
-            data.extend(chunk)
-            if len(data)>MAX_REPORT_BYTES:raise HTTPException(413,'Benchmark metadata exceeds 512KiB')
+    try:
+        async with asyncio.timeout(30):
+            async for chunk in request.stream():
+                data.extend(chunk)
+                if len(data)>MAX_REPORT_BYTES:raise HTTPException(413,'Benchmark metadata exceeds 512KiB')
+    except TimeoutError:raise HTTPException(408,'Benchmark upload timed out') from None
     try:report=json.loads(data)
-    except (ValueError,UnicodeError):raise HTTPException(400,'Invalid benchmark JSON') from None
+    except (ValueError,UnicodeError,RecursionError,OverflowError):raise HTTPException(400,'Invalid benchmark JSON') from None
     engine=request.app.state.engine;backend=request.app.state.backend
     async with engine.lock:
         if not engine.owns():raise HTTPException(409,'Controller lease unavailable')
@@ -375,11 +378,13 @@ async def upload_benchmark_artifact(identifier:str,name:str,request:Request):
     except BenchmarkResultError as error:raise HTTPException(422,str(error)) from None
     size=0
     with tempfile.SpooledTemporaryFile(max_size=512*1024,dir=backend.benchmarks.root) as source:
-        async with asyncio.timeout(30):
-            async for chunk in request.stream():
-                size+=len(chunk)
-                if size>MAX_ARTIFACT_BYTES:raise HTTPException(413,'Artifact exceeds 8MiB')
-                source.write(chunk)
+        try:
+            async with asyncio.timeout(30):
+                async for chunk in request.stream():
+                    size+=len(chunk)
+                    if size>MAX_ARTIFACT_BYTES:raise HTTPException(413,'Artifact exceeds 8MiB')
+                    source.write(chunk)
+        except TimeoutError:raise HTTPException(408,'Artifact upload timed out') from None
         source.seek(0)
         async with engine.lock:
             if not engine.owns():raise HTTPException(409,'Controller lease unavailable')
@@ -392,15 +397,18 @@ async def upload_benchmark_artifact(identifier:str,name:str,request:Request):
 async def download_benchmark_artifact(identifier:str,name:str,request:Request):
     source=request.app.state.backend.benchmarks
     report=await asyncio.to_thread(source.get,identifier)
-    if not report or not any(a['name']==name for a in report['artifact_manifest']):raise HTTPException(404,'Recorded artifact not found')
+    recorded=next((a for a in report['artifact_manifest'] if a['name']==name),None) if report else None
+    if recorded is None:raise HTTPException(404,'Recorded artifact not found')
     try:
         data=await asyncio.to_thread(source.read_artifact,identifier,name)
-        metadata=source.artifact_metadata(identifier,name)
+        digest=hashlib.sha256(data).hexdigest()
+        if len(data)!=recorded['size'] or digest!=recorded['sha256']:
+            raise BenchmarkResultError('Artifact differs from its saved manifest')
     except BenchmarkResultError as error:raise HTTPException(409,str(error)) from None
     png=name.lower().endswith('.png')
     return Response(data,media_type='image/png' if png else 'application/octet-stream',headers={
         'Content-Disposition':('inline' if png else 'attachment')+'; filename="'+name+'"',
-        'X-Artifact-SHA256':metadata['sha256'],'Content-Security-Policy':"sandbox; default-src 'none'"})
+        'X-Artifact-SHA256':digest,'Content-Security-Policy':"sandbox; default-src 'none'"})
 
 
 @api.get("/integrations", response_model=Envelope, tags=["Integrations"])

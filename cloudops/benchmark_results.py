@@ -88,7 +88,7 @@ class ArtifactTooLarge(BenchmarkResultError):
 def _canonical(value: object) -> bytes:
     try:
         return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False).encode("utf-8")
-    except (TypeError, ValueError, OverflowError) as error:
+    except (TypeError, ValueError, OverflowError, RecursionError) as error:
         raise BenchmarkResultError("Benchmark report is not finite JSON") from error
 
 
@@ -97,7 +97,10 @@ def _sha256_bytes(value: bytes) -> str:
 
 
 def _is_number(value: object) -> bool:
-    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(float(value))
+    try:
+        return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(float(value))
+    except (ValueError,OverflowError):
+        return False
 
 
 def _is_int(value: object) -> bool:
@@ -110,17 +113,18 @@ def _require_mapping(value: object, name: str) -> dict:
     return dict(value)
 
 
-def _walk_for_secret_keys(value: object, path: str = "report") -> None:
+def _walk_for_secret_keys(value: object, path: str = "report", depth: int = 0) -> None:
+    if depth > 64:raise BenchmarkResultError('Benchmark report nesting exceeds 64 levels')
     if isinstance(value, Mapping):
         for key, child in value.items():
             if not isinstance(key, str):
                 raise BenchmarkResultError(f"{path} contains a non-string key")
             if _SECRET_KEY_RE.search(key):
                 raise BenchmarkResultError(f"{path}.{key} appears to contain a credential or secret")
-            _walk_for_secret_keys(child, f"{path}.{key}")
+            _walk_for_secret_keys(child, f"{path}.{key}",depth+1)
     elif isinstance(value, (list, tuple)):
         for index, child in enumerate(value):
-            _walk_for_secret_keys(child, f"{path}[{index}]")
+            _walk_for_secret_keys(child, f"{path}[{index}]",depth+1)
 
 
 def _parse_time(value: object, name: str) -> datetime:
@@ -203,7 +207,8 @@ def validate_report(report: object) -> dict:
 
     if not isinstance(report, Mapping):
         raise BenchmarkResultError("Benchmark report must be an object")
-    value = deepcopy(dict(report))
+    try:value = deepcopy(dict(report))
+    except RecursionError:raise BenchmarkResultError('Benchmark report nesting is too deep') from None
     _walk_for_secret_keys(value)
     required = {
         "schema_version", "id", "scenario", "configuration", "repetition", "started_at", "ended_at",

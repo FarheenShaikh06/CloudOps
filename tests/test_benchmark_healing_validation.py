@@ -62,6 +62,15 @@ def test_dropped_detector_observation_keeps_valid_measurement_and_null_recovery(
     assert metrics['recovery_seconds'] is None
 
 
+def test_receiver_clock_proves_acknowledgement_when_host_clock_is_ahead():
+    value=trial()
+    value['fault'].update(requested_at=instant(32),server_requested_at=instant(30))
+    value['events']['incidents']=[incident()]
+    evidence,metrics=recovery_evidence(value)
+    assert evidence['protocol_passed'] and evidence['passed']
+    assert metrics['failure_detection_seconds']==2
+
+
 @pytest.mark.parametrize('field,bad', [('status', 'requested'), ('kind', 'traffic'), ('mode', 'crash'),
                                        ('pod_uid', 'other'), ('applied_at', instant(20)), ('id', '')])
 def test_incomplete_or_unrelated_injection_is_invalid_protocol(field, bad):

@@ -344,6 +344,15 @@ def kubernetes_nodes(*, require_owner=True) -> dict[str, dict[str, Any]]:
 
 
 def _wait_for_nodes() -> dict[str, dict[str, Any]]:
+    # Docker can report the node container running before the API accepts TLS
+    # requests. Retry observations only; never recreate a stopped installation.
+    deadline=time.monotonic()+120
+    while True:
+        try:
+            if kube('get','--raw','/readyz','--request-timeout=5s',timeout=8,quiet=True).strip()=='ok':break
+        except Exception:pass
+        if time.monotonic()>=deadline:raise LifecycleError('Kubernetes API did not become ready after resume')
+        time.sleep(2)
     kube(
         "wait",
         "--for=condition=Ready",
@@ -624,6 +633,11 @@ def _temporary_forward(name: str) -> Iterator[str]:
                 process.kill()
 
 
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self,request,fp,code,message,headers,newurl):
+        return None
+
+
 def _http_request(url: str, *, method: str = "GET", body: dict[str, Any] | None = None,
                   headers: dict[str, str] | None = None, timeout: float = 8) -> tuple[int | None, bytes]:
     data = None
@@ -638,7 +652,7 @@ def _http_request(url: str, *, method: str = "GET", body: dict[str, Any] | None 
         # Lifecycle traffic is loopback-only.  Do not let an inherited HTTP
         # proxy receive a bearer token or turn a health URL into an external
         # request if NO_PROXY is misconfigured.
-        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}),_NoRedirect())
         with opener.open(request, timeout=timeout) as response:
             return int(response.status), response.read(1024 * 1024)
     except urllib.error.HTTPError as error:
@@ -1077,6 +1091,11 @@ def start(*, create=False, dashboard=False) -> dict[str, Any]:
     _reconcile_node_hosts()
     access = _start_access_helper()
     if dashboard:
+        deadline=time.monotonic()+120
+        while True:
+            if _owned_access_port(18083) and _http_request('http://127.0.0.1:18083/health/ready')[0]==200:break
+            if time.monotonic()>=deadline:raise LifecycleError('Owned dashboard endpoint did not become ready; administrator sign-in was not attempted')
+            time.sleep(2)
         run_command([manage.PYTHON, "-m", "scripts.open_dashboard"], timeout=30, quiet=True)
     return {"started_at": _utc_now(), "cluster": OWNED_CLUSTER, "nodes": node_action,
             "ready_nodes": list(nodes), "access": access, "dashboard": bool(dashboard)}

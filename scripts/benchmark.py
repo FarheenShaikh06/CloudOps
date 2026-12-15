@@ -95,7 +95,7 @@ def _pressure_observed(incident, mode):
 def pressure_samples(directory, fault):
     """Keep independent Metrics Server observations even if the detector missed them."""
     cpu = fault['mode'] == 'cpu_pressure'
-    start = _timestamp(fault['requested_at'])
+    start = _timestamp(fault.get('server_requested_at') or fault['requested_at'])
     samples = {}
     with (directory / 'telemetry.jsonl').open(encoding='utf-8') as stream:
         for line in stream:
@@ -105,7 +105,7 @@ def pressure_samples(directory, fault):
                     continue
                 usage = pod['usage']
                 stamp = _timestamp(usage['timestamp'])
-                if stamp is None or stamp < start or not -5 <= _timestamp(row['utc']) - stamp <= 45:
+                if stamp is None or stamp < start or not -5 <= _timestamp(row.get('observed_at') or row['utc']) - stamp <= 45:
                     continue
                 value = usage['cpu_cores' if cpu else 'memory_bytes']
                 limit = pod['resources']['cpu_limit_cores' if cpu else 'memory_limit_bytes']
@@ -133,8 +133,8 @@ def recovery_evidence(report):
     mode = fault.get('mode')
     conditions = report['conditions']
     deployment = conditions['initial_deployment']['uid']
-    start = _timestamp(fault.get('requested_at'))
-    end = _timestamp(report.get('ended_at'))
+    start = _timestamp(fault.get('server_requested_at') or fault.get('requested_at'))
+    end = _timestamp(report.get('server_ended_at') or report.get('ended_at'))
     manual = bool(fault.get('operator_restore_at'))
     censored = fault.get('automatic_recovery_censored_at_seconds') is not None
     cutoff = _timestamp(fault.get('operator_restore_at')) or end
@@ -249,7 +249,7 @@ def recovery_evidence(report):
     }
     metrics = {
         'failure_detection_seconds': first.get('detection_seconds') if first else None,
-        'detection_from_injection_request_seconds': _timestamp(first['detected_at']) - start if first else None,
+        'detection_from_injection_request_seconds': _timestamp(first['detected_at']) - _timestamp(fault['requested_at']) if first else None,
         'recovery_seconds': max(i['data']['recovery_seconds'] for i in relevant) if resolved else None,
         'successful_recovery_actions': len(verified_ids), 'unsuccessful_recovery_actions': len(failed),
     }
@@ -288,7 +288,8 @@ class Experiment:
         self.source_revision=manage.run(['git','rev-parse','HEAD'],quiet=True).strip()
 
     def call(self,method,path,body=None,**kwargs):
-        reply=self.client.request(method,path,json=body,**kwargs);reply.raise_for_status();return reply.json()['data']
+        reply=self.client.request(method,path,json=body,**kwargs);reply.raise_for_status()
+        body=reply.json();self.last_server_at=body['observed_at'];return body['data']
     def get(self,path,**kwargs):return self.call('GET',path,**kwargs)
     def wait(self,fn,timeout=150):
         end=time.monotonic()+timeout
@@ -477,7 +478,7 @@ class Experiment:
                         report['fault']={'mode':selected,'requested_at':utc(),'elapsed_seconds':elapsed,'deployment_uid':target}
                         if selected!='bad_rollout':
                             pod=next(p for p in self.get('/overview')['infrastructure']['pods'] if p['ready'])
-                            report['fault'].update(pod=pod['name'],pod_uid=pod['uid'],requested_at=utc())
+                            report['fault'].update(pod=pod['name'],pod_uid=pod['uid'],requested_at=utc(),server_requested_at=self.last_server_at)
                         if selected in {'crash','unresponsive','unhealthy','repeated'}:
                             applied=self.call('POST','/tests/fault',{'pod_uid':pod['uid'],'mode':'crash' if selected=='repeated' else selected,'duration_seconds':30,'confirm':True})
                             report['fault'].update(job=applied,jobs=[applied],observed_injections=1)
@@ -502,7 +503,7 @@ class Experiment:
                             original_template=dep['spec']['template']
                             write_json(RESTORE_PLAN,{'deployment_uid':dep['metadata']['uid'],'template':original_template,'run_id':identifier,'saved_at':utc()})
                             policy=self.call('PUT','/advanced/policy',{'rollback_enabled':configuration=='assisted','critical_after_seconds':180})
-                            report['fault'].update(rollback_enabled=policy['rollback_enabled'],requested_at=utc())
+                            report['fault'].update(rollback_enabled=policy['rollback_enabled'],requested_at=utc(),server_requested_at=self.last_server_at)
                             missing='cloudops-invalid:benchmark-'+uuid.uuid4().hex[:10]
                             manage.kube('patch','deployment','cloudops-sample','-n','cloudops','--type=json','-p',json.dumps([
                                 {'op':'test','path':'/metadata/uid','value':dep['metadata']['uid']},
@@ -539,7 +540,7 @@ class Experiment:
             if scenario not in {'healing','integrated'} and report['validation']['raw_request_rows']!=finish['locust_requests']:
                 raise AssertionError('Raw CSV/Locust request count mismatch')
             report['events']=self.histories(baseline)
-            report['status']='completed';report['ended_at']=utc()
+            report['status']='completed';report['ended_at']=utc();report['server_ended_at']=self.last_server_at
             if pressure_process is not None:
                 self.finish_pressure(pressure_process,report)
                 pressure_process=None

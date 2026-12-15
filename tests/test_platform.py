@@ -24,6 +24,25 @@ def test_rbac_transport_failure_is_never_mistaken_for_expected_denial(monkeypatc
     assert not lifecycle._rbac_report()['passed']
 
 
+def test_restart_waits_for_api_before_waiting_for_nodes(monkeypatch):
+    calls=[]
+    def warming(*args,**kwargs):
+        calls.append(args)
+        if '/readyz' in args:
+            if len(calls)<3:raise RuntimeError('API warming')
+            return 'ok'
+        return ''
+    monkeypatch.setattr(lifecycle,'kube',warming)
+    monkeypatch.setattr(lifecycle.time,'sleep',lambda seconds:None)
+    monkeypatch.setattr(lifecycle,'kubernetes_nodes',lambda **kw:{'node':{'ready':True}})
+    assert lifecycle._wait_for_nodes()['node']['ready']
+    assert len(calls)==4 and calls[-1][0]=='wait'
+
+
+def test_lifecycle_redirects_do_not_forward_a_management_request():
+    assert lifecycle._NoRedirect().redirect_request(None,None,302,'redirect',{},'https://example.com') is None
+
+
 def _inspect_item(name, *, cluster="cloudops", role=None, running=False):
     return {
         "Name": "/" + name,

@@ -219,3 +219,14 @@ def test_running_status_is_not_imported_as_final_evidence(tmp_path):
     value = report(identifier="still-running", status="running")
     with pytest.raises(ValueError, match="completed, failed or interrupted"):
         results.save(value)
+
+
+def test_excessive_nesting_and_unrepresentable_numeric_metrics_are_rejected(tmp_path):
+    results=backend(tmp_path)
+    value=report();nested={};value['conditions']['nested']=nested
+    for _ in range(70):nested['child']={};nested=nested['child']
+    with pytest.raises(ValueError,match='nesting'):
+        results.save(value)
+    value=report();value['metrics']['average_latency_ms']=10**400
+    with pytest.raises(ValueError,match='finite'):
+        results.save(value)

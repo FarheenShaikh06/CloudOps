@@ -1,0 +1,12 @@
+{
+  "id": "healing-assisted-1-20261215T013802-46a9",
+  "original_report_sha256": "56547d0142f5036a5336dd7a26729a6c8b517374cd13c36b54da321c60c738fc",
+  "corrected_report_sha256": "324b1a7cdcea6508b0617df451a2a7fe9e24820f4ffaa7ca0903ea6fe0218185",
+  "raw_requests_sha256_before": "f49867c9b05db2e56331a4d849e5ca0f2000fb996326f70b4e4fdb27881bf4c5",
+  "raw_requests_sha256_after": "f49867c9b05db2e56331a4d849e5ca0f2000fb996326f70b4e4fdb27881bf4c5",
+  "receiver_job_verified": true,
+  "incident_id": 70,
+  "verified_action_id": 34,
+  "protocol_passed": true,
+  "functional_passed": true
+}
