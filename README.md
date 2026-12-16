@@ -53,7 +53,7 @@ To remove only the project cluster:
 
 Cleanup retains local images and unrelated containers/volumes. It never prunes Docker or deletes external directories.
 
-## Phase 3 monitoring
+## Monitoring
 
 The current cluster already has monitoring installed. Read-only monitoring
 inspection does not recreate the cluster or sample deployment:
@@ -65,7 +65,7 @@ inspection does not recreate the cluster or sample deployment:
 
 Prometheus is available through the running local tunnel at <http://127.0.0.1:18090/targets>. It scrapes each sample pod separately and collects node/pod resource data over verified kubelet HTTPS. Metrics Server supplies the Kubernetes resource API. Read-only Python modules combine these with authoritative Kubernetes health, restart and replica state. Missing/stale/undefined values are reported explicitly. See [monitoring documentation](docs/monitoring.md) for tunnel restart instructions, query definitions and security details.
 
-## Phase 10 sequential evaluation
+## Sequential evaluation
 
 To reproduce the measured matrix, start with normal setup and a passing read-only
 `platform.py health`, install only the pinned host benchmark extras:
